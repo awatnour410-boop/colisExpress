@@ -1,0 +1,27 @@
+
+version: '3.8'
+
+services:
+  cassandra:
+    image: cassandra:latest
+    container_name: colisexpress_cassandra
+    ports:
+      - "9042:9042"
+    environment:
+      - CASSANDRA_CLUSTER_NAME=ColisExpressCluster
+      - MAX_HEAP_SIZE=512M
+      - HEAP_NEWSIZE=128M
+    restart: always
+
+  neo4j:
+    image: neo4j:5-community
+    container_name: colisexpress_neo4j
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      - NEO4J_AUTH=neo4j/password123
+      - NEO4J_PLUGINS=["graph-data-science"]
+      - NEO4J_dbms_memory_heap_initial__size=256m
+      - NEO4J_dbms_memory_heap_max__size=512m
+    restart: always  

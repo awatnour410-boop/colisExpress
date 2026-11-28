@@ -1,0 +1,27 @@
+{% extends "core/base.html" %}
+{% block titre %}Réseau{% endblock %}
+{% block h1 %}Réseau des agences{% endblock %}
+{% block sous %}Visualiser les connexions entre agences ({{ nb_agences }} agences, {{ nb_liaisons }} routes){% endblock %}
+{% block contenu %}
+{% if erreur_neo4j %}<div class="alerte">Neo4j ne répond pas. Démarre-le avec <b>docker start colisexpress_neo4j</b>, attends 1 minute, puis recharge la page.</div>{% endif %}
+<div class="grille2" style="grid-template-columns:3fr 1fr;margin-top:14px">
+ <div class="carte">
+  <svg class="carte-reseau" viewBox="0 0 100 100" role="img">
+   {% for t in traits %}<line class="trait{% if t.corridor %} cor{% endif %}" x1="{{ t.x1 }}" y1="{{ t.y1 }}" x2="{{ t.x2 }}" y2="{{ t.y2 }}"><title>{{ t.info }}</title></line>{% endfor %}
+   {% for n in noeuds %}<a href="{% url 'agence_detail' n.code %}"><circle class="noeud{% if n.hub %} hub{% endif %}" cx="{{ n.x }}" cy="{{ n.y }}" r="{% if n.hub %}1.5{% else %}0.95{% endif %}"><title>{{ n.code }} · {{ n.nom }} ({{ n.region }})</title></circle></a>{% endfor %}
+   {% for r in regions %}<text class="reg" x="{{ r.x }}" y="{{ r.y }}" text-anchor="middle">{{ r.nom }}</text>{% endfor %}
+  </svg>
+  <p class="note">Positions approximatives des régions. Clique sur une agence pour voir son détail.</p>
+ </div>
+ <div class="carte"><h2>Légende</h2>
+  <ul class="legende">
+   <li><i style="background:#1f6feb;border-radius:50%"></i>Hub (agence principale de la région)</li>
+   <li><i style="background:#60a5fa;border-radius:50%"></i>Agence</li>
+   <li><i style="background:#1f6feb;height:4px"></i>Corridor entre régions</li>
+   <li><i style="background:#9fbdf0;height:3px"></i>Route dans la région</li>
+  </ul>
+  <h2 style="margin-top:20px">Régions</h2>
+  <ul class="legende">{% for r in regions %}<li>{{ r.nom }} <span class="note" style="margin:0">({{ r.n }})</span></li>{% endfor %}</ul>
+ </div>
+</div>
+{% endblock %}

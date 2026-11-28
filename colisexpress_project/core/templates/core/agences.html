@@ -1,0 +1,28 @@
+{% extends "core/base.html" %}
+{% block titre %}Agences{% endblock %}
+{% block h1 %}Gestion des agences{% endblock %}
+{% block sous %}Gérer les agences du réseau ({{ nb_total }} agences){% endblock %}
+{% block contenu %}
+{% if erreur_neo4j %}<div class="alerte">Neo4j ne répond pas. Démarre-le avec <b>docker start colisexpress_neo4j</b>, attends 1 minute, puis recharge la page.</div>{% endif %}
+<div class="carte">
+ <form class="barre" method="get">
+  <input type="text" name="q" value="{{ q }}" placeholder="Rechercher une agence (code ou nom)">
+  <select name="region"><option value="">Toutes les régions</option>{% for r in regions %}<option value="{{ r }}" {% if r == region %}selected{% endif %}>{{ r }}</option>{% endfor %}</select>
+  <button class="btn" type="submit">Filtrer</button>
+ </form>
+ <div style="overflow-x:auto"><table>
+  <thead><tr><th>N° Agence</th><th>Nom</th><th>Région</th><th>Type</th><th>Colis livrés</th><th>Non livrés</th><th>Statut</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for a in agences %}
+   <tr><td><b>{{ a.code }}</b></td><td>{{ a.nom }}</td><td>{{ a.region }}</td>
+    <td>{% if a.hub %}<span class="badge b-bleu">Hub</span>{% else %}Agence{% endif %}</td>
+    <td>{{ a.livres }}</td><td>{{ a.non_livres }}</td>
+    <td>{% if a.active %}<span class="badge b-vert">Active</span>{% else %}<span class="badge b-gris">Inactive</span>{% endif %}</td>
+    <td><a class="oeil" href="{% url 'agence_detail' a.code %}" title="Voir le détail"><svg class="i" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></a></td></tr>
+  {% empty %}<tr><td colspan="8" class="vide">Aucune agence.</td></tr>
+  {% endfor %}
+  </tbody>
+ </table></div>
+ <div class="pied"><span>{{ agences|length }} agence{{ agences|length|pluralize }} affichée{{ agences|length|pluralize }}</span></div>
+</div>
+{% endblock %}

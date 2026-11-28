@@ -1,0 +1,63 @@
+{% extends "core/base.html" %}
+{% block titre %}Statistiques{% endblock %}
+{% block h1 %}Statistiques et analyses{% endblock %}
+{% block sous %}Indicateurs et graphiques (calculés le {{ calcule_le }}){% endblock %}
+{% block contenu %}
+<div class="onglets">
+ <button class="actif" data-p="p1">Colis</button><button data-p="p2">Réseau</button>
+ <button data-p="p3">Performance</button><button data-p="p4">Délai</button>
+</div>
+
+<div class="panneau actif" id="p1">
+ <div class="grille-eg">
+  <div class="carte"><h2>Colis livrés par jour (14 derniers jours)</h2>
+   <div class="barres">{% for b in barres %}<div title="{{ b.label }} : {{ b.v }}"><i style="height:{{ b.h }}%"></i>{{ b.label }}</div>{% endfor %}</div></div>
+  <div class="carte"><h2>Colis par statut</h2>
+   <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+    <div class="donut" style="background:conic-gradient({{ camembert }})"><b>{{ total }}</b></div>
+    <ul class="legende">{% for s in statuts %}<li><i style="background:{{ s.couleur }}"></i>{{ s.nom }} : <b>{{ s.n }}</b> ({{ s.pct }} %)</li>{% endfor %}</ul>
+   </div></div>
+ </div>
+</div>
+
+<div class="panneau" id="p2">
+ <div class="grille-eg">
+  <div class="carte"><h2>Top 5 des agences (colis livrés)</h2>
+   {% for a in top5 %}<div class="hbar"><span title="{{ a.code }}">{{ a.nom }}</span><div class="piste"><div class="rempl" style="width:{{ a.pct }}%"></div></div><span class="val">{{ a.n }}</span></div>{% endfor %}</div>
+  <div class="carte"><h2>Colis par région</h2>
+   {% for r in regions %}<div class="hbar"><span>{{ r.nom }}</span><div class="piste"><div class="rempl" style="width:{{ r.pct }}%"></div></div><span class="val">{{ r.n }}</span></div>{% endfor %}</div>
+ </div>
+</div>
+
+<div class="panneau" id="p3">
+ <div class="grille-eg">
+  <div class="carte"><h2>Taux de livraison</h2>
+   <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+    <div class="donut" style="background:conic-gradient(#16a34a 0 {{ taux_deg }}%,#f59e0b {{ taux_deg }}% 100%)"><b>{{ taux }} %</b></div>
+    <ul class="legende"><li><i style="background:#16a34a"></i>Livrés : <b>{{ livres }}</b></li><li><i style="background:#f59e0b"></i>Non livrés : <b>{{ non_livres }}</b></li></ul>
+   </div></div>
+  <div class="carte"><h2>Colis en souffrance</h2>
+   <div class="kpi"><div class="ico c-rose"><svg class="i" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div><b>{{ souffrance }}</b><span>sans scan depuis plus de 72 h</span></div></div>
+   <p style="margin-top:14px"><a href="{% url 'colis' %}?filtre=souffrance"><b>Voir la liste &rarr;</b></a></p></div>
+ </div>
+</div>
+
+<div class="panneau" id="p4">
+ <div class="grille-eg">
+  <div class="carte"><h2>Délai moyen de livraison</h2>
+   <div class="kpi"><div class="ico c-orange"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><b>{{ delai }} h</b><span>du dépôt à la livraison</span></div></div>
+   <p class="note">Mesuré sur un échantillon de {{ delai_n }} colis livrés.</p></div>
+  <div class="carte"><h2>Répartition des délais</h2>
+   {% for t in tranches %}<div class="hbar"><span>{{ t.nom }}</span><div class="piste"><div class="rempl" style="width:{{ t.pct }}%"></div></div><span class="val">{{ t.n }}</span></div>{% endfor %}</div>
+ </div>
+</div>
+<script>
+document.querySelectorAll('.onglets button').forEach(function(b){
+ b.addEventListener('click',function(){
+  document.querySelectorAll('.onglets button').forEach(function(x){x.classList.remove('actif')});
+  document.querySelectorAll('.panneau').forEach(function(x){x.classList.remove('actif')});
+  b.classList.add('actif');document.getElementById(b.dataset.p).classList.add('actif');
+ });
+});
+</script>
+{% endblock %}

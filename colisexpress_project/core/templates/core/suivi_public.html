@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suivi de colis - ColisExpress</title>
+<link rel="icon" href="{% static 'core/img/logo.png' %}">
+<style>
+    header .marque{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+    header .marque img{height:34px;background:#fff;border-radius:8px;padding:3px}
+
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#1c2a44;min-height:100vh;
+background:linear-gradient(135deg,#e6effc,#f4f8ff 55%,#eaf1fd)}
+header{background:#0c2a5b;color:#fff;padding:14px 26px;display:flex;align-items:center;justify-content:space-between}
+header b{font-size:19px}header a{background:#fff;color:#0c2a5b;padding:8px 14px;border-radius:9px;font-size:14px;font-weight:600;text-decoration:none}
+main{max-width:640px;margin:34px auto;padding:0 16px}
+.carte{background:#fff;border:1px solid #e3e9f4;border-radius:14px;padding:22px;box-shadow:0 2px 10px rgba(20,50,110,.05);margin-bottom:16px}
+h1{margin:0 0 6px;font-size:22px}p{color:#6b7a99;margin:0 0 14px;font-size:14px}
+form{display:flex;gap:10px}input{flex:1;border:1px solid #e3e9f4;border-radius:9px;padding:12px;font-size:15px;min-width:0}
+button{background:#1f6feb;color:#fff;border:0;border-radius:9px;padding:12px 20px;font-size:15px;font-weight:600;cursor:pointer}
+.badge{display:inline-block;padding:3px 11px;border-radius:99px;font-size:12.5px;font-weight:600;margin-left:8px;vertical-align:middle}
+.b-bleu{background:#e0ecff;color:#1d4ed8}.b-vert{background:#dcfce7;color:#15803d}.b-orange{background:#ffedd5;color:#c2410c}.b-violet{background:#ede9fe;color:#6d28d9}.b-gris{background:#eceff5;color:#475569}
+.etapes{display:flex;margin:22px 0 6px}.etape{flex:1;text-align:center;position:relative;font-size:13px;color:#6b7a99}
+.etape::before{content:"";position:absolute;top:13px;left:-50%;width:100%;height:3px;background:#dbe4f3}.etape:first-child::before{display:none}
+.etape.fait::before{background:#1f6feb}
+.rond{width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid #dbe4f3;margin:0 auto 6px;position:relative;z-index:1;color:#fff;display:grid;place-items:center;font-size:14px}
+.etape.fait .rond{background:#1f6feb;border-color:#1f6feb}.etape.fait{color:#1c2a44;font-weight:600}
+.erreur{background:#fff4dc;border:1px solid #f5d98f;border-radius:10px;padding:12px 14px;font-size:14px}
+</style>
+</head>
+<body>
+<header><span class="marque"><img src="{% static 'core/img/logo.png' %}" alt="Logo">ColisExpress</span><a href="{% url 'tableau_bord' %}">Espace de gestion</a></header>
+<main>
+ <div class="carte">
+  <h1>Suivi de votre colis</h1><p>Entrez votre numéro de suivi pour connaître son statut.</p>
+  <form method="get"><input name="numero" value="{{ numero }}" placeholder="Ex : CX-0294745"><button type="submit">Suivre</button></form>
+ </div>
+ {% if erreur %}<div class="erreur">{{ erreur }}</div>{% endif %}
+ {% if trouve %}
+ <div class="carte">
+  <h1>{{ trouve.numero }} <span class="badge b-{{ trouve.classe }}">{{ trouve.statut }}</span></h1>
+  <p>Dernier scan : {{ trouve.date }} · agence {{ trouve.agence }} ({{ trouve.agence_nom }})</p>
+  <div class="etapes">{% for e in trouve.etapes %}<div class="etape {% if e.fait %}fait{% endif %}"><div class="rond">{% if e.fait %}&#10003;{% endif %}</div>{{ e.nom }}</div>{% endfor %}</div>
+ </div>
+ {% endif %}
+</main>
+</body>
+</html>

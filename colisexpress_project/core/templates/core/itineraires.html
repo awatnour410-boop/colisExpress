@@ -1,0 +1,31 @@
+{% extends "core/base.html" %}
+{% block titre %}Itinéraires{% endblock %}
+{% block h1 %}Recherche d'itinéraires{% endblock %}
+{% block sous %}Trouvez le meilleur trajet entre deux agences{% endblock %}
+{% block contenu %}
+{% if erreur_neo4j %}<div class="alerte">Neo4j ne répond pas. Démarre-le avec <b>docker start colisexpress_neo4j</b>, attends 1 minute, puis recharge la page.</div>{% endif %}
+<div class="carte" style="margin-top:14px">
+ <form class="barre" method="get">
+  <label>Agence de départ<br>
+   <select name="depart" style="min-width:260px">{% for a in agences %}<option value="{{ a.code }}" {% if a.code == dep %}selected{% endif %}>{{ a.code }} · {{ a.nom }} ({{ a.region }})</option>{% endfor %}</select></label>
+  <label>Agence d'arrivée<br>
+   <select name="arrivee" style="min-width:260px">{% for a in agences %}<option value="{{ a.code }}" {% if a.code == arr %}selected{% endif %}>{{ a.code }} · {{ a.nom }} ({{ a.region }})</option>{% endfor %}</select></label>
+  <button class="btn" type="submit" style="align-self:flex-end">Rechercher</button>
+ </form>
+</div>
+{% if message %}<div class="alerte" style="margin-top:14px">{{ message }}</div>{% endif %}
+<div class="carte" style="margin-top:16px">
+ {% if resultat %}
+  <h2 style="color:#15803d">Itinéraire optimal trouvé (le plus rapide)</h2>
+  <div class="infos" style="margin-bottom:18px">
+   <div>Trajet<b>{{ resultat.trajet }}</b></div>
+   <div>Distance<b>{{ resultat.km }} km</b></div>
+   <div>Temps estimé<b>{{ resultat.duree }}</b></div>
+   <div>Tronçons<b>{{ resultat.nb }}</b></div>
+  </div>
+  <ul class="liste-etapes">
+   {% for e in resultat.etapes %}<li><a href="{% url 'agence_detail' e.code %}"><b>{{ e.code }}</b></a> · {{ e.nom }} <span class="note" style="margin:0">({{ e.region }})</span></li>{% endfor %}
+  </ul>
+ {% else %}<p class="vide">Choisissez deux agences puis cliquez sur « Rechercher ».</p>{% endif %}
+</div>
+{% endblock %}

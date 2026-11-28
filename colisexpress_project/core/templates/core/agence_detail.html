@@ -1,0 +1,41 @@
+{% extends "core/base.html" %}
+{% block titre %}{{ a.nom }}{% endblock %}
+{% block h1 %}{{ a.nom }}{% endblock %}
+{% block sous %}Détails de l'agence {{ a.code }}{% endblock %}
+{% block actions %}<a class="btn clair" href="{% url 'agences' %}">&larr; Retour</a>&nbsp;{% endblock %}
+{% block contenu %}
+<div class="carte" style="margin-top:14px">
+ <div class="infos" style="margin-top:0">
+  <div>Code<b>{{ a.code }}</b></div>
+  <div>Région<b>{{ a.region }}</b></div>
+  <div>Type<b>{% if a.hub %}Hub de la région{% else %}Agence{% endif %}</b></div>
+  <div>Statut<b>{% if a.active %}Active{% else %}Inactive{% endif %}</b></div>
+ </div>
+</div>
+<div class="grille4">
+ <div class="carte kpi"><div class="ico c-vert"><svg class="i" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div><b>{{ livres }}</b><span>Colis livrés</span></div></div>
+ <div class="carte kpi"><div class="ico c-orange"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><b>{{ non_livres }}</b><span>Colis non livrés</span></div></div>
+ <div class="carte kpi"><div class="ico c-bleu"><svg class="i" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div><b>{{ taux }} %</b><span>Taux de livraison</span></div></div>
+ <div class="carte kpi"><div class="ico c-rose"><svg class="i" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div><b>{{ total_evts }}</b><span>Événements (30 jours)</span></div></div>
+</div>
+<div class="grille2">
+ <div class="carte"><h2>Activité de l'agence : événements par jour (30 jours jusqu'au {{ jour_max }})</h2>{% include "core/_courbe.html" with c=courbe %}</div>
+ <div class="carte"><h2>Types d'événements</h2>
+  {% for t in types %}<div class="hbar" style="grid-template-columns:110px 1fr 60px"><span><span class="badge b-{{ t.classe }}">{{ t.nom }}</span></span><div class="piste"><div class="rempl" style="width:{{ t.pct }}%"></div></div><span class="val">{{ t.n }}</span></div>{% endfor %}
+  <p class="note">Colis livrés : dernière agence = celle-ci et colis livré. Non livrés : dernier scan dans cette agence, sans livraison.</p>
+ </div>
+</div>
+<div class="grille-eg">
+ <div class="carte"><h2>Colis non livrés dans cette agence (les 10 plus anciens)</h2>
+  {% if non_livres_liste %}<table><thead><tr><th>N° Colis</th><th>Statut</th><th>Dernier scan</th><th></th></tr></thead><tbody>
+  {% for c in non_livres_liste %}<tr><td><b>{{ c.numero }}</b></td><td><span class="badge b-{{ c.classe }}">{{ c.statut }}</span></td><td>{{ c.date }}</td>
+   <td><a class="oeil" href="{% url 'colis_detail' c.numero %}"><svg class="i" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></a></td></tr>{% endfor %}
+  </tbody></table>{% else %}<p class="vide">Aucun colis non livré ici.</p>{% endif %}
+ </div>
+ <div class="carte"><h2>Agences reliées (routes)</h2>
+  {% if voisines %}<table><thead><tr><th>Agence</th><th>Région</th><th>Durée</th><th>Distance</th></tr></thead><tbody>
+  {% for v in voisines %}<tr><td><a href="{% url 'agence_detail' v.code %}"><b>{{ v.code }}</b></a> · {{ v.nom }}</td><td>{{ v.region }}</td><td>{{ v.duree|floatformat:1 }} h</td><td>{{ v.km|floatformat:0 }} km</td></tr>{% endfor %}
+  </tbody></table>{% else %}<p class="vide">Aucune route.</p>{% endif %}
+ </div>
+</div>
+{% endblock %}

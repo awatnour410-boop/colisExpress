@@ -1,0 +1,8 @@
+{% if c %}
+<svg class="courbe" viewBox="0 0 600 190" role="img">
+ {% for g in c.grille %}<line class="grille" x1="44" x2="588" y1="{{ g.y }}" y2="{{ g.y }}"/><text class="axe" x="38" y="{{ g.y }}" text-anchor="end" dy="3">{{ g.v }}</text>{% endfor %}
+ <polygon class="aire" points="{{ c.aire }}"/>
+ <polyline class="ligne" points="{{ c.ligne }}"/>
+ {% for p in c.pts %}<circle class="point" cx="{{ p.x }}" cy="{{ p.y }}" r="3"><title>{{ p.label }} : {{ p.v }}</title></circle>{% if forloop.counter0|divisibleby:c.pas %}<text class="axe" x="{{ p.x }}" y="184" text-anchor="middle">{{ p.label }}</text>{% endif %}{% endfor %}
+</svg>
+{% else %}<p class="vide">Pas de données.</p>{% endif %}

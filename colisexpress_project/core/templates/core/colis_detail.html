@@ -1,0 +1,33 @@
+{% extends "core/base.html" %}
+{% block titre %}Colis {{ c.numero }}{% endblock %}
+{% block h1 %}Détails d'un colis{% endblock %}
+{% block sous %}Suivi et historique des événements{% endblock %}
+{% block actions %}<a class="btn clair" href="{% url 'colis' %}">&larr; Retour</a>&nbsp;{% endblock %}
+{% block contenu %}
+<div class="grille-eg" style="margin-top:14px">
+ <div class="carte">
+  <h2 style="font-size:22px">{{ c.numero }} <span class="badge b-{{ c.classe }}" style="vertical-align:middle">{{ c.statut }}</span></h2>
+  <div class="infos">
+   <div>Agence de départ<b>{{ c.depart_code }} · {{ c.depart }}</b></div>
+   <div>Dernière agence<b>{{ c.agence }} · {{ c.agence_nom }}</b></div>
+   <div>Dernier scan<b>{{ c.date }}</b></div>
+   <div>Événements<b>{{ c.nb_evts }}{% if c.nb_retards %} · {{ c.nb_retards }} reçu{{ c.nb_retards|pluralize }} en retard{% endif %}</b></div>
+  </div>
+ </div>
+ <div class="carte"><h2>Progression</h2>
+  <div class="etapes">{% for e in etapes %}<div class="etape {% if e.fait %}fait{% endif %}"><div class="rond">{% if e.fait %}&#10003;{% endif %}</div>{{ e.nom }}</div>{% endfor %}</div>
+ </div>
+</div>
+<div class="carte"><h2>Historique des événements</h2>
+ <p class="note" style="margin-top:0">Classés par ordre réel (compteur de Lamport), du plus récent au plus ancien. Un événement « reçu en retard » est arrivé après un événement plus récent.</p>
+ {% if evts %}
+ <ul class="histo">
+  {% for e in evts %}
+  <li><b>{{ e.texte }}</b> <span class="badge b-{{ e.classe }}">n° {{ e.lamport }}</span>
+   {% if e.retard %}<span class="badge b-rouge">reçu en retard</span>{% endif %}<br>
+   <small>{{ e.heure }} · {{ e.agence }} · {{ e.agence_nom }} · terminal {{ e.terminal }}</small></li>
+  {% endfor %}
+ </ul>
+ {% else %}<p class="vide">Aucun événement.</p>{% endif %}
+</div>
+{% endblock %}

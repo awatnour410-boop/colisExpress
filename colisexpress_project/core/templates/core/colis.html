@@ -1,0 +1,31 @@
+{% extends "core/base.html" %}
+{% block titre %}Colis{% endblock %}
+{% block h1 %}Gestion des colis{% endblock %}
+{% block sous %}Consulter et suivre les colis{% endblock %}
+{% block contenu %}
+<div class="carte">
+ <form class="barre" method="get">
+  <input type="text" name="q" value="{{ q }}" placeholder="Rechercher un colis par numéro (ex : CX-0294745)">
+  <select name="filtre">{% for v, nom in filtres %}<option value="{{ v }}" {% if v == filtre %}selected{% endif %}>{{ nom }}</option>{% endfor %}</select>
+  <button class="btn" type="submit">Rechercher</button>
+  {% if q or filtre != 'tous' %}<a class="btn clair" href="{% url 'colis' %}">Effacer</a>{% endif %}
+ </form>
+ {% if message %}<div class="alerte">{{ message }}</div>{% endif %}
+ {% if colis %}
+ <div style="overflow-x:auto"><table>
+  <thead><tr><th>N° Colis</th><th>Dernière agence</th><th>Statut</th><th>Dernier scan</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for c in colis %}
+   <tr><td><b>{{ c.numero }}</b></td>
+       <td>{{ c.agence }} · {{ c.agence_nom }}</td>
+       <td><span class="badge b-{{ c.classe }}">{{ c.statut }}</span></td>
+       <td>{{ c.date }}</td>
+       <td><a class="oeil" href="{% url 'colis_detail' c.numero %}" title="Voir le détail"><svg class="i" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></a></td></tr>
+  {% endfor %}
+  </tbody>
+ </table></div>
+ <div class="pied"><span>{{ colis|length }} colis affichés</span>
+  <span>{% if suivant %}<a class="btn" href="?filtre={{ filtre }}&apres={{ suivant }}">Page suivante &rarr;</a>{% endif %}</span></div>
+ {% elif not message %}<p class="vide">Aucun colis trouvé.</p>{% endif %}
+</div>
+{% endblock %}

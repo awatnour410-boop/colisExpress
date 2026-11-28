@@ -1,0 +1,22 @@
+{% extends "core/base.html" %}
+{% block titre %}Tableau de bord{% endblock %}
+{% block h1 %}Tableau de bord{% endblock %}
+{% block sous %}Vue d'ensemble de l'activité{% endblock %}
+{% block actions %}<a class="btn clair" href="{% url 'actualiser' %}" title="Recompte les colis (30 s environ)">Actualiser</a>&nbsp;{% endblock %}
+{% block contenu %}
+<div class="grille4">
+ <div class="carte kpi"><div class="ico c-bleu"><svg class="i" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div><div><b>{{ nb_colis }}</b><span>Colis traités</span></div></div>
+ <div class="carte kpi"><div class="ico c-rose"><svg class="i" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>{{ nb_agences }}</b><span>Agences</span></div></div>
+ <div class="carte kpi"><div class="ico c-vert"><svg class="i" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div><b>{{ taux }} %</b><span>Taux de livraison</span></div></div>
+ <div class="carte kpi"><div class="ico c-orange"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><b>{{ delai }}</b><span>Délai moyen</span></div></div>
+</div>
+<div class="grille2">
+ <div class="carte"><h2>Activité des colis : colis livrés par jour (14 derniers jours)</h2>{% include "core/_courbe.html" with c=courbe %}</div>
+ <div class="carte souffrance"><h2>Colis en souffrance</h2>
+  <div class="grand">{{ souffrance }}</div>
+  <div>sans scan depuis plus de 72 h</div>
+  <p style="margin-top:16px"><a href="{% url 'colis' %}?filtre=souffrance"><b>Voir détails &rarr;</b></a></p>
+ </div>
+</div>
+<div class="carte"><b>{{ non_livres }}</b> colis ne sont pas encore livrés. <span class="note">Calcul effectué le {{ calcule_le }}. Le bouton « Actualiser » refait le calcul.</span></div>
+{% endblock %}
