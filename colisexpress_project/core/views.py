@@ -2,16 +2,24 @@
 # Les données viennent de donnees.py (Cassandra pour les colis,
 # Neo4j pour les agences et le réseau).
 
+import logging
 from datetime import date, datetime, timedelta
 
 from cassandra.query import SimpleStatement
+from django.contrib import messages
+from django.core.cache import cache
 from django.http import Http404
 from django.shortcuts import redirect, render
-
-def connexion(request):
-    return render(request, "core/connexion.html")
+from django.utils import timezone
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_POST
 
 from . import donnees as d
+from .acces import (accueil_du_compte, adresse_sure, agence_requise,
+                    compte_courant, connexion_requise, siege_requis)
+from .models import CompteAgence
+
+journal = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------
 # OUTILS
@@ -28,6 +36,7 @@ FILTRES = [('tous', 'Tous les statuts'), ('DEPOT', 'Déposé'),
            ('TRANSIT', 'En transit'), ('ARRIVEE', 'Arrivé en agence'),
            ('LIVRAISON', 'Livré'), ('souffrance', 'En souffrance (> 72 h)')]
 PAR_PAGE = 20
+STATUTS_AFFICHES = [(code, LIBELLES[code][0]) for code, _ in ETAPES]
 
 
 def fmt(n):
@@ -80,7 +89,7 @@ def derniers_jours(par_jour, jour_max, nb):
 
 def colis_dict(r):
     lib, classe, etape = LIBELLES.get(r.statut, (str(r.statut), 'gris', 0))
-    return {'numero': r.numero_suivi, 'agence': r.dernier_agence,
+    return {'numero': r.numero_suivi, 'code': r.statut, 'agence': r.dernier_agence,
             'agence_nom': d.nom_agence(r.dernier_agence),
             'statut': lib, 'classe': classe, 'etape': etape,
             'date': heure(r.dernier_event_at)}
@@ -89,6 +98,7 @@ def colis_dict(r):
 # ---------------------------------------------------------------
 # TABLEAU DE BORD
 # ---------------------------------------------------------------
+@connexion_requise
 def tableau_bord(request):
     st = d.get_stats()
     total = st['total']
@@ -104,9 +114,11 @@ def tableau_bord(request):
         'non_livres': fmt(st['non_livres']),
         'courbe': courbe(jours),
         'calcule_le': st['calcule_le'],
+        'agences_choix': d.agences(),
     })
 
 
+@siege_requis
 def actualiser(request):
     d.get_stats(forcer=True)
     return redirect('tableau_bord')
@@ -115,6 +127,7 @@ def actualiser(request):
 # ---------------------------------------------------------------
 # COLIS
 # ---------------------------------------------------------------
+@connexion_requise
 def liste_colis(request):
     s = d.cassandra()
     q = request.GET.get('q', '').strip().upper()
@@ -164,9 +177,11 @@ def liste_colis(request):
         'page': 'colis', 'colis': [colis_dict(r) for r in lignes],
         'q': q, 'filtre': filtre, 'filtres': FILTRES,
         'suivant': suivant, 'message': message,
+        'agences_choix': d.agences(),
     })
 
 
+@connexion_requise
 def colis_detail(request, numero):
     s = d.cassandra()
     r = s.execute("SELECT * FROM colis_statut WHERE numero_suivi = %s",
@@ -197,13 +212,18 @@ def colis_detail(request, numero):
         'nb_evts': len(evts),
         'nb_retards': sum(1 for e in evts if e['retard']),
     })
+    compte = compte_courant(request)
+    peut_supprimer = (compte['role'] == 'siege'
+                      or c['depart_code'] == compte['code'])
     return render(request, 'core/colis_detail.html', {
-        'page': 'colis', 'c': c, 'evts': evts, 'etapes': etapes})
+        'page': 'colis', 'c': c, 'evts': evts, 'etapes': etapes,
+        'peut_supprimer': peut_supprimer, 'statuts': STATUTS_AFFICHES})
 
 
 # ---------------------------------------------------------------
 # AGENCES
 # ---------------------------------------------------------------
+@connexion_requise
 def agences(request):
     st = d.get_stats()
     region = request.GET.get('region', '')
@@ -225,11 +245,9 @@ def agences(request):
         'nb_total': len(toutes)})
 
 
-def agence_detail(request, code):
-    a = d.agence_par_code().get(code)
-    if a is None:
-        raise Http404("Agence introuvable")
-    st = d.get_stats()
+def _contexte_agence(a, st):
+    """Tout ce qu'il faut pour afficher la fiche d'une agence `a` (dictionnaire)."""
+    code = a['code']
     cp = st['par_agence'].get(code, {'livres': 0, 'non_livres': 0})
     par_jour, par_type = d.activite_agence(code, st['jour_max'], 30)
     total_evts = sum(par_type.values())
@@ -238,9 +256,8 @@ def agence_detail(request, code):
         n = par_type.get(t, 0)
         types.append({'nom': LIBELLES[t][0], 'classe': LIBELLES[t][1],
                       'n': fmt(n), 'pct': f"{pct(n, total_evts):.1f}"})
-    vmax = max([p[1] for p in par_jour] or [1]) or 1
-    return render(request, 'core/agence_detail.html', {
-        'page': 'agences', 'a': a,
+    return {
+        'a': a,
         'livres': fmt(cp['livres']), 'non_livres': fmt(cp['non_livres']),
         'taux': f"{pct(cp['livres'], cp['livres'] + cp['non_livres']):.1f}".replace('.', ','),
         'total_evts': fmt(total_evts), 'types': types,
@@ -251,12 +268,163 @@ def agence_detail(request, code):
             for n, s, q in st['non_livres_agence'].get(code, [])],
         'jour_max': date.fromisoformat(st['jour_max']).strftime('%d/%m/%Y')
         if st['jour_max'] else '—',
-    })
+    }
+
+
+@connexion_requise
+def agence_detail(request, code):
+    a = d.agence_par_code().get(code)
+    if a is None:
+        raise Http404("Agence introuvable")
+    contexte = _contexte_agence(a, d.get_stats())
+    return render(request, 'core/agence_detail.html', {'page': 'agences', **contexte})
+
+
+@agence_requise
+def tableau_agence(request):
+    """Tableau de bord d'UNE agence : seulement ses propres chiffres et ses colis."""
+    compte = compte_courant(request)
+    code = compte['code']
+    # Si Neo4j est éteint, l'agence peut quand même travailler.
+    a = d.agence_par_code().get(code) or {
+        'code': code, 'nom': compte['nom'], 'region': '—', 'hub': False, 'active': True}
+    st = d.get_stats()
+    fin = date.today()
+    if st['jour_max']:
+        fin = max(fin, date.fromisoformat(st['jour_max']))
+    contexte = _contexte_agence(a, st)
+    contexte['mes_colis'] = [colis_dict(r) for r in d.colis_deposes(code, fin)]
+    return render(request, 'core/tableau_agence.html',
+                  {'page': 'tableau_agence', **contexte})
+
+
+# ---------------------------------------------------------------
+# AJOUTER / SUPPRIMER UN COLIS (agence : ses colis ; siège : tous)
+# ---------------------------------------------------------------
+@connexion_requise
+@require_POST
+def colis_ajouter(request):
+    compte = compte_courant(request)
+    retour = adresse_sure(request, request.POST.get('next'), accueil_du_compte(compte))
+    if compte['role'] == 'agence':
+        agence = compte['code']                       # une agence ajoute chez elle
+    else:
+        agence = request.POST.get('agence', '').strip()
+        if agence not in d.agence_par_code():
+            messages.error(request, "Choisissez une agence valide.")
+            return redirect(retour)
+    numero = request.POST.get('numero', '').strip().upper()
+    if numero and not d.FORMAT_NUMERO.match(numero):
+        messages.error(request, "Numéro invalide : il doit ressembler à CX-0123456.")
+        return redirect(retour)
+    try:
+        cree = d.ajouter_colis(agence, numero or None)
+    except d.NumeroExiste:
+        messages.error(request, f"Le numéro {numero} existe déjà.")
+    except Exception:
+        journal.exception("Ajout du colis impossible")
+        messages.error(request, "Impossible d'ajouter le colis : Cassandra ne répond pas.")
+    else:
+        messages.success(request, f"Colis {cree} ajouté ({d.nom_agence(agence)}) - statut : Déposé.")
+    return redirect(retour)
+
+
+@connexion_requise
+@require_POST
+def colis_supprimer(request, numero):
+    compte = compte_courant(request)
+    retour = adresse_sure(request, request.POST.get('next'), accueil_du_compte(compte))
+    try:
+        if compte['role'] == 'agence':
+            origine = d.agence_de_depot(numero)
+            if origine is None:
+                messages.error(request, f"Le colis {numero} n'existe pas.")
+                return redirect(retour)
+            if origine != compte['code']:
+                messages.error(request, "Vous pouvez supprimer seulement les colis "
+                                        "déposés dans votre agence.")
+                return redirect(retour)
+        supprime = d.supprimer_colis(numero)
+    except Exception:
+        journal.exception("Suppression du colis impossible")
+        messages.error(request, "Impossible de supprimer le colis : Cassandra ne répond pas.")
+        return redirect(retour)
+    if supprime:
+        messages.success(request, f"Colis {numero} supprimé.")
+    else:
+        messages.error(request, f"Le colis {numero} n'existe pas.")
+    return redirect(retour)
+
+
+@connexion_requise
+@require_POST
+def colis_changer_statut(request, numero):
+    compte = compte_courant(request)
+    nouveau = request.POST.get('statut', '')
+    if nouveau not in d.STATUTS:
+        messages.error(request, "Statut invalide.")
+    else:
+        try:
+            ok = d.changer_statut(numero, nouveau, compte['code'])   # code vide pour le siège
+        except Exception:
+            journal.exception("Changement de statut impossible")
+            messages.error(request, "Cassandra ne répond pas.")
+            return redirect('colis_detail', numero=numero)
+        if ok:
+            messages.success(request, f"Statut du colis {numero} : {dict(STATUTS_AFFICHES)[nouveau]}.")
+        else:
+            messages.error(request, f"Le colis {numero} n'existe pas.")
+    return redirect('colis_detail', numero=numero)
+
+
+@siege_requis
+@require_POST
+def agence_ajouter(request):
+    nom = ' '.join(request.POST.get('nom', '').split())
+    region = request.POST.get('region', '')
+    mot_de_passe = request.POST.get('mot_de_passe', '')
+    if not nom or region not in {a['region'] for a in d.agences()} or len(mot_de_passe) < 6:
+        messages.error(request, "Nom, région et mot de passe (6 caractères minimum) sont obligatoires.")
+    elif CompteAgence.objects.filter(nom__iexact=nom).exists():
+        messages.error(request, "Ce nom d'agence existe déjà.")
+    else:
+        try:
+            code = d.ajouter_agence(nom, region)
+        except Exception:
+            journal.exception("Ajout de l'agence impossible")
+            messages.error(request, "Neo4j ne répond pas.")
+            return redirect('agences')
+        compte = CompteAgence(nom=nom, code_agence=code, role='agence')
+        compte.definir_mot_de_passe(mot_de_passe)
+        compte.save()
+        messages.success(request, f"Agence {nom} ({code}) ajoutée avec son compte.")
+    return redirect('agences')
+
+
+@siege_requis
+@require_POST
+def agence_supprimer(request, code):
+    a = d.agence_par_code().get(code)
+    if a is None:
+        messages.error(request, "Agence introuvable.")
+    elif a['hub']:
+        messages.error(request, "Un hub de région ne peut pas être supprimé.")
+    else:
+        try:
+            d.supprimer_agence(code)
+        except Exception:
+            journal.exception("Suppression de l'agence impossible")
+            messages.error(request, "Neo4j ne répond pas.")
+            return redirect('agences')
+        CompteAgence.objects.filter(code_agence=code).delete()
+        messages.success(request, f"Agence {a['nom']} supprimée.")
+    return redirect('agences')
 
 
 # ---------------------------------------------------------------
 # RÉSEAU et ITINÉRAIRES (Neo4j)
 # ---------------------------------------------------------------
+@connexion_requise
 def reseau(request):
     noeuds, traits, regions = d.disposition_reseau()
     return render(request, 'core/reseau.html', {
@@ -265,6 +433,7 @@ def reseau(request):
         'nb_liaisons': len(traits), 'erreur_neo4j': not noeuds})
 
 
+@connexion_requise
 def itineraires(request):
     ags = d.agences()
     dep = request.GET.get('depart', '')
@@ -298,6 +467,7 @@ COULEURS = {'DEPOT': '#f59e0b', 'TRANSIT': '#2563eb',
             'ARRIVEE': '#7c3aed', 'LIVRAISON': '#16a34a'}
 
 
+@connexion_requise
 def statistiques(request):
     st = d.get_stats()
     total = st['total']
@@ -367,3 +537,51 @@ def suivi_public(request):
                                 for i, (_, nom) in enumerate(ETAPES)]
     return render(request, 'core/suivi_public.html', {
         'numero': numero, 'trouve': trouve, 'erreur': erreur})
+
+
+# ---------------------------------------------------------------
+# CONNEXION / DÉCONNEXION
+# ---------------------------------------------------------------
+MAX_ECHECS = 5            # après 5 erreurs de suite depuis le même poste...
+BLOCAGE_SECONDES = 300    # ...on bloque les essais pendant 5 minutes
+
+
+@never_cache
+def connexion(request):
+    if compte_courant(request):
+        return redirect(accueil_du_compte(compte_courant(request)))
+    suivant = request.POST.get('next') or request.GET.get('next', '')
+    erreur, nom = '', ''
+    if request.method == 'POST':
+        nom = ' '.join(request.POST.get('nom', '').split())
+        mot_de_passe = request.POST.get('mot_de_passe', '')
+        cle = f"echecs-connexion:{request.META.get('REMOTE_ADDR', '?')}"
+        echecs = cache.get(cle, 0)
+        if echecs >= MAX_ECHECS:
+            erreur = "Trop d'essais. Réessayez dans 5 minutes."
+        else:
+            compte = (CompteAgence.objects.filter(nom__iexact=nom, actif=True).first()
+                      if nom else None)
+            if compte and compte.verifier_mot_de_passe(mot_de_passe):
+                cache.delete(cle)
+                request.session.cycle_key()          # nouvelle session = plus sûr
+                request.session['compte'] = {
+                    'role': compte.role, 'code': compte.code_agence, 'nom': compte.nom,
+                    'initiales': 'CE' if compte.role == 'siege'
+                    else (compte.code_agence[3:] or compte.nom[:2].upper()),
+                }
+                compte.derniere_connexion = timezone.now()
+                compte.save(update_fields=['derniere_connexion'])
+                return redirect(adresse_sure(
+                    request, suivant, accueil_du_compte(request.session['compte'])))
+            cache.set(cle, echecs + 1, BLOCAGE_SECONDES)
+            # même message si le nom OU le mot de passe est faux
+            erreur = "Nom de l'agence ou mot de passe incorrect."
+    return render(request, 'core/connexion.html',
+                  {'erreur': erreur, 'nom': nom, 'next': suivant})
+
+
+@require_POST
+def deconnexion(request):
+    request.session.flush()
+    return redirect('suivi_public')

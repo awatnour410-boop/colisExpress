@@ -12,6 +12,7 @@
   <div>Statut<b>{% if a.active %}Active{% else %}Inactive{% endif %}</b></div>
  </div>
 </div>
+{% block bloc_colis %}{% endblock %}
 <div class="grille4">
  <div class="carte kpi"><div class="ico c-vert"><svg class="i" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div><b>{{ livres }}</b><span>Colis livrés</span></div></div>
  <div class="carte kpi"><div class="ico c-orange"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><b>{{ non_livres }}</b><span>Colis non livrés</span></div></div>
@@ -34,7 +35,7 @@
  </div>
  <div class="carte"><h2>Agences reliées (routes)</h2>
   {% if voisines %}<table><thead><tr><th>Agence</th><th>Région</th><th>Durée</th><th>Distance</th></tr></thead><tbody>
-  {% for v in voisines %}<tr><td><a href="{% url 'agence_detail' v.code %}"><b>{{ v.code }}</b></a> · {{ v.nom }}</td><td>{{ v.region }}</td><td>{{ v.duree|floatformat:1 }} h</td><td>{{ v.km|floatformat:0 }} km</td></tr>{% endfor %}
+  {% for v in voisines %}<tr><td>{% if compte.role == 'siege' %}<a href="{% url 'agence_detail' v.code %}"><b>{{ v.code }}</b></a>{% else %}<b>{{ v.code }}</b>{% endif %} · {{ v.nom }}</td><td>{{ v.region }}</td><td>{{ v.duree|floatformat:1 }} h</td><td>{{ v.km|floatformat:0 }} km</td></tr>{% endfor %}
   </tbody></table>{% else %}<p class="vide">Aucune route.</p>{% endif %}
  </div>
 </div>

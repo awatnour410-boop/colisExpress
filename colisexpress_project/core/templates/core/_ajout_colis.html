@@ -1,0 +1,23 @@
+<dialog id="dlgAjout">
+ <form class="form-dlg" method="post" action="{% url 'colis_ajouter' %}">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <h2>Ajouter un colis</h2>
+  {% if compte.role == 'siege' %}
+  <label>Agence de dépôt
+   <select name="agence" required>
+    <option value="">Choisir...</option>
+    {% for a in agences_choix %}<option value="{{ a.code }}">{{ a.code }} · {{ a.nom }}</option>{% endfor %}
+   </select>
+  </label>
+  {% endif %}
+  <label>Numéro du colis (facultatif)
+   <input type="text" name="numero" placeholder="CX-0123456" maxlength="10" autocomplete="off">
+  </label>
+  <p class="note" style="margin:0">Si le numéro est vide, il est créé automatiquement. Le statut de départ est « Déposé ».</p>
+  <div class="actions">
+   <button type="button" class="btn clair" data-fermer>Annuler</button>
+   <button type="submit" class="btn">Ajouter</button>
+  </div>
+ </form>
+</dialog>

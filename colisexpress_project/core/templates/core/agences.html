@@ -2,7 +2,28 @@
 {% block titre %}Agences{% endblock %}
 {% block h1 %}Gestion des agences{% endblock %}
 {% block sous %}Gérer les agences du réseau ({{ nb_total }} agences){% endblock %}
+{% block actions %}{% if compte.role == 'siege' %}<button type="button" class="btn" data-ouvrir="dlgAgence">+ Ajouter une agence</button>&nbsp;{% endif %}{% endblock %}
 {% block contenu %}
+{% if compte.role == 'siege' %}
+<dialog id="dlgAgence">
+ <form class="form-dlg" method="post" action="{% url 'agence_ajouter' %}">
+  {% csrf_token %}
+  <h2>Ajouter une agence</h2>
+  <label>Nom de l'agence <input type="text" name="nom" required></label>
+  <label>Région
+   <select name="region" required>
+    <option value="">Choisir...</option>
+    {% for r in regions %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
+   </select>
+  </label>
+  <label>Mot de passe de l'agence <input type="text" name="mot_de_passe" minlength="6" required autocomplete="off"></label>
+  <div class="actions">
+   <button type="button" class="btn clair" data-fermer>Annuler</button>
+   <button type="submit" class="btn">Ajouter</button>
+  </div>
+ </form>
+</dialog>
+{% endif %}
 {% if erreur_neo4j %}<div class="alerte">Neo4j ne répond pas. Démarre-le avec <b>docker start colisexpress_neo4j</b>, attends 1 minute, puis recharge la page.</div>{% endif %}
 <div class="carte">
  <form class="barre" method="get">
@@ -18,7 +39,9 @@
     <td>{% if a.hub %}<span class="badge b-bleu">Hub</span>{% else %}Agence{% endif %}</td>
     <td>{{ a.livres }}</td><td>{{ a.non_livres }}</td>
     <td>{% if a.active %}<span class="badge b-vert">Active</span>{% else %}<span class="badge b-gris">Inactive</span>{% endif %}</td>
-    <td><a class="oeil" href="{% url 'agence_detail' a.code %}" title="Voir le détail"><svg class="i" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></a></td></tr>
+    <td><div class="ligne-actions"><a class="oeil" href="{% url 'agence_detail' a.code %}" title="Voir le détail"><svg class="i" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></a>
+    {% if compte.role == 'siege' and not a.hub %}<form method="post" action="{% url 'agence_supprimer' a.code %}" data-confirmer="Supprimer l'agence {{ a.nom }} ?">{% csrf_token %}<button type="submit" class="oeil sup" title="Supprimer l'agence"><svg class="i" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button></form>{% endif %}
+    </div></td></tr>
   {% empty %}<tr><td colspan="8" class="vide">Aucune agence.</td></tr>
   {% endfor %}
   </tbody>

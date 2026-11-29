@@ -5,13 +5,16 @@
 import heapq
 import json
 import math
+import re
+import secrets
 from collections import defaultdict
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from cassandra.cluster import Cluster
 from cassandra.concurrent import execute_concurrent_with_args
-from cassandra.query import SimpleStatement
+from cassandra.query import BatchStatement, SimpleStatement
+from cassandra.util import uuid_from_time
 from neo4j import GraphDatabase
 
 # ---------------------------------------------------------------
@@ -323,3 +326,255 @@ def activite_agence(code, jour_max, nb_jours=30):
                 n += 1
         par_jour.append((j.strftime('%d/%m'), n))
     return par_jour, dict(par_type)
+
+
+# ---------------------------------------------------------------
+# 5. CASSANDRA : ajouter et supprimer un colis
+# ---------------------------------------------------------------
+# Un colis vit dans 4 tables (voir cassandra_schema.cql et remplir_q4.py) :
+#   colis_statut                 1 ligne  : l'état actuel
+#   evenements_par_colis         1 ligne par événement (historique)
+#   evenements_par_agence_jour   1 ligne par événement (vue par agence)
+#   colis_non_livres             1 ligne tant que le colis n'est pas livré
+# Ajouter ou supprimer un colis = écrire dans les 4 tables, en un seul BATCH.
+FORMAT_NUMERO = re.compile(r"^CX-\d{7}$")
+DERIVE_MAX = 300          # secondes : l'horloge d'un terminal dérive de 5 min au plus
+_prep = {}
+
+
+class NumeroExiste(Exception):
+    """Ce numéro de suivi est déjà utilisé."""
+
+
+def _preparer(cql):
+    """Prépare une requête CQL une seule fois puis la réutilise."""
+    if cql not in _prep:
+        _prep[cql] = cassandra().prepare(cql)
+    return _prep[cql]
+
+
+def _maintenant():
+    """Heure UTC sans fuseau, comme le font les timestamps lus dans Cassandra."""
+    return datetime.now(timezone.utc).replace(tzinfo=None)
+
+
+def _numero_au_hasard():
+    return f"CX-{5_000_000 + secrets.randbelow(5_000_000)}"   # CX-5000000 ... CX-9999999
+
+
+def ajouter_colis(agence_code, numero=None):
+    """Enregistre un nouveau colis déposé à l'agence `agence_code`.
+    Sans `numero`, un numéro libre est généré. Renvoie le numéro.
+    Lève NumeroExiste si le numéro demandé est déjà pris."""
+    s = cassandra()
+    maintenant = _maintenant()
+    essais = [numero] if numero else [_numero_au_hasard() for _ in range(10)]
+    retenu = None
+    for n in essais:
+        # IF NOT EXISTS : Cassandra réserve le numéro, même si 2 personnes
+        # ajoutent un colis au même instant.
+        r = s.execute(
+            "INSERT INTO colis_statut (numero_suivi, statut, dernier_event_at, "
+            "dernier_agence, livre) VALUES (%s, 'DEPOT', %s, %s, false) IF NOT EXISTS",
+            [n, maintenant, agence_code], timeout=30)
+        if r.was_applied:
+            retenu = n
+            break
+    if retenu is None:
+        raise NumeroExiste(numero or "numéro")
+
+    event_id = uuid_from_time(maintenant)
+    lot = BatchStatement()
+    lot.add(_preparer(
+        "INSERT INTO evenements_par_colis (numero_suivi, event_id, type_evenement, "
+        "agence_code, terminal_id, horodatage_terminal, lamport) VALUES (?,?,?,?,?,?,?)"),
+        (retenu, event_id, 'DEPOT', agence_code, f"WEB-{agence_code}", maintenant, 1))
+    lot.add(_preparer(
+        "INSERT INTO evenements_par_agence_jour (agence_code, jour, type_evenement, "
+        "event_id, numero_suivi) VALUES (?,?,?,?,?)"),
+        (agence_code, maintenant.date(), 'DEPOT', event_id, retenu))
+    lot.add(_preparer(
+        "INSERT INTO colis_non_livres (groupe, dernier_event_at, numero_suivi, "
+        "statut, dernier_agence) VALUES (0, ?, ?, ?, ?)"),
+        (maintenant, retenu, 'DEPOT', agence_code))
+    try:
+        s.execute(lot, timeout=30)
+    except Exception:
+        s.execute("DELETE FROM colis_statut WHERE numero_suivi = %s", [retenu])
+        raise
+    ajuster_stats(1, 'DEPOT', agence_code, False)      # le tableau de bord monte de 1
+    return retenu
+
+
+def agence_de_depot(numero):
+    """Code de l'agence où le colis a été déposé (1er événement), ou None."""
+    rows = list(cassandra().execute(
+        "SELECT type_evenement, agence_code, lamport FROM evenements_par_colis "
+        "WHERE numero_suivi = %s", [numero]))
+    if not rows:
+        return None
+    depots = [r for r in rows if r.type_evenement == 'DEPOT'] or rows
+    return min(depots, key=lambda r: r.lamport or 0).agence_code
+
+
+def supprimer_colis(numero):
+    """Efface le colis de toutes les tables. Renvoie False s'il n'existe pas."""
+    s = cassandra()
+    st = s.execute("SELECT numero_suivi, statut, dernier_agence, dernier_event_at, livre "
+                   "FROM colis_statut "
+                   "WHERE numero_suivi = %s", [numero]).one()
+    if st is None:
+        return False
+    evts = list(s.execute(
+        "SELECT event_id, type_evenement, agence_code, horodatage_terminal "
+        "FROM evenements_par_colis WHERE numero_suivi = %s", [numero]))
+
+    lot = BatchStatement()
+    del_ag = _preparer("DELETE FROM evenements_par_agence_jour WHERE agence_code = ? "
+                       "AND jour = ? AND type_evenement = ? AND event_id = ?")
+    for e in evts:
+        h = e.horodatage_terminal
+        if h is None:
+            continue
+        # Le jour a été calculé avec l'heure VRAIE ; l'heure du terminal dérive
+        # de 5 min au plus : on essaie donc les jours possibles (1, ou 2 vers minuit).
+        jours = {(h - timedelta(seconds=DERIVE_MAX)).date(),
+                 (h + timedelta(seconds=DERIVE_MAX)).date()}
+        for j in jours:
+            lot.add(del_ag, (e.agence_code, j, e.type_evenement, e.event_id))
+    if not st.livre and st.dernier_event_at is not None:
+        lot.add(_preparer("DELETE FROM colis_non_livres WHERE groupe = 0 "
+                          "AND dernier_event_at = ? AND numero_suivi = ?"),
+                (st.dernier_event_at, numero))
+    lot.add(_preparer("DELETE FROM evenements_par_colis WHERE numero_suivi = ?"), (numero,))
+    lot.add(_preparer("DELETE FROM colis_statut WHERE numero_suivi = ?"), (numero,))
+    s.execute(lot, timeout=60)
+    ajuster_stats(-1, st.statut, st.dernier_agence, st.livre)   # le tableau de bord baisse de 1
+    return True
+
+
+def colis_deposes(agence_code, fin, limite=50, nb_jours=90):
+    """Les `limite` derniers colis déposés dans l'agence (les plus récents d'abord).
+    On remonte jour par jour depuis `fin` et on s'arrête dès qu'on en a assez.
+    Renvoie une liste de lignes de la table colis_statut."""
+    s = cassandra()
+    prep = _preparer("SELECT event_id, numero_suivi FROM evenements_par_agence_jour "
+                     "WHERE agence_code = ? AND jour = ? AND type_evenement = 'DEPOT'")
+    numeros = []
+    for i in range(nb_jours):
+        rows = list(s.execute(prep, (agence_code, fin - timedelta(days=i))))
+        rows.sort(key=lambda r: r.event_id.time, reverse=True)
+        numeros += [r.numero_suivi for r in rows]
+        if len(numeros) >= limite:
+            break
+    numeros = numeros[:limite]
+    prep_st = _preparer("SELECT * FROM colis_statut WHERE numero_suivi = ?")
+    reponses = execute_concurrent_with_args(
+        s, prep_st, [(n,) for n in numeros], concurrency=20,
+        raise_on_first_error=False)
+    lignes = []
+    for ok, rows in reponses:
+        r = rows.one() if ok else None
+        if r is not None:                    # absent = supprimé entre-temps
+            lignes.append(r)
+    return lignes
+
+
+# ---------------------------------------------------------------
+# 6. Les chiffres du tableau de bord suivent les ajouts / suppressions
+# ---------------------------------------------------------------
+def ajuster_stats(delta, statut, agence, livre):
+    """delta = +1 (colis ajouté) ou -1 (colis enlevé). Corrige stats_cache.json
+    sans tout recompter. Le bouton « Actualiser » refait le calcul exact."""
+    try:
+        st = json.loads(FICHIER_CACHE.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return                                  # pas de cache : il sera recalculé
+    cle = 'livres' if livre else 'non_livres'
+    st['total'] = max(0, st['total'] + delta)
+    st[cle] = max(0, st[cle] + delta)
+    st['par_statut'][statut] = max(0, st['par_statut'].get(statut, 0) + delta)
+    ag = st['par_agence'].setdefault(agence, {'livres': 0, 'non_livres': 0})
+    ag[cle] = max(0, ag[cle] + delta)
+    try:
+        FICHIER_CACHE.write_text(json.dumps(st), encoding='utf-8')
+    except OSError:
+        pass
+
+
+# ---------------------------------------------------------------
+# 7. Changer le statut d'un colis (Déposé / En transit / Arrivé / Livré)
+# ---------------------------------------------------------------
+STATUTS = ['DEPOT', 'TRANSIT', 'ARRIVEE', 'LIVRAISON']
+
+
+def changer_statut(numero, nouveau, agence_code=''):
+    """Ajoute un événement et met à jour l'état du colis. False si le colis n'existe pas.
+    `agence_code` vide (siège) : on garde l'agence actuelle du colis."""
+    s = cassandra()
+    st = s.execute("SELECT * FROM colis_statut WHERE numero_suivi = %s", [numero]).one()
+    if st is None:
+        return False
+    agence_code = agence_code or st.dernier_agence
+    lamports = [e.lamport or 0 for e in s.execute(
+        "SELECT lamport FROM evenements_par_colis WHERE numero_suivi = %s", [numero])]
+    maintenant = _maintenant()
+    event_id = uuid_from_time(maintenant)
+    livre = (nouveau == 'LIVRAISON')
+
+    lot = BatchStatement()
+    lot.add(_preparer(
+        "INSERT INTO evenements_par_colis (numero_suivi, event_id, type_evenement, "
+        "agence_code, terminal_id, horodatage_terminal, lamport) VALUES (?,?,?,?,?,?,?)"),
+        (numero, event_id, nouveau, agence_code, f"WEB-{agence_code}", maintenant,
+         max(lamports, default=0) + 1))
+    lot.add(_preparer(
+        "INSERT INTO evenements_par_agence_jour (agence_code, jour, type_evenement, "
+        "event_id, numero_suivi) VALUES (?,?,?,?,?)"),
+        (agence_code, maintenant.date(), nouveau, event_id, numero))
+    lot.add(_preparer(
+        "UPDATE colis_statut SET statut = ?, dernier_event_at = ?, dernier_agence = ?, "
+        "livre = ? WHERE numero_suivi = ?"),
+        (nouveau, maintenant, agence_code, livre, numero))
+    if not st.livre and st.dernier_event_at is not None:      # on enlève l'ancienne ligne
+        lot.add(_preparer("DELETE FROM colis_non_livres WHERE groupe = 0 "
+                          "AND dernier_event_at = ? AND numero_suivi = ?"),
+                (st.dernier_event_at, numero))
+    if not livre:                                             # sauf si le colis est livré
+        lot.add(_preparer(
+            "INSERT INTO colis_non_livres (groupe, dernier_event_at, numero_suivi, "
+            "statut, dernier_agence) VALUES (0, ?, ?, ?, ?)"),
+            (maintenant, numero, nouveau, agence_code))
+    s.execute(lot, timeout=30)
+    ajuster_stats(-1, st.statut, st.dernier_agence, st.livre)   # on retire l'ancien état
+    ajuster_stats(1, nouveau, agence_code, livre)               # on ajoute le nouveau
+    return True
+
+
+# ---------------------------------------------------------------
+# 8. Ajouter / supprimer une agence (Neo4j) - réservé à Colis Express
+# ---------------------------------------------------------------
+def ajouter_agence(nom, region):
+    """Crée l'agence dans Neo4j et la relie au hub de sa région. Renvoie son code."""
+    global _agences, _liaisons
+    liste = agences()
+    numero = max([int(a['code'][3:]) for a in liste] or [0]) + 1
+    code = f"AG-{numero:03d}"
+    rang = sum(1 for a in liste if a['region'] == region)
+    with neo4j_driver().session() as s:
+        s.run("CREATE (a:Agence {code: $code, nom: $nom, region: $region, hub: false, "
+              "rang: $rang, taille: $taille, active: true})",
+              code=code, nom=nom, region=region, rang=rang, taille=rang + 1)
+        s.run("MATCH (h:Agence {region: $region, hub: true}), (a:Agence {code: $code}) "
+              "MERGE (h)-[l:LIAISON]->(a) "
+              "SET l.type = 'region', l.duree_h = 1.0, l.distance_km = 60.0",
+              region=region, code=code)
+    _agences = _liaisons = None                 # on relira Neo4j
+    return code
+
+
+def supprimer_agence(code):
+    global _agences, _liaisons
+    with neo4j_driver().session() as s:
+        s.run("MATCH (a:Agence {code: $code}) DETACH DELETE a", code=code)
+    _agences = _liaisons = None

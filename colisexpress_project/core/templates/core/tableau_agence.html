@@ -1,0 +1,27 @@
+{% extends "core/agence_detail.html" %}
+{% block titre %}Mon tableau de bord{% endblock %}
+{% block h1 %}{{ a.nom }}{% endblock %}
+{% block sous %}Mon tableau de bord · agence {{ a.code }}{% endblock %}
+{% block actions %}<button type="button" class="btn" data-ouvrir="dlgAjout">+ Ajouter un colis</button>&nbsp;{% endblock %}
+{% block bloc_colis %}
+{% include "core/_ajout_colis.html" %}
+<div class="carte" style="margin-bottom:16px">
+ <h2>Colis déposés dans mon agence</h2>
+ {% if mes_colis %}
+ <div style="overflow-x:auto"><table>
+  <thead><tr><th>N° Colis</th><th>Statut</th><th>Dernier scan</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for c in mes_colis %}
+   <tr><td><b>{{ c.numero }}</b></td>
+    <td><span class="badge b-{{ c.classe }}">{{ c.statut }}</span></td>
+    <td>{{ c.date }}</td>
+    <td><div class="ligne-actions">
+     <a class="oeil" href="{% url 'colis_detail' c.numero %}" title="Voir le détail"><svg class="i" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></a>
+     <form method="post" action="{% url 'colis_supprimer' c.numero %}" data-confirmer="Supprimer définitivement le colis {{ c.numero }} ?">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button type="submit" class="oeil sup" title="Supprimer"><svg class="i" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button></form>
+    </div></td></tr>
+  {% endfor %}
+  </tbody>
+ </table></div>
+ {% else %}<p class="vide">Aucun colis déposé récemment dans cette agence.</p>{% endif %}
+</div>
+{% endblock %}

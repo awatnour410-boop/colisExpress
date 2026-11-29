@@ -2,7 +2,10 @@
 {% block titre %}Colis {{ c.numero }}{% endblock %}
 {% block h1 %}Détails d'un colis{% endblock %}
 {% block sous %}Suivi et historique des événements{% endblock %}
-{% block actions %}<a class="btn clair" href="{% url 'colis' %}">&larr; Retour</a>&nbsp;{% endblock %}
+{% block actions %}
+{% if peut_supprimer %}<form method="post" action="{% url 'colis_supprimer' c.numero %}" data-confirmer="Supprimer définitivement le colis {{ c.numero }} ?" style="display:inline">{% csrf_token %}<button type="submit" class="btn danger">Supprimer ce colis</button></form>&nbsp;{% endif %}
+<a class="btn clair" href="{% if compte.role == 'siege' %}{% url 'colis' %}{% else %}{% url 'tableau_agence' %}{% endif %}">&larr; Retour</a>&nbsp;
+{% endblock %}
 {% block contenu %}
 <div class="grille-eg" style="margin-top:14px">
  <div class="carte">
@@ -17,6 +20,17 @@
  <div class="carte"><h2>Progression</h2>
   <div class="etapes">{% for e in etapes %}<div class="etape {% if e.fait %}fait{% endif %}"><div class="rond">{% if e.fait %}&#10003;{% endif %}</div>{{ e.nom }}</div>{% endfor %}</div>
  </div>
+</div>
+<div class="carte" style="margin-bottom:16px"><h2>Changer le statut du colis</h2>
+ <div class="ligne-actions">
+  {% for code, nom in statuts %}
+  <form method="post" action="{% url 'colis_changer_statut' c.numero %}">{% csrf_token %}
+   <input type="hidden" name="statut" value="{{ code }}">
+   <button type="submit" class="btn {% if code != c.code %}clair{% endif %}">{{ nom }}</button>
+  </form>
+  {% endfor %}
+ </div>
+ <p class="note">Le bouton bleu est le statut actuel. Chaque clic ajoute un événement dans l'historique.</p>
 </div>
 <div class="carte"><h2>Historique des événements</h2>
  <p class="note" style="margin-top:0">Classés par ordre réel (compteur de Lamport), du plus récent au plus ancien. Un événement « reçu en retard » est arrivé après un événement plus récent.</p>

@@ -2,8 +2,9 @@
 {% block titre %}Tableau de bord{% endblock %}
 {% block h1 %}Tableau de bord{% endblock %}
 {% block sous %}Vue d'ensemble de l'activité{% endblock %}
-{% block actions %}<a class="btn clair" href="{% url 'actualiser' %}" title="Recompte les colis (30 s environ)">Actualiser</a>&nbsp;{% endblock %}
+{% block actions %}<button type="button" class="btn" data-ouvrir="dlgAjout">+ Ajouter un colis</button>&nbsp;<a class="btn clair" href="{% url 'actualiser' %}" title="Recompte les colis (30 s environ)">Actualiser</a>&nbsp;{% endblock %}
 {% block contenu %}
+{% include "core/_ajout_colis.html" %}
 <div class="grille4">
  <div class="carte kpi"><div class="ico c-bleu"><svg class="i" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div><div><b>{{ nb_colis }}</b><span>Colis traités</span></div></div>
  <div class="carte kpi"><div class="ico c-rose"><svg class="i" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>{{ nb_agences }}</b><span>Agences</span></div></div>
