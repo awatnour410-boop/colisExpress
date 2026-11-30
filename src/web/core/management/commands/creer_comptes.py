@@ -33,10 +33,19 @@ class Command(BaseCommand):
                             help="Nouveau mot de passe pour ces comptes (ex : AG-001 siege)")
         parser.add_argument('--mot-de-passe', dest='mot_de_passe',
                             help="Mot de passe choisi (un seul compte à la fois)")
+        parser.add_argument('--mot-de-passe-env', dest='mot_de_passe_env', metavar='VARIABLE',
+                            help="Lire le mot de passe dans cette variable d'environnement (.env)")
+        parser.add_argument('--silencieux', action='store_true',
+                            help="N'afficher aucun mot de passe (ils ne sont écrits que dans le CSV)")
         parser.add_argument('--csv', default=str(settings.BASE_DIR / 'comptes_a_distribuer.csv'),
                             help="Fichier où écrire les mots de passe créés")
 
     def handle(self, *args, **opts):
+        if opts.get('mot_de_passe_env'):
+            import os
+            opts['mot_de_passe'] = os.environ.get(opts['mot_de_passe_env']) or None
+            if not opts['mot_de_passe']:
+                raise CommandError(f"Variable {opts['mot_de_passe_env']} absente ou vide.")
         cibles = opts['reinitialiser']
         if opts['mot_de_passe'] and not (cibles and len(cibles) == 1):
             raise CommandError("--mot-de-passe demande --reinitialiser avec UN seul compte.")
@@ -57,6 +66,9 @@ class Command(BaseCommand):
             w.writerow(['Nom (à saisir)', 'Code', 'Mot de passe', 'Action'])
             w.writerows(crees)
 
+        if opts['silencieux']:
+            self.stdout.write(f"{len(crees)} compte(s) prêt(s) ; mots de passe non affichés.")
+            return
         self.stdout.write(self.style.SUCCESS(f"\n{len(crees)} compte(s) :\n"))
         for nom, code, mdp, action in crees:
             self.stdout.write(f"  {nom:<26} {code or '-':<8} {mdp}   ({action})")

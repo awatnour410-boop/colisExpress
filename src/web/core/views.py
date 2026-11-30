@@ -5,6 +5,8 @@
 import logging
 from datetime import date, datetime, timedelta
 
+from types import SimpleNamespace
+
 from cassandra.query import SimpleStatement
 from django.contrib import messages
 from django.core.cache import cache
@@ -13,6 +15,8 @@ from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
+
+from src import requetes
 
 from . import donnees as d
 from .acces import (accueil_du_compte, adresse_sure, agence_requise,
@@ -27,16 +31,17 @@ journal = logging.getLogger(__name__)
 LIBELLES = {                       # statut Cassandra -> (texte, couleur, étape)
     'DEPOT': ('Déposé', 'orange', 1),
     'TRANSIT': ('En transit', 'bleu', 2),
+    'TRI': ('Tri en agence', 'bleu', 2),
     'ARRIVEE': ('Arrivé en agence', 'violet', 3),
     'LIVRAISON': ('Livré', 'vert', 4),
 }
 ETAPES = [('DEPOT', 'Dépôt'), ('TRANSIT', 'Transit'),
           ('ARRIVEE', 'Arrivée'), ('LIVRAISON', 'Livraison')]
 FILTRES = [('tous', 'Tous les statuts'), ('DEPOT', 'Déposé'),
-           ('TRANSIT', 'En transit'), ('ARRIVEE', 'Arrivé en agence'),
+           ('TRANSIT', 'En transit'), ('TRI', 'Tri en agence'), ('ARRIVEE', 'Arrivé en agence'),
            ('LIVRAISON', 'Livré'), ('souffrance', 'En souffrance (> 72 h)')]
 PAR_PAGE = 20
-STATUTS_AFFICHES = [(code, LIBELLES[code][0]) for code, _ in ETAPES]
+STATUTS_AFFICHES = [(code, LIBELLES[code][0]) for code in LIBELLES]   # TRI compris
 
 
 def fmt(n):
@@ -98,7 +103,7 @@ def colis_dict(r):
 # ---------------------------------------------------------------
 # TABLEAU DE BORD
 # ---------------------------------------------------------------
-@connexion_requise
+@siege_requis
 def tableau_bord(request):
     st = d.get_stats()
     total = st['total']
@@ -127,7 +132,7 @@ def actualiser(request):
 # ---------------------------------------------------------------
 # COLIS
 # ---------------------------------------------------------------
-@connexion_requise
+@siege_requis
 def liste_colis(request):
     s = d.cassandra()
     q = request.GET.get('q', '').strip().upper()
@@ -141,14 +146,13 @@ def liste_colis(request):
         lignes = [r] if r else []
         if not r:
             message = f"Aucun colis ne porte le numéro {q}."
-    elif filtre == 'souffrance':                     # table dédiée (Q4)
-        seuil = datetime.utcnow() - timedelta(hours=72)
-        rows = s.execute(
-            "SELECT numero_suivi, statut, dernier_event_at, dernier_agence "
-            "FROM colis_non_livres WHERE groupe = 0 AND dernier_event_at < %s "
-            "LIMIT 100", [seuil], timeout=60)
-        lignes = list(rows)
-        message = "Les 100 colis sans scan depuis le plus longtemps."
+    elif filtre == 'souffrance':                     # Q4 : table colis_non_livres (une partition par agence)
+        res = requetes.colis_en_souffrance(limite=100)
+        lignes = [SimpleNamespace(numero_suivi=c['numero'], statut=c['statut'],
+                                  dernier_event_at=c['dernier_scan'], dernier_agence=c['agence'])
+                  for c in res['colis']]
+        message = (f"{res['total']} colis sans scan depuis plus de 72 h à la date de référence "
+                   f"{heure(res['reference'])} ; les 100 plus anciens sont affichés.")
     else:                                            # parcours page par page
         if apres:
             req = SimpleStatement("SELECT * FROM colis_statut "
@@ -223,7 +227,7 @@ def colis_detail(request, numero):
 # ---------------------------------------------------------------
 # AGENCES
 # ---------------------------------------------------------------
-@connexion_requise
+@siege_requis
 def agences(request):
     st = d.get_stats()
     region = request.GET.get('region', '')
@@ -271,7 +275,7 @@ def _contexte_agence(a, st):
     }
 
 
-@connexion_requise
+@siege_requis
 def agence_detail(request, code):
     a = d.agence_par_code().get(code)
     if a is None:
@@ -424,7 +428,7 @@ def agence_supprimer(request, code):
 # ---------------------------------------------------------------
 # RÉSEAU et ITINÉRAIRES (Neo4j)
 # ---------------------------------------------------------------
-@connexion_requise
+@siege_requis
 def reseau(request):
     noeuds, traits, regions = d.disposition_reseau()
     return render(request, 'core/reseau.html', {
@@ -433,7 +437,7 @@ def reseau(request):
         'nb_liaisons': len(traits), 'erreur_neo4j': not noeuds})
 
 
-@connexion_requise
+@siege_requis
 def itineraires(request):
     ags = d.agences()
     dep = request.GET.get('depart', '')
@@ -463,17 +467,17 @@ def itineraires(request):
 # ---------------------------------------------------------------
 # STATISTIQUES
 # ---------------------------------------------------------------
-COULEURS = {'DEPOT': '#f59e0b', 'TRANSIT': '#2563eb',
+COULEURS = {'DEPOT': '#f59e0b', 'TRANSIT': '#2563eb', 'TRI': '#0891b2',
             'ARRIVEE': '#7c3aed', 'LIVRAISON': '#16a34a'}
 
 
-@connexion_requise
+@siege_requis
 def statistiques(request):
     st = d.get_stats()
     total = st['total']
     # répartition par statut + dégradé du camembert
     statuts, debut, morceaux = [], 0.0, []
-    for code, _ in ETAPES:
+    for code in LIBELLES:                       # les 5 statuts, TRI compris : total = 100 %
         n = st['par_statut'].get(code, 0)
         p = pct(n, total)
         statuts.append({'nom': LIBELLES[code][0], 'n': fmt(n),

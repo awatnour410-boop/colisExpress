@@ -156,12 +156,14 @@ body.menu .nav{left:0}.burger{display:block}.main{padding:0 14px 30px}.hbar{grid
  {% if compte.role == 'agence' %}
  <a href="{% url 'tableau_agence' %}" class="{% if page == 'tableau_agence' %}actif{% endif %}"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Mon tableau de bord</a>
  {% endif %}
+ {% if compte.role == 'siege' %}{# menu réservé au siège (bug B6) #}
  <a href="{% url 'tableau_bord' %}" class="{% if page == 'tableau' %}actif{% endif %}"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Tableau de bord</a>
  <a href="{% url 'colis' %}" class="{% if page == 'colis' %}actif{% endif %}"><svg class="i" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>Colis</a>
  <a href="{% url 'agences' %}" class="{% if page == 'agences' %}actif{% endif %}"><svg class="i" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Agences</a>
  <a href="{% url 'reseau' %}" class="{% if page == 'reseau' %}actif{% endif %}"><svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Réseau</a>
  <a href="{% url 'itineraires' %}" class="{% if page == 'itineraires' %}actif{% endif %}"><svg class="i" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>Itinéraires</a>
  <a href="{% url 'statistiques' %}" class="{% if page == 'statistiques' %}actif{% endif %}"><svg class="i" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Statistiques</a>
+ {% endif %}
  <a href="{% url 'suivi_public' %}"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Suivi public</a>
  <div class="bas">
   <div class="compte">Connecté : <b>{{ compte.nom }}</b></div>

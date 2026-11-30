@@ -6,6 +6,7 @@ from datetime import datetime
 from types import SimpleNamespace
 from unittest.mock import patch
 
+from django.contrib.auth.hashers import identify_hasher
 from django.core.cache import cache
 from django.test import TestCase
 from django.urls import reverse
@@ -135,7 +136,8 @@ class AccesTests(Base):
     def test_mot_de_passe_stocke_en_hash(self):
         c = CompteAgence.objects.get(code_agence='AG-001')
         self.assertNotIn('mdp-un', c.mot_de_passe)
-        self.assertTrue(c.mot_de_passe.startswith('pbkdf2_'))
+        # empreinte reconnue par Django (PBKDF2 en service, MD5 rapide dans les réglages de test)
+        self.assertTrue(identify_hasher(c.mot_de_passe).algorithm)
 
     def test_deconnexion(self):
         self.entrer('Agence Centre 1', 'mdp-un')
