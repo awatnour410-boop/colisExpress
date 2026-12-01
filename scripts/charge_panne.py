@@ -127,7 +127,9 @@ def analyser(essai):
           f"Durées des phases : 1 = {instants['arret'] - instants['debut']:.0f} s, "
           f"2 = {instants['redemarrage'] - instants['arret']:.0f} s, "
           f"3 = {instants['fin_charge'] - instants['redemarrage']:.0f} s. "
-          f"`nodetool repair` : {instants.get('fin_repair', 0) - instants.get('debut_repair', 0):.0f} s.", "",
+          f"`nodetool repair` : {instants.get('fin_repair', 0) - instants.get('debut_repair', 0):.0f} s."
+          + (f" Nœud de nouveau joignable {instants['noeud_revenu'] - instants['redemarrage']:.0f} s après son redémarrage."
+             if "noeud_revenu" in instants else ""), "",
           "| Phase | Niveau | Opération | Total | Succès | Taux (%) | Latence médiane (ms) | p95 (ms) | Erreurs |",
           "|---|---|---|---|---|---|---|---|---|"]
     for l in lignes:

@@ -26,6 +26,8 @@ sleep "$T2"
 echo "== Redémarrage de $NOEUD"
 echo "$(horloge),redemarrage" >> "$PHASES"
 docker compose start "$NOEUD"
+( until docker compose exec -T "$NOEUD" bash -c '</dev/tcp/127.0.0.1/9042' 2>/dev/null; do sleep 2; done
+  echo "$(horloge),noeud_revenu" >> "$PHASES" ) &
 wait "$CHARGE"
 echo "$(horloge),fin_charge" >> "$PHASES"
 echo "== Attente du retour de $NOEUD (UN)"
