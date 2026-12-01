@@ -298,12 +298,13 @@ def valeurs():
                                    num=(1, 2, 4))
         v["index_agence"] = idx["agence"]
         for i, r in enumerate(lc):
-            v[f"idx_c{i}_s"] = fr(r["duree_client_s"], 3)
+            v[f"idx_c{i}_s"] = fr(r["duree_coordinateur_ms"] / 1000, 3 if r["duree_coordinateur_ms"] < 1000 else 1) if r["ok"] else "échec"
+            v[f"idx_c{i}_client"] = fr(r["duree_client_s"], 2)
             v[f"idx_c{i}_ev"] = fr(r.get("evenements_trace")) or "—"
         for i, r in enumerate(ln):
             v[f"idx_n{i}_hits"] = fr(r["db_hits"])
-        barres("index_cassandra.svg", "Cassandra : durée de la requête (s)", ["sans index", "index SAI", "table dédiée"],
-               [("durée client (s)", "#2563eb", [r["duree_client_s"] if r["ok"] else 0 for r in lc])], unite="secondes",
+        barres("index_cassandra.svg", "Cassandra : durée côté coordinateur (s, TRACING)", ["sans index", "index SAI", "table dédiée"],
+               [("durée coordinateur (s)", "#2563eb", [r["duree_coordinateur_ms"] / 1000 if r["ok"] else 0 for r in lc])], unite="secondes",
                largeur=620, hauteur=260)
         barres("index_neo4j.svg", "Neo4j : db hits (PROFILE)", ["sans index", "avec index"],
                [("db hits", "#db2777", [r["db_hits"] for r in ln])], unite="db hits", largeur=520, hauteur=260)

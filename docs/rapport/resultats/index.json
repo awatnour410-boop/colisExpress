@@ -1,0 +1,69 @@
+{
+ "date": "20261201_0846",
+ "keyspace": "colisexpress",
+ "agence": "AG-001",
+ "cassandra": [
+  {
+   "requete": "a) sans index (ALLOW FILTERING, pages de 100)",
+   "ok": true,
+   "duree_client_s": 29.838,
+   "duree_coordinateur_ms": 28546.4,
+   "lignes": 1867,
+   "pages": 19,
+   "evenements_trace": 413,
+   "noeuds_sollicites": 3,
+   "tentative": 1
+  },
+  {
+   "requete": "b) avec index SAI (livre, dernier_agence), pages de 100",
+   "ok": true,
+   "duree_client_s": 24.562,
+   "duree_coordinateur_ms": 7737.4,
+   "lignes": 1867,
+   "pages": 19,
+   "evenements_trace": 6477,
+   "noeuds_sollicites": 3,
+   "tentative": 1
+  },
+  {
+   "requete": "c) table dédiée colis_non_livres (une partition)",
+   "ok": true,
+   "duree_client_s": 0.169,
+   "duree_coordinateur_ms": 76.8,
+   "lignes": 1867,
+   "pages": 1,
+   "evenements_trace": 11,
+   "noeuds_sollicites": 1,
+   "tentative": 1
+  }
+ ],
+ "neo4j": [
+  {
+   "requete": "sans index (contrainte supprimée)",
+   "lignes": 6,
+   "db_hits": 120,
+   "operateurs": [
+    "ProduceResults@neo4j",
+    "Projection@neo4j",
+    "Filter@neo4j",
+    "Expand(All)@neo4j",
+    "Filter@neo4j",
+    "NodeByLabelScan@neo4j"
+   ],
+   "duree_ms": 410
+  },
+  {
+   "requete": "avec index (contrainte d'unicité)",
+   "lignes": 6,
+   "db_hits": 21,
+   "operateurs": [
+    "ProduceResults@neo4j",
+    "Projection@neo4j",
+    "Filter@neo4j",
+    "Expand(All)@neo4j",
+    "NodeUniqueIndexSeek@neo4j"
+   ],
+   "duree_ms": 374
+  }
+ ]
+}

@@ -8,6 +8,7 @@ et réutilisées par l'interface web.
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
 
+from cassandra import ConsistencyLevel
 from cassandra.concurrent import execute_concurrent_with_args
 from cassandra.query import SimpleStatement
 from cassandra.util import datetime_from_uuid1
@@ -20,6 +21,28 @@ TYPES = ["DEPOT", "TRANSIT", "TRI", "ARRIVEE", "LIVRAISON"]
 
 def _s(keyspace=None):
     return bases.cassandra(keyspace)
+
+
+def _prep_lecture(s, cql):
+    """Requête préparée en cohérence ONE (lectures de suivi et d'analyse, voir src/bases.py)."""
+    st = s.prepare(cql)
+    st.consistency_level = ConsistencyLevel.ONE
+    return st
+
+
+def _en_parallele(s, prep, params, concurrence=8):
+    """Exécute en parallèle ; les lectures qui échouent (délai dépassé sous charge) sont rejouées."""
+    res = list(execute_concurrent_with_args(s, prep, params, concurrency=concurrence, raise_on_first_error=False))
+    for _ in range(3):
+        echecs = [k for k, (ok, _) in enumerate(res) if not ok]
+        if not echecs:
+            break
+        for k in echecs:
+            try:
+                res[k] = (True, s.execute(prep, params[k], timeout=60))
+            except Exception as e:  # noqa: BLE001
+                res[k] = (False, e)
+    return res
 
 
 # ---------------------------------------------------------------- outils
@@ -77,9 +100,9 @@ def activite(agence, fin, nb_jours=7, keyspace=None):
     if isinstance(fin, str):
         fin = date.fromisoformat(fin)
     s = _s(keyspace)
-    prep = s.prepare("SELECT type_evenement FROM evenements_par_agence_jour WHERE agence_code = ? AND jour = ?")
+    prep = _prep_lecture(s, "SELECT type_evenement FROM evenements_par_agence_jour WHERE agence_code = ? AND jour = ?")
     jours = [fin - timedelta(days=k) for k in range(nb_jours - 1, -1, -1)]
-    res = execute_concurrent_with_args(s, prep, [(agence, j) for j in jours], concurrency=16)
+    res = _en_parallele(s, prep, [(agence, j) for j in jours])
     tableau = []
     for j, (ok, lignes) in zip(jours, res):
         c = Counter(r.type_evenement for r in lignes) if ok else Counter()
@@ -115,10 +138,10 @@ def colis_en_souffrance(seuil_heures=72, reference=None, limite=None, keyspace=N
     reference = reference or date_reference(keyspace)
     limite_t = reference - timedelta(hours=seuil_heures)
     s = _s(keyspace)
-    prep = s.prepare("SELECT agence_code, dernier_event_at, numero_suivi, statut FROM colis_non_livres "
-                     "WHERE agence_code = ? AND dernier_event_at < ?")
+    prep = _prep_lecture(s, "SELECT agence_code, dernier_event_at, numero_suivi, statut FROM colis_non_livres "
+                            "WHERE agence_code = ? AND dernier_event_at < ?")
     codes = [a["code"] for a in agences(actives=False)]
-    res = execute_concurrent_with_args(s, prep, [(c, limite_t) for c in codes], concurrency=16)
+    res = _en_parallele(s, prep, [(c, limite_t) for c in codes])
     lignes = []
     for ok, rows in res:
         if ok:
@@ -134,10 +157,10 @@ def colis_en_souffrance(seuil_heures=72, reference=None, limite=None, keyspace=N
 def charge_transit(hub_codes, jours, keyspace=None):
     """Nombre de scans TRANSIT + TRI par (hub, jour) : flux de colis qui traversent le hub."""
     s = _s(keyspace)
-    prep = s.prepare("SELECT count(*) AS n FROM evenements_par_agence_jour "
-                     "WHERE agence_code = ? AND jour = ? AND type_evenement IN ('TRANSIT', 'TRI')")
+    prep = _prep_lecture(s, "SELECT count(*) AS n FROM evenements_par_agence_jour "
+                            "WHERE agence_code = ? AND jour = ? AND type_evenement IN ('TRANSIT', 'TRI')")
     cles = [(h, j) for h in hub_codes for j in jours]
-    res = execute_concurrent_with_args(s, prep, cles, concurrency=32)
+    res = _en_parallele(s, prep, cles)
     return {cle: (rows.one().n if ok else 0) for cle, (ok, rows) in zip(cles, res)}
 
 
@@ -157,8 +180,8 @@ def agences_saturees(jour, facteur=FACTEUR_SATURATION, keyspace=None):
     liste = hubs()
     charges = charge_transit([h["code"] for h in liste], [jour], keyspace)
     s = _s(keyspace)
-    prep = s.prepare("SELECT count(*) AS n FROM colis_non_livres WHERE agence_code = ?")
-    stocks = execute_concurrent_with_args(s, prep, [(h["code"],) for h in liste], concurrency=10)
+    prep = _prep_lecture(s, "SELECT count(*) AS n FROM colis_non_livres WHERE agence_code = ?")
+    stocks = _en_parallele(s, prep, [(h["code"],) for h in liste])
     moyenne = sum(charges.values()) / max(len(liste), 1)
     lignes = []
     for h, (ok, rows) in zip(liste, stocks):

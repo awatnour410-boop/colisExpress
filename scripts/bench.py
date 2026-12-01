@@ -28,10 +28,10 @@ from src import bases  # noqa: E402
 SORTIE = RACINE / "docs" / "rapport" / "resultats"
 
 
-def mesurer_cql(s, cql, params, nom, brut, essais=3):
+def mesurer_cql(s, cql, params, nom, brut, essais=3, page=5000):
     """Mesure avec nouvelles tentatives : un réplica surchargé peut renvoyer un échec ponctuel."""
     for k in range(essais):
-        r = _mesurer_cql(s, cql, params, nom, brut)
+        r = _mesurer_cql(s, cql, params, nom, brut, page)
         r["tentative"] = k + 1
         if r["ok"]:
             return r
@@ -39,9 +39,9 @@ def mesurer_cql(s, cql, params, nom, brut, essais=3):
     return r
 
 
-def _mesurer_cql(s, cql, params, nom, brut):
+def _mesurer_cql(s, cql, params, nom, brut, page=5000):
     """Exécute la requête avec traçage, page par page. Renvoie durée, lignes, événements de trace."""
-    st = SimpleStatement(cql, fetch_size=5000, consistency_level=ConsistencyLevel.ONE)
+    st = SimpleStatement(cql, fetch_size=page, consistency_level=ConsistencyLevel.ONE)
     t0 = time.time()
     try:
         rs = s.execute(st, params, trace=True, timeout=120)
@@ -98,7 +98,10 @@ def main():
     print("Mesure 1 — Cassandra (TRACING)")
     for nom in ("colis_statut_livre_sai", "colis_statut_agence_sai"):
         s.execute(f"DROP INDEX IF EXISTS {nom}", timeout=180)
-    res_c.append(mesurer_cql(s, requete + " ALLOW FILTERING", [a.agence], "a) sans index (ALLOW FILTERING)", brut))
+    # Pages de 100 lignes : avec 5 000, chaque réplica parcourt toute la table pour remplir une page et
+    # dépasse son délai de lecture (5 s) -> ReadFailure (constaté, voir le rapport).
+    res_c.append(mesurer_cql(s, requete + " ALLOW FILTERING", [a.agence], "a) sans index (ALLOW FILTERING, pages de 100)",
+                             brut, page=100))
     print("  ", res_c[-1])
     s.execute("CREATE INDEX IF NOT EXISTS colis_statut_livre_sai ON colis_statut (livre) USING 'sai'", timeout=180)
     s.execute("CREATE INDEX IF NOT EXISTS colis_statut_agence_sai ON colis_statut (dernier_agence) USING 'sai'", timeout=180)
@@ -112,8 +115,14 @@ def main():
             time.sleep(30)
             break
         time.sleep(5)
-    time.sleep(15)                              # les autres nœuds finissent leur construction
-    res_c.append(mesurer_cql(s, requete, [a.agence], "b) avec index SAI (livre, dernier_agence)", brut))
+    for _ in range(30):                         # attendre que l'index réponde sur tous les nœuds
+        try:
+            s.execute(SimpleStatement(requete + " LIMIT 1", consistency_level=ConsistencyLevel.ALL), [a.agence], timeout=30)
+            break
+        except Exception:  # noqa: BLE001
+            time.sleep(20)
+    res_c.append(mesurer_cql(s, requete, [a.agence], "b) avec index SAI (livre, dernier_agence), pages de 100", brut,
+                             page=100))
     print("  ", res_c[-1])
     res_c.append(mesurer_cql(s, "SELECT numero_suivi, statut FROM colis_non_livres WHERE agence_code = %s",
                              [a.agence], "c) table dédiée colis_non_livres (une partition)", brut))

@@ -71,7 +71,7 @@ def donnees_graphiques():
     idx = construire.lire_json("index.json")
     if idx:
         g["index"] = (["Sans index (ALLOW FILTERING)", "Index SAI", "Table dédiée"],
-                      [("Durée (s)", [r["duree_client_s"] if r["ok"] else 0 for r in idx["cassandra"]])])
+                      [("Durée côté coordinateur (s)", [r["duree_coordinateur_ms"] / 1000 if r["ok"] else 0 for r in idx["cassandra"]])])
     return g
 
 
