@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 260" width="620" height="260" font-family="Segoe UI, Arial, sans-serif" font-size="12"><rect width="100%" height="100%" fill="#fff"/>
+<text x="310.0" y="22" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2937">Cassandra : durée côté coordinateur (s, TRACING)</text>
+<line x1="60" y1="205.0" x2="600" y2="205.0" stroke="#e5e7eb"/><text x="54" y="209.0" text-anchor="end" fill="#555">0</text>
+<line x1="60" y1="163.8" x2="600" y2="163.8" stroke="#e5e7eb"/><text x="54" y="167.8" text-anchor="end" fill="#555">8</text>
+<line x1="60" y1="122.5" x2="600" y2="122.5" stroke="#e5e7eb"/><text x="54" y="126.5" text-anchor="end" fill="#555">16</text>
+<line x1="60" y1="81.2" x2="600" y2="81.2" stroke="#e5e7eb"/><text x="54" y="85.2" text-anchor="end" fill="#555">24</text>
+<line x1="60" y1="40.0" x2="600" y2="40.0" stroke="#e5e7eb"/><text x="54" y="44.0" text-anchor="end" fill="#555">32</text>
+<rect x="87.0" y="57.7" width="124.0" height="147.3" fill="#2563eb"/>
+<text x="149.0" y="53.7" text-anchor="middle" font-size="10" fill="#111">28,5</text>
+<text x="150.0" y="221" text-anchor="middle" fill="#111">sans index</text>
+<rect x="267.0" y="165.1" width="124.0" height="39.9" fill="#2563eb"/>
+<text x="329.0" y="161.1" text-anchor="middle" font-size="10" fill="#111">7,7</text>
+<text x="330.0" y="221" text-anchor="middle" fill="#111">index SAI</text>
+<rect x="447.0" y="204.6" width="124.0" height="0.4" fill="#2563eb"/>
+<text x="509.0" y="200.6" text-anchor="middle" font-size="10" fill="#111">0,1</text>
+<text x="510.0" y="221" text-anchor="middle" fill="#111">table dédiée</text>
+<rect x="60" y="242" width="12" height="12" fill="#2563eb"/><text x="76" y="252" fill="#111">durée coordinateur (s)</text>
+<text x="14" y="122.5" transform="rotate(-90 14 122.5)" text-anchor="middle" fill="#555">secondes</text>
+</svg>

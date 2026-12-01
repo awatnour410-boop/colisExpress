@@ -35,13 +35,19 @@ toutes les 100 ms, et chaque opération est journalisée : instant, succès, lat
 <p>Pendant la panne, <b>ONE</b> ({{taux_p2_ONE_e}} % d'écritures réussies) et <b>QUORUM</b> ({{taux_p2_QUORUM_e}} %) restent
 disponibles : deux copies sur trois suffisent. Les écritures destinées au nœud absent sont gardées par le coordinateur sous
 forme de <i>hints</i>, puis rejouées à son retour. <b>ALL</b> exige les trois copies : il tombe à {{taux_p2_ALL_e}} %
-d'écritures réussies, et les erreurs relevées sont des indisponibilités ou des dépassements de délai. Selon le théorème CAP
+d'écritures réussies. Ses seules réussites ont lieu dans les 2,1 premières secondes après l'arrêt brutal. Vient ensuite
+un dépassement de délai (<code>WriteTimeout</code>, à 2,3 s), puis uniquement des refus immédiats (<code>Unavailable</code>) dès
+que le détecteur de pannes a déclaré le nœud absent. Le nœud n'est redevenu joignable que bien après la fin de la charge
+(il rejoue son journal de validation au démarrage) : ALL reste donc à {{taux_p3_ALL_e}} % pendant la phase 3, alors que ONE
+et QUORUM restent à 100 %. Selon le théorème CAP
 (Brewer, 2012), une panne oblige à choisir entre cohérence et disponibilité. ALL choisit la cohérence et refuse ; ONE et
 QUORUM choisissent la disponibilité. QUORUM la garde tout en assurant R + W &gt; N, donc une lecture à jour, tant qu'au plus
 un nœud est absent.</p>
 <p>PACELC (Abadi, 2012) ajoute le cas sans panne : il faut alors choisir entre latence et cohérence. La phase 1 le mesure :
-latence médiane d'écriture de {{lat_p1_ONE_e}} ms en ONE, {{lat_p1_QUORUM_e}} ms en QUORUM et {{lat_p1_ALL_e}} ms en ALL. Les trois
-nœuds partagent le même ordinateur : les écarts sont faibles, mais l'ordre est celui que prévoit la théorie. Après la panne, le
+latence médiane d'écriture de {{lat_p1_ONE_e}} ms en ONE, {{lat_p1_QUORUM_e}} ms en QUORUM et {{lat_p1_ALL_e}} ms en ALL, et
+de lecture de {{lat_p1_ONE_l}} ms, {{lat_p1_QUORUM_l}} ms et {{lat_p1_ALL_l}} ms. Les trois nœuds partagent le même ordinateur,
+donc les écarts sont faibles ; ils sont plus nets en lecture, où le coordinateur doit attendre et comparer plusieurs réponses.
+L'ordre est celui que prévoit la théorie : plus de copies attendues, plus de latence. Après la panne, le
 repair et la relecture en ALL montrent qu'aucune écriture confirmée n'a été perdue : les copies ont convergé, ce qui est la
 définition de la cohérence à terme.</p>
 

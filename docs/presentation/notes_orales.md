@@ -1,7 +1,7 @@
 # Notes orales — soutenance ColisExpress (P11)
 
 Format de la plateforme : **10 min d'exposé**, 5 min de démonstration en direct, 10 min de questions individuelles.
-Texte de l'exposé : 1387 mots, soit environ 10.7 min à 130 mots par minute. Partage : orateur 1 = diapositives 1 à 5, 13, 14 ; orateur 2 = diapositives 6 à 12.
+Texte de l'exposé : 1346 mots, soit environ 10.4 min à 130 mots par minute. Partage : orateur 1 = diapositives 1 à 5, 13, 14 ; orateur 2 = diapositives 6 à 12.
 
 ## Exposé (10 minutes)
 
@@ -27,19 +27,19 @@ Chaque requête a sa table. Pour Q2, la clé de partition est le couple agence e
 
 ### 6. Le réseau dans Neo4j : chemins et centralité — Orateur 2 : [NOM PRÉNOM] (Mkdf73) — 3:25 → 4:05 (40 s)
 
-Le réseau est un graphe d'agences reliées par des liaisons pondérées par la durée. L'itinéraire Q3 est calculé dans Neo4j par la procédure Dijkstra d'APOC, incluse dans l'image. La centralité compte, pour chaque agence, les plus courts chemins qui la traversent : [À MESURER : a3_top] arrive en tête. Une séquence garantit qu'un code d'agence supprimé n'est jamais réattribué, sinon une nouvelle agence hériterait de l'historique de l'ancienne. Neo4j Community ne se distribue pas ; c'est pourquoi l'exigence de trois nœuds porte sur Cassandra, comme le prévoit le sujet pour les projets à dominante colonnes.
+Le réseau est un graphe d'agences reliées par des liaisons pondérées par la durée. L'itinéraire Q3 est calculé dans Neo4j par la procédure Dijkstra d'APOC, incluse dans l'image. La centralité compte, pour chaque agence, les plus courts chemins qui la traversent : AG-035 (Adamaoua) arrive en tête. Une séquence garantit qu'un code d'agence supprimé n'est jamais réattribué, sinon une nouvelle agence hériterait de l'historique de l'ancienne. Neo4j Community ne se distribue pas ; c'est pourquoi l'exigence de trois nœuds porte sur Cassandra, comme le prévoit le sujet pour les projets à dominante colonnes.
 
 ### 7. Trois nœuds, RF = 3, cinq commandes — Orateur 2 : [NOM PRÉNOM] (Mkdf73) — 4:05 → 4:45 (40 s)
 
 Docker Compose démarre trois nœuds Cassandra, l'un après l'autre, puis Neo4j. Chaque partition existe sur les trois nœuds. L'authentification est activée, le compte par défaut est désactivé et tous les secrets sont dans le fichier .env, qui n'est pas versionné. Le service init crée les rôles, le schéma et le réseau. Du clonage à la démonstration, il faut cinq commandes. Les vérifications de santé testent simplement l'ouverture des ports : nos premières vérifications lançaient une machine Java à chaque test et saturaient le portable.
 
-### 8. [À MESURER : gen_colis] colis, [À MESURER : gen_evenements] événements — Orateur 2 : [NOM PRÉNOM] (Mkdf73) — 4:45 → 5:25 (40 s)
+### 8. 500 000 colis, 2 972 870 événements — Orateur 2 : [NOM PRÉNOM] (Mkdf73) — 4:45 → 5:25 (40 s)
 
-Le générateur est reproductible : tout le hasard d'un colis vient de la graine, y compris les identifiants des événements. Il écrit par tranches de dix mille colis et garde un point de reprise. C'est utile : la machine s'est éteinte pendant notre nuit de travail, et la génération repart toujours de la dernière tranche confirmée. Le volume complet a pris [À MESURER : gen_duree] sur notre portable. Les lots non journalisés ne regroupent que des lignes d'une même partition : ils n'ajoutent aucune coordination entre nœuds, ce qui rend le chargement plusieurs fois plus rapide.
+Le générateur est reproductible : tout le hasard d'un colis vient de la graine, y compris les identifiants des événements. Il écrit par tranches de dix mille colis et garde un point de reprise. C'est utile : la machine s'est éteinte pendant notre nuit de travail, et la génération repart toujours de la dernière tranche confirmée. Le volume complet a pris 2 h 10 min sur notre portable. Les lots non journalisés ne regroupent que des lignes d'une même partition : ils n'ajoutent aucune coordination entre nœuds, ce qui rend le chargement plusieurs fois plus rapide.
 
 ### 9. Un nœud tombe pendant la charge — Orateur 2 : [NOM PRÉNOM] (Mkdf73) — 5:25 → 6:15 (50 s)
 
-Expérience de panne : trois clients écrivent et lisent en continu, en ONE, QUORUM et ALL. Après [À MESURER : panne_t1] secondes, nous tuons le troisième nœud. Pendant la panne, ONE réussit [À MESURER : taux_p2_ONE_e] % des écritures, QUORUM [À MESURER : taux_p2_QUORUM_e] %, ALL [À MESURER : taux_p2_ALL_e] %. Nous redémarrons le nœud, lançons nodetool repair, puis relisons en ALL chaque écriture confirmée : [À MESURER : panne_perdues] perdue. Les écritures confirmées pendant la panne ont été gardées par les autres nœuds sous forme de hints, puis rejouées ; le repair a ensuite comparé et resynchronisé les trois copies.
+Expérience de panne : trois clients écrivent et lisent en continu, en ONE, QUORUM et ALL. Après 40 secondes, nous tuons le troisième nœud. Pendant la panne, ONE réussit 100,0 % des écritures, QUORUM 100,0 %, ALL 4,2 %. Nous redémarrons le nœud, lançons nodetool repair, puis relisons en ALL chaque écriture confirmée : 0 perdue. Les écritures confirmées pendant la panne ont été gardées par les autres nœuds sous forme de hints, puis rejouées ; le repair a ensuite comparé et resynchronisé les trois copies.
 
 ### 10. Le niveau de cohérence est un curseur — Orateur 2 : [NOM PRÉNOM] (Mkdf73) — 6:15 → 7:00 (45 s)
 
@@ -47,7 +47,7 @@ Le théorème CAP dit qu'en cas de partition il faut choisir entre cohérence et
 
 ### 11. Remettre les événements dans l'ordre — Orateur 2 : [NOM PRÉNOM] (Mkdf73) — 7:00 → 7:50 (50 s)
 
-Trois façons d'ordonner l'historique. L'heure du terminal se trompe pour [À MESURER : ordre_terminal_pct] % des colis, à cause des horloges qui dérivent. Le timeuuid, l'heure de réception au serveur, se trompe pour [À MESURER : ordre_timeuuid_pct] %, à cause des scans envoyés en retard. L'horloge de Lamport ne se trompe jamais : chaque terminal garde un compteur, l'étiquette du colis porte la dernière valeur, et chaque scan prend le maximum des deux plus un. Lamport donne l'ordre causal, pas l'heure : pour mesurer des durées, comme le délai par liaison, nous utilisons l'heure de réception au serveur et la médiane.
+Trois façons d'ordonner l'historique. L'heure du terminal se trompe pour 15,35 % des colis, à cause des horloges qui dérivent. Le timeuuid, l'heure de réception au serveur, se trompe pour 6,52 %, à cause des scans envoyés en retard. L'horloge de Lamport ne se trompe jamais : chaque terminal garde un compteur, l'étiquette du colis porte la dernière valeur, et chaque scan prend le maximum des deux plus un. Lamport donne l'ordre causal, pas l'heure : pour mesurer des durées, comme le délai par liaison, nous utilisons l'heure de réception au serveur et la médiane.
 
 ### 12. Deux scans simultanés : la LWT corrige — Orateur 2 : [NOM PRÉNOM] (Mkdf73) — 7:50 → 8:35 (45 s)
 
@@ -55,7 +55,7 @@ Deux postes peuvent scanner le même colis au même instant. Chacun lit l'étiqu
 
 ### 13. Analyses et index mesurés — Orateur 1 : [NOM PRÉNOM DU BINÔME] (awatnour410-boop) — 8:35 → 9:20 (45 s)
 
-Les traitements analytiques tournent sur le jeu complet : [À MESURER : a2_taux_livres] % des colis livrés l'ont été en moins de 48 heures. Pour les index, la même question, les colis non livrés d'une agence, prend [À MESURER : idx_c0_s] secondes avec ALLOW FILTERING, qui parcourt tout le cluster, [À MESURER : idx_c1_s] avec un index SAI, et [À MESURER : idx_c2_s] avec notre table dédiée, qui ne lit qu'une partition. Dans Neo4j, l'index sur le code d'agence fait passer de [À MESURER : idx_n0_hits] à [À MESURER : idx_n1_hits] accès. La centralité est calculée sans GDS, avec APOC, sur les 1 225 paires d'agences. Les hubs les plus centraux sont aussi ceux qui saturent le plus souvent.
+Les traitements analytiques tournent sur le jeu complet : 95,37 % des colis livrés l'ont été en moins de 48 heures. Pour les index, la même question, les colis non livrés d'une agence, prend 28,5 secondes avec ALLOW FILTERING, qui parcourt tout le cluster, 7,7 avec un index SAI, et 0,077 avec notre table dédiée, qui ne lit qu'une partition. Dans Neo4j, l'index sur le code d'agence fait passer de 120 à 21 accès. La centralité est calculée sans GDS, avec APOC, sur les 1 225 paires d'agences. Les hubs les plus centraux sont aussi ceux qui saturent le plus souvent.
 
 ### 14. Limites et ce que nous retenons — Orateur 1 : [NOM PRÉNOM DU BINÔME] (awatnour410-boop) — 9:20 → 9:55 (35 s)
 
@@ -84,7 +84,7 @@ En cas de problème : `./scripts/demo.sh` rejoue toute la démonstration en moin
 | N° | Question | Qui répond | Réponse courte |
 |---|---|---|---|
 | 1 | Pourquoi Cassandra plutôt que MongoDB pour les événements ? | Orateur 1 | Écriture massive en ajout seul, lecture par clé connue, pair-à-pair sans primaire : la panne d'un nœud n'arrête pas les écritures. MongoDB aurait un primaire par jeu de répliques. |
-| 2 | Pourquoi le jour dans la clé de partition de `evenements_par_agence_jour` ? | Orateur 1 | Pour borner la partition : sans lui, un hub accumulerait tous ses événements dans une seule partition. Avec lui, une partition fait environ [À MESURER : part_agence_moy] lignes. |
+| 2 | Pourquoi le jour dans la clé de partition de `evenements_par_agence_jour` ? | Orateur 1 | Pour borner la partition : sans lui, un hub accumulerait tous ses événements dans une seule partition. Avec lui, une partition fait environ ≈ 1 486,4 lignes. |
 | 3 | Que se passe-t-il si on lit en ONE juste après une écriture en ONE ? | Orateur 2 | R + W = 2 ≤ N = 3 : on peut lire une copie pas encore à jour. C'est la cohérence à terme ; acceptable pour le suivi public. Pour une garantie, QUORUM/QUORUM (4 > 3). |
 | 4 | À quoi sert `nodetool repair` si les hints existent ? | Orateur 2 | Les hints ne couvrent qu'une fenêtre limitée (3 h par défaut) et peuvent se perdre ; repair compare les copies (arbres de Merkle) et resynchronise tout. |
 | 5 | Pourquoi Lamport ne se trompe-t-il jamais ? | Orateur 2 | Le colis porte la dernière valeur sur son étiquette ; chaque scan prend max(local, étiquette) + 1, donc strictement plus que le scan précédent du même colis. |

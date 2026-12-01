@@ -23,6 +23,9 @@ puis corrigé par une suite de petits commits.</li>
 téléchargés une seule fois, puis installés hors ligne dans l'image.</li>
 <li>Coupures de courant : le générateur reprenable, les commits fréquents et une sauvegarde de l'historique Git hors de la
 machine virtuelle ont évité de perdre du travail.</li>
+<li>Le test « machine neuve » a révélé un défaut invisible sur notre poste : dans un clone vierge, Docker créait le dossier
+<code>data/reprise/</code> au nom de root, et le conteneur ne pouvait pas y écrire son point de reprise. Le dossier est
+maintenant versionné, et l'utilisateur des conteneurs est réglable (<code>UID_HOTE</code>).</li>
 <li>Sous charge, des LWT ont renvoyé « CAS operation result is unknown ». Nous avons ajouté une lecture SERIAL pour
 savoir si la mise à jour avait été appliquée avant de la rejouer.</li>
 </ul>

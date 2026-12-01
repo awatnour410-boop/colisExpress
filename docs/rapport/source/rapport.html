@@ -27,17 +27,17 @@ trois nœuds avec un facteur de réplication de 3 ; <b>Neo4j</b>, base orientée
 itinéraires les plus courts pondérés et le calcul de centralité.</p>
 <p>Le modèle Cassandra est déduit de neuf requêtes métier numérotées : une table par accès, avec des clés de partition
 choisies pour borner la taille des partitions. Un générateur reproductible (graine 42), reprenable après coupure, a
-chargé <span class="a-completer">[À MESURER : gen_colis]</span> colis et <span class="a-completer">[À MESURER : gen_evenements]</span> événements. Nous avons mené une expérience de panne (arrêt brutal d'un
+chargé 500 000 colis et 2 972 870 événements. Nous avons mené une expérience de panne (arrêt brutal d'un
 nœud pendant une charge en ONE, QUORUM et ALL, puis <code>nodetool repair</code>), démontré une course entre deux scans
 simultanés et sa correction par une transaction légère (LWT), et comparé trois manières d'ordonner les événements d'un
-colis : l'horodatage du terminal se trompe pour <span class="a-completer">[À MESURER : ordre_terminal_pct]</span> % des colis, le timeuuid de réception pour
-<span class="a-completer">[À MESURER : ordre_timeuuid_pct]</span> %, l'horloge de Lamport pour <span class="a-completer">[À MESURER : ordre_lamport_pct]</span> %. Le projet est reproductible en cinq
+colis : l'horodatage du terminal se trompe pour 15,35 % des colis, le timeuuid de réception pour
+6,52 %, l'horloge de Lamport pour 0 %. Le projet est reproductible en cinq
 commandes à partir du dépôt.</p>
 <p><b>Mots-clés</b> : Cassandra, Neo4j, modélisation guidée par les requêtes, réplication, niveaux de cohérence, CAP,
 PACELC, horloge de Lamport, transactions légères, Docker Compose.</p>
 
 <h1 id="tdm">Table des matières</h1>
-<ul class="tdm"><li class="n1"><span class="t"><a href="#p2">1. Introduction</a></span><span class="p">5</span></li><li class="n2"><span class="t"><a href="#s1">1.1 Contexte</a></span><span class="p">5</span></li><li class="n2"><span class="t"><a href="#s2">1.2 Problème</a></span><span class="p">5</span></li><li class="n2"><span class="t"><a href="#s3">1.3 Objectifs</a></span><span class="p">5</span></li><li class="n1"><span class="t"><a href="#p3">2. Analyse des besoins</a></span><span class="p">6</span></li><li class="n2"><span class="t"><a href="#s4">2.1 Acteurs</a></span><span class="p">6</span></li><li class="n2"><span class="t"><a href="#s5">2.2 Fonctionnalités de la fiche</a></span><span class="p">6</span></li><li class="n2"><span class="t"><a href="#s6">2.3 Requêtes numérotées</a></span><span class="p">6</span></li><li class="n2"><span class="t"><a href="#s7">2.4 Volumes</a></span><span class="p">7</span></li><li class="n1"><span class="t"><a href="#p4">3. Choix des bases (E1)</a></span><span class="p">8</span></li><li class="n2"><span class="t"><a href="#s8">3.1 Deux familles pour deux formes de données</a></span><span class="p">8</span></li><li class="n2"><span class="t"><a href="#s9">3.2 Comparaison avec une solution relationnelle</a></span><span class="p">8</span></li><li class="n1"><span class="t"><a href="#p5">4. Modélisation (E2)</a></span><span class="p">10</span></li><li class="n2"><span class="t"><a href="#s10">4.1 Démarche</a></span><span class="p">10</span></li><li class="n2"><span class="t"><a href="#s11">4.2 Tables Cassandra</a></span><span class="p">10</span></li><li class="n2"><span class="t"><a href="#s12">4.3 Modèle de graphe Neo4j</a></span><span class="p">12</span></li><li class="n2"><span class="t"><a href="#s13">4.4 Cohérence entre les deux bases</a></span><span class="p">12</span></li><li class="n1"><span class="t"><a href="#p6">5. Architecture et déploiement (E3)</a></span><span class="p">13</span></li><li class="n2"><span class="t"><a href="#s14">5.1 Composants</a></span><span class="p">13</span></li><li class="n2"><span class="t"><a href="#s15">5.2 Topologie du cluster Cassandra</a></span><span class="p">13</span></li><li class="n2"><span class="t"><a href="#s16">5.3 Docker Compose</a></span><span class="p">14</span></li><li class="n2"><span class="t"><a href="#s17">5.4 Sécurité et secrets (E11)</a></span><span class="p">14</span></li><li class="n2"><span class="t"><a href="#s18">5.5 Budget de ressources</a></span><span class="p">14</span></li><li class="n1"><span class="t"><a href="#p7">6. Implémentation</a></span><span class="p">15</span></li><li class="n2"><span class="t"><a href="#s19">6.1 Organisation du code</a></span><span class="p">15</span></li><li class="n2"><span class="t"><a href="#s20">6.2 Interface : CLI et application web (E9)</a></span><span class="p">15</span></li><li class="n2"><span class="t"><a href="#s21">6.3 Requêtes principales</a></span><span class="p">15</span></li><li class="n2"><span class="t"><a href="#s22">6.4 Niveaux de cohérence dans le code</a></span><span class="p">16</span></li><li class="n2"><span class="t"><a href="#s23">6.5 Générateur reproductible et reprenable (E7)</a></span><span class="p">16</span></li><li class="n1"><span class="t"><a href="#p10">9. Guide de reproduction (E12)</a></span><span class="p">18</span></li><li class="n2"><span class="t"><a href="#s24">9.1 Prérequis</a></span><span class="p">18</span></li><li class="n2"><span class="t"><a href="#s25">9.2 Cinq commandes</a></span><span class="p">18</span></li><li class="n2"><span class="t"><a href="#s26">9.3 Résultats attendus</a></span><span class="p">18</span></li><li class="n2"><span class="t"><a href="#s27">9.4 Pour aller plus loin</a></span><span class="p">19</span></li><li class="n2"><span class="t"><a href="#s28">9.5 Problèmes connus</a></span><span class="p">19</span></li><li class="n1"><span class="t"><a href="#p11">10. Limites, difficultés et perspectives</a></span><span class="p">20</span></li><li class="n2"><span class="t"><a href="#s29">10.1 Limites</a></span><span class="p">20</span></li><li class="n2"><span class="t"><a href="#s30">10.2 Difficultés rencontrées</a></span><span class="p">20</span></li><li class="n2"><span class="t"><a href="#s31">10.3 Perspectives</a></span><span class="p">20</span></li><li class="n2"><span class="t"><a href="#s32">10.4 Conclusion</a></span><span class="p">20</span></li><li class="n1"><span class="t"><a href="#p12">11. Bibliographie</a></span><span class="p">22</span></li><li class="n1"><span class="t"><a href="#annexes">Annexes</a></span><span class="p">23</span></li><li class="n2"><span class="t"><a href="#s33">Annexe A — Matrice de conformité au sujet</a></span><span class="p">23</span></li><li class="n2"><span class="t"><a href="#s34">Annexe B — Résultats bruts</a></span><span class="p">23</span></li><li class="n2"><span class="t"><a href="#s35">Annexe C — Sortie complète de la démonstration</a></span><span class="p">23</span></li></ul>
+<ul class="tdm"><li class="n1"><span class="t"><a href="#p2">1. Introduction</a></span><span class="p">5</span></li><li class="n2"><span class="t"><a href="#s1">1.1 Contexte</a></span><span class="p">5</span></li><li class="n2"><span class="t"><a href="#s2">1.2 Problème</a></span><span class="p">5</span></li><li class="n2"><span class="t"><a href="#s3">1.3 Objectifs</a></span><span class="p">5</span></li><li class="n1"><span class="t"><a href="#p3">2. Analyse des besoins</a></span><span class="p">6</span></li><li class="n2"><span class="t"><a href="#s4">2.1 Acteurs</a></span><span class="p">6</span></li><li class="n2"><span class="t"><a href="#s5">2.2 Fonctionnalités de la fiche</a></span><span class="p">6</span></li><li class="n2"><span class="t"><a href="#s6">2.3 Requêtes numérotées</a></span><span class="p">6</span></li><li class="n2"><span class="t"><a href="#s7">2.4 Volumes</a></span><span class="p">7</span></li><li class="n1"><span class="t"><a href="#p4">3. Choix des bases (E1)</a></span><span class="p">8</span></li><li class="n2"><span class="t"><a href="#s8">3.1 Deux familles pour deux formes de données</a></span><span class="p">8</span></li><li class="n2"><span class="t"><a href="#s9">3.2 Comparaison avec une solution relationnelle</a></span><span class="p">8</span></li><li class="n1"><span class="t"><a href="#p5">4. Modélisation (E2)</a></span><span class="p">10</span></li><li class="n2"><span class="t"><a href="#s10">4.1 Démarche</a></span><span class="p">10</span></li><li class="n2"><span class="t"><a href="#s11">4.2 Tables Cassandra</a></span><span class="p">10</span></li><li class="n2"><span class="t"><a href="#s12">4.3 Modèle de graphe Neo4j</a></span><span class="p">11</span></li><li class="n2"><span class="t"><a href="#s13">4.4 Cohérence entre les deux bases</a></span><span class="p">12</span></li><li class="n1"><span class="t"><a href="#p6">5. Architecture et déploiement (E3)</a></span><span class="p">13</span></li><li class="n2"><span class="t"><a href="#s14">5.1 Composants</a></span><span class="p">13</span></li><li class="n2"><span class="t"><a href="#s15">5.2 Topologie du cluster Cassandra</a></span><span class="p">13</span></li><li class="n2"><span class="t"><a href="#s16">5.3 Docker Compose</a></span><span class="p">14</span></li><li class="n2"><span class="t"><a href="#s17">5.4 Sécurité et secrets (E11)</a></span><span class="p">14</span></li><li class="n2"><span class="t"><a href="#s18">5.5 Budget de ressources</a></span><span class="p">14</span></li><li class="n1"><span class="t"><a href="#p7">6. Implémentation</a></span><span class="p">15</span></li><li class="n2"><span class="t"><a href="#s19">6.1 Organisation du code</a></span><span class="p">15</span></li><li class="n2"><span class="t"><a href="#s20">6.2 Interface : CLI et application web (E9)</a></span><span class="p">15</span></li><li class="n2"><span class="t"><a href="#s21">6.3 Requêtes principales</a></span><span class="p">16</span></li><li class="n2"><span class="t"><a href="#s22">6.4 Niveaux de cohérence dans le code</a></span><span class="p">17</span></li><li class="n2"><span class="t"><a href="#s23">6.5 Générateur reproductible et reprenable (E7)</a></span><span class="p">17</span></li><li class="n1"><span class="t"><a href="#p8">7. Distribution et cohérence (E4, E5)</a></span><span class="p">18</span></li><li class="n2"><span class="t"><a href="#s24">7.1 Niveaux de cohérence choisis donnée par donnée</a></span><span class="p">18</span></li><li class="n2"><span class="t"><a href="#s25">7.2 Protocole de l&#x27;expérience de panne</a></span><span class="p">18</span></li><li class="n2"><span class="t"><a href="#s26">7.3 Résultats</a></span><span class="p">19</span></li><li class="n2"><span class="t"><a href="#s27">7.4 Événements hors ordre et horloges (E5, fiche P11)</a></span><span class="p">21</span></li><li class="n2"><span class="t"><a href="#s28">7.5 Mises à jour concurrentes et LWT (E5)</a></span><span class="p">22</span></li><li class="n1"><span class="t"><a href="#p9">8. Traitements analytiques et performances (E6, E8)</a></span><span class="p">24</span></li><li class="n2"><span class="t"><a href="#s29">8.1 Quatre traitements analytiques</a></span><span class="p">24</span></li><li class="n2"><span class="t"><a href="#s30">8.2 Temps de réponse des requêtes</a></span><span class="p">26</span></li><li class="n2"><span class="t"><a href="#s31">8.3 Mesures avant et après index (E8)</a></span><span class="p">27</span></li><li class="n1"><span class="t"><a href="#p10">9. Guide de reproduction (E12)</a></span><span class="p">29</span></li><li class="n2"><span class="t"><a href="#s32">9.1 Prérequis</a></span><span class="p">29</span></li><li class="n2"><span class="t"><a href="#s33">9.2 Cinq commandes</a></span><span class="p">29</span></li><li class="n2"><span class="t"><a href="#s34">9.3 Résultats attendus</a></span><span class="p">29</span></li><li class="n2"><span class="t"><a href="#s35">9.4 Pour aller plus loin</a></span><span class="p">30</span></li><li class="n2"><span class="t"><a href="#s36">9.5 Problèmes connus</a></span><span class="p">30</span></li><li class="n1"><span class="t"><a href="#p11">10. Limites, difficultés et perspectives</a></span><span class="p">31</span></li><li class="n2"><span class="t"><a href="#s37">10.1 Limites</a></span><span class="p">31</span></li><li class="n2"><span class="t"><a href="#s38">10.2 Difficultés rencontrées</a></span><span class="p">31</span></li><li class="n2"><span class="t"><a href="#s39">10.3 Perspectives</a></span><span class="p">31</span></li><li class="n2"><span class="t"><a href="#s40">10.4 Conclusion</a></span><span class="p">32</span></li><li class="n1"><span class="t"><a href="#p12">11. Bibliographie</a></span><span class="p">33</span></li><li class="n1"><span class="t"><a href="#annexes">Annexes</a></span><span class="p">34</span></li><li class="n2"><span class="t"><a href="#s41">Annexe A — Matrice de conformité au sujet</a></span><span class="p">34</span></li><li class="n2"><span class="t"><a href="#s42">Annexe B — Résultats bruts</a></span><span class="p">37</span></li><li class="n2"><span class="t"><a href="#s43">Annexe C — Sortie complète de la démonstration</a></span><span class="p">39</span></li></ul>
 
 <h2 id="ia">Déclaration d'usage de l'intelligence artificielle</h2>
 <div class="encadre">
@@ -80,8 +80,10 @@ Le système doit rester disponible quand un serveur tombe en panne et ne doit pa
   <li>Livrer un générateur reproductible, une interface, des tests et une démonstration rejouable en cinq commandes (E7, E9, E10, E12),
   avec des secrets hors du dépôt (E11).</li>
 </ul>
-<p>Le rapport suit le plan imposé par le sujet : analyse des besoins, choix des bases, modélisation, architecture,
-implémentation, distribution et cohérence, analytique et performances, guide de reproduction, limites.</p>
+<p>Le rapport suit les douze parties imposées par le §4 du sujet : la partie 1 (page de garde, résumé, table des matières,
+déclaration d'usage de l'IA) précède ce chapitre ; les parties 2 à 11 correspondent aux chapitres 1 à 10 (introduction,
+analyse des besoins, choix des bases, modélisation, architecture, implémentation, distribution et cohérence, analytique et
+performances, guide de reproduction, limites) ; la partie 12 regroupe la bibliographie et les annexes.</p>
 
 <h1 id="p3">2. Analyse des besoins</h1>
 <h2 id="s4">2.1 Acteurs</h2>
@@ -133,10 +135,10 @@ Les numéros sont les mêmes dans le README, la CLI (<code>python -m src.cli q1 
 <table>
 <tr><th>Élément</th><th>Fiche P11</th><th>Obtenu (mesuré)</th></tr>
 <tr><td>Agences</td><td class="n">50</td><td class="n">50 (10 hubs, 92 liaisons)</td></tr>
-<tr><td>Colis</td><td class="n">500 000</td><td class="n"><span class="a-completer">[À MESURER : gen_colis]</span></td></tr>
-<tr><td>Événements</td><td class="n">3 000 000</td><td class="n"><span class="a-completer">[À MESURER : gen_evenements]</span> (<span class="a-completer">[À MESURER : gen_evt_par_colis]</span> par colis)</td></tr>
-<tr><td>Terminaux</td><td class="n">—</td><td class="n">150 (3 par agence), dont <span class="a-completer">[À MESURER : gen_term_def]</span> à l'horloge défaillante</td></tr>
-<tr><td>Scans transmis en retard</td><td class="n">—</td><td class="n"><span class="a-completer">[À MESURER : gen_retards]</span> (<span class="a-completer">[À MESURER : gen_retards_pct]</span> %)</td></tr>
+<tr><td>Colis</td><td class="n">500 000</td><td class="n">500 000</td></tr>
+<tr><td>Événements</td><td class="n">3 000 000</td><td class="n">2 972 870 (5,95 par colis)</td></tr>
+<tr><td>Terminaux</td><td class="n">—</td><td class="n">150 (3 par agence), dont 16 à l'horloge défaillante</td></tr>
+<tr><td>Scans transmis en retard</td><td class="n">—</td><td class="n">123 208 (4,1 %)</td></tr>
 </table>
 <p class="simule">Les durées de trajet, les distances, les dérives d'horloge, les retards de transmission et les colis
 bloqués (1,5 %) sont simulés par le générateur ; ils ne décrivent aucun transporteur réel.</p>
@@ -186,7 +188,7 @@ parcourt les relations directement.</li>
 privilégie l'intégrité et les requêtes libres. ColisExpress écrit beaucoup, doit rester disponible et connaît ses
 requêtes à l'avance : ce profil correspond à Cassandra, et le calcul d'itinéraires à Neo4j. Le prix à payer est la
 dénormalisation (un scan écrit dans trois ou quatre tables) et une cohérence à gérer nous-mêmes entre les tables et
-entre les deux bases (§5.5 et §11).</p></div>
+entre les deux bases (§4.4 et §10.1).</p></div>
 
 <h1 id="p5">4. Modélisation (E2)</h1>
 <h2 id="s10">4.1 Démarche</h2>
@@ -201,7 +203,7 @@ colis dans une agence, par un terminal).</p>
 <table>
 <tr><th>Table</th><th>Clé primaire</th><th>Requêtes servies</th><th>Taille des partitions</th></tr>
 <tr><td><code>evenements_par_colis</code></td><td><code>((numero_suivi), event_id)</code></td><td>Q1, A1, ordres</td><td>≈ 6 lignes (un colis)</td></tr>
-<tr><td><code>evenements_par_agence_jour</code></td><td><code>((agence_code, jour), type_evenement, event_id)</code></td><td>Q2, Q5, Q7, Q9, A4</td><td><span class="a-completer">[À MESURER : part_agence_moy]</span> lignes en moyenne</td></tr>
+<tr><td><code>evenements_par_agence_jour</code></td><td><code>((agence_code, jour), type_evenement, event_id)</code></td><td>Q2, Q5, Q7, Q9, A4</td><td>≈ 1 486,4 lignes en moyenne</td></tr>
 <tr><td><code>colis_statut</code></td><td><code>((numero_suivi))</code></td><td>Q6, A2, LWT</td><td>1 ligne</td></tr>
 <tr><td><code>colis_non_livres</code></td><td><code>((agence_code), dernier_event_at, numero_suivi)</code></td><td>Q4, Q5 (stock)</td><td>colis non livrés de l'agence</td></tr>
 </table>
@@ -264,7 +266,14 @@ partition existe sur les trois nœuds, donc un nœud peut tomber sans qu'aucune 
 <pre class="clair">CREATE KEYSPACE IF NOT EXISTS colisexpress
   WITH replication = {'class': 'NetworkTopologyStrategy', 'dc1': 3};</pre>
 <p>État réel du cluster, relevé par <code>nodetool status colisexpress</code> :</p>
-<pre><span class="a-completer">[À MESURER : NODETOOL_STATUS]</span></pre>
+<pre>Datacenter: dc1
+===============
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address     Load        Tokens  Owns (effective)  Host ID                               Rack 
+UN  172.19.0.4  256.7 MiB   16      100.0%            4bce3749-7171-4062-b49c-810ffcb1c48c  rack1
+UN  172.19.0.5  256.72 MiB  16      100.0%            4467f2f7-3f24-4419-ae90-b51d4c98e245  rack1
+UN  172.19.0.3  256.68 MiB  16      100.0%            1035c63a-7883-4904-8356-383d227d7c2a  rack1</pre>
 <h2 id="s16">5.3 Docker Compose</h2>
 <p>Le fichier <code>docker-compose.yml</code> décrit les six services. Trois choix sont venus de difficultés réelles :</p>
 <ul>
@@ -311,12 +320,31 @@ génération : environ 1 Go de mémoire par nœud Cassandra et 1 Go pour Neo4j, 
 <p>Toutes les requêtes et tous les traitements sont accessibles par une commande, dans le conteneur
 <code>app</code> : <code>docker compose exec app python -m src.cli q1 CX-0000001</code>. La sortie réelle de Q1 sur le
 jeu complet montre les deux ordres de l'historique :</p>
-<pre><span class="a-completer">[À MESURER : DEMO_Q1]</span></pre>
+<pre>Q1 — historique de CX-0000001 : 6 événement(s)
+Ordre de RÉCEPTION (regroupement de la table, timeuuid) :
+  recu                 type       agence  terminal  heure_terminal       lamport
+  -------------------  ---------  ------  --------  -------------------  -------
+  2026-10-01 00:03:20  DEPOT      AG-024  T-024-02  2026-09-30 23:59:47  1      
+  2026-10-01 02:08:45  TRANSIT    AG-020  T-020-03  2026-10-01 02:11:00  11     
+  2026-10-01 05:46:38  TRANSIT    AG-015  T-015-01  2026-10-01 05:38:06  87     
+  2026-10-01 11:11:39  TRANSIT    AG-008  T-008-02  2026-10-01 12:36:56  399    
+  2026-10-01 13:50:46  ARRIVEE    AG-013  T-013-01  2026-10-01 13:46:26  400    
+  2026-10-02 09:08:33  LIVRAISON  AG-013  T-013-02  2026-10-02 09:05:35  1443   
+Ordre de LAMPORT (ordre causal reconstitué) :
+  lamport  type       agence  terminal  heure_terminal       recu               
+  -------  ---------  ------  --------  -------------------  -------------------
+  1        DEPOT      AG-024  T-024-02  2026-09-30 23:59:47  2026-10-01 00:03:20
+  11       TRANSIT    AG-020  T-020-03  2026-10-01 02:11:00  2026-10-01 02:08:45
+  87       TRANSIT    AG-015  T-015-01  2026-10-01 05:38:06  2026-10-01 05:46:38
+  399      TRANSIT    AG-008  T-008-02  2026-10-01 12:36:56  2026-10-01 11:11:39
+  400      ARRIVEE    AG-013  T-013-01  2026-10-01 13:46:26  2026-10-01 13:50:46
+  1443     LIVRAISON  AG-013  T-013-02  2026-10-02 09:05:35  2026-10-02 09:08:33
+[q1 exécutée en 0.045 s]</pre>
 <p>L'application web Django, écrite par le binôme, offre le suivi public sans connexion, un tableau de bord par agence et
 un espace du siège (statistiques, réseau, itinéraires, colis en souffrance). L'audit y avait trouvé une faille : une
 agence connectée pouvait ouvrir toutes les pages du siège. Ces pages sont maintenant protégées par
 <code>@siege_requis</code>, et le menu du siège n'est plus affiché aux agences. Le test qui le vérifie passe.</p>
-
+<figure class="grille"><div><img src="../figures/web_colis.png" alt="Historique d&#x27;un colis : ordre de Lamport et scans reçus en retard"><span>a) Historique d&#x27;un colis : ordre de Lamport et scans reçus en retard</span></div><div><img src="../figures/web_itineraire.png" alt="Itinéraire AG-039 → AG-008 calculé dans Neo4j"><span>b) Itinéraire AG-039 → AG-008 calculé dans Neo4j</span></div><div><img src="../figures/web_suivi.png" alt="Suivi public d&#x27;un colis (page sans connexion)"><span>c) Suivi public d&#x27;un colis (page sans connexion)</span></div><div><img src="../figures/web_tableau.png" alt="Tableau de bord du siège (données réelles du jeu chargé)"><span>d) Tableau de bord du siège (données réelles du jeu chargé)</span></div><figcaption>Figure 4 — Captures réelles de l'application web sur le jeu complet</figcaption></figure>
 <h2 id="s21">6.3 Requêtes principales</h2>
 <h3>Q2 — une seule partition lue</h3>
 <pre class="clair">SELECT event_id, numero_suivi FROM evenements_par_agence_jour
@@ -360,11 +388,176 @@ while etat["prochain"] &lt; a.colis:
     ecrire_json(fichier, etat)          # point de reprise APRÈS confirmation des écritures</pre>
 <p>Pour la vitesse, le générateur regroupe les écritures en <b>lots non journalisés d'une seule partition</b> (tous les
 événements d'un colis, puis 30 lignes au plus par partition agence-jour), les envoie en parallèle (96 requêtes
-simultanées) en cohérence ONE, et rejoue les écritures refusées. Sur notre portable, il a chargé <span class="a-completer">[À MESURER : gen_colis]</span> colis en
-<span class="a-completer">[À MESURER : gen_duree]</span>, soit <span class="a-completer">[À MESURER : gen_vitesse]</span> colis par seconde, sur un keyspace répliqué trois fois.</p>
+simultanées) en cohérence ONE, et rejoue les écritures refusées. Sur notre portable, il a chargé 500 000 colis en
+2 h 10 min, soit 63,8 colis par seconde, sur un keyspace répliqué trois fois.</p>
+
+<h1 id="p8">7. Distribution et cohérence (E4, E5)</h1>
+<h2 id="s24">7.1 Niveaux de cohérence choisis donnée par donnée</h2>
+<p>Le chapitre 5 met en garde contre un niveau unique pour toute l'application (Hassana Daouda, 2026c, §5.8). Nous avons
+appliqué la démarche du cours (questions C1 à C5) à chaque donnée, avec N = 3 copies :</p>
+<table>
+<tr><th>Donnée</th><th>Questions du cours</th><th>Choix</th></tr>
+<tr><td>Événement de scan (écriture)</td><td>C3 ajout seul : aucun conflit ; C4 pendant une panne, il vaut mieux accepter</td><td><b>ONE</b> : AP, un scan n'est jamais refusé</td></tr>
+<tr><td>Suivi public (lecture)</td><td>C1 aucune décision irréversible</td><td><b>ONE</b> : cohérence à terme acceptable</td></tr>
+<tr><td>État du colis et étiquette de Lamport</td><td>C2 deux scans simultanés possibles et dangereux</td><td><b>QUORUM</b> et <b>LWT</b> (SERIAL)</td></tr>
+<tr><td>Création d'un numéro de colis</td><td>C2 deux dépôts ne doivent pas recevoir le même numéro</td><td><b>LWT</b> <code>IF NOT EXISTS</code></td></tr>
+<tr><td>Traitements analytiques</td><td>C1 non ; lectures massives</td><td><b>ONE</b></td></tr>
+</table>
+<p>Avec ONE en écriture et en lecture, R + W = 2 ≤ N : une lecture peut manquer une écriture toute récente. Pour le suivi
+d'un colis, quelques secondes de retard sont sans conséquence. Avec QUORUM des deux côtés, R + W = 4 &gt; 3 : la lecture
+voit toujours la dernière écriture (Hassana Daouda, 2026c, §5.6 ; DeCandia et al., 2007).</p>
+
+<h2 id="s25">7.2 Protocole de l'expérience de panne</h2>
+<p>Le script <code>scripts/panne.sh</code> déroule l'expérience demandée par la fiche, sur le cluster chargé avec le volume complet
+(essai <code>20261201_0946</code>) :</p>
+<ol>
+<li>trois clients tournent en parallèle, un par niveau de cohérence (ONE, QUORUM, ALL). Chacun écrit une ligne puis la relit,
+toutes les 100 ms, et chaque opération est journalisée : instant, succès, latence, type d'erreur ;</li>
+<li>après 40 s, le nœud <code>cassandra3</code> est arrêté <b>brutalement</b> (<code>docker compose kill</code>) ;</li>
+<li>63 s plus tard, il est redémarré ; la charge continue 132 s ;</li>
+<li>quand le nœud est de nouveau joignable, <code>nodetool repair -full</code> resynchronise la table de l'expérience
+(32 s) ;</li>
+<li>enfin, chaque écriture <i>confirmée au client</i> est relue en ALL : une écriture absente serait une donnée perdue.</li>
+</ol>
+<h2 id="s26">7.3 Résultats</h2>
+<table><tr><th>Phase</th><th>Niveau</th><th>Opération</th><th class="n">Total</th><th class="n">Succès</th><th class="n">Taux (%)</th><th class="n">Médiane (ms)</th><th class="n">p95 (ms)</th><th>Erreurs</th></tr><tr><td>1. trois nœuds actifs</td><td>ONE</td><td>ecriture</td><td class="n">204</td><td class="n">204</td><td class="n">100,0</td><td class="n">11,1</td><td class="n">26,9</td><td></td></tr><tr><td>1. trois nœuds actifs</td><td>ONE</td><td>lecture</td><td class="n">204</td><td class="n">204</td><td class="n">100,0</td><td class="n">12,2</td><td class="n">36,8</td><td></td></tr><tr><td>1. trois nœuds actifs</td><td>QUORUM</td><td>ecriture</td><td class="n">198</td><td class="n">198</td><td class="n">100,0</td><td class="n">11,9</td><td class="n">28,5</td><td></td></tr><tr><td>1. trois nœuds actifs</td><td>QUORUM</td><td>lecture</td><td class="n">198</td><td class="n">198</td><td class="n">100,0</td><td class="n">15,9</td><td class="n">32,0</td><td></td></tr><tr><td>1. trois nœuds actifs</td><td>ALL</td><td>ecriture</td><td class="n">196</td><td class="n">196</td><td class="n">100,0</td><td class="n">11,9</td><td class="n">28,2</td><td></td></tr><tr><td>1. trois nœuds actifs</td><td>ALL</td><td>lecture</td><td class="n">196</td><td class="n">196</td><td class="n">100,0</td><td class="n">17,0</td><td class="n">38,1</td><td></td></tr><tr><td>2. un nœud arrêté</td><td>ONE</td><td>ecriture</td><td class="n">474</td><td class="n">474</td><td class="n">100,0</td><td class="n">11,2</td><td class="n">40,4</td><td></td></tr><tr><td>2. un nœud arrêté</td><td>ONE</td><td>lecture</td><td class="n">474</td><td class="n">474</td><td class="n">100,0</td><td class="n">13,4</td><td class="n">34,7</td><td></td></tr><tr><td>2. un nœud arrêté</td><td>QUORUM</td><td>ecriture</td><td class="n">450</td><td class="n">450</td><td class="n">100,0</td><td class="n">12,9</td><td class="n">36,2</td><td></td></tr><tr><td>2. un nœud arrêté</td><td>QUORUM</td><td>lecture</td><td class="n">450</td><td class="n">450</td><td class="n">100,0</td><td class="n">17,9</td><td class="n">47,6</td><td></td></tr><tr><td>2. un nœud arrêté</td><td>ALL</td><td>ecriture</td><td class="n">287</td><td class="n">12</td><td class="n">4,2</td><td class="n">18,4</td><td class="n">65,2</td><td>WriteTimeout × 3; OperationTimedOut × 3; Unavailable × 544</td></tr><tr><td>2. un nœud arrêté</td><td>ALL</td><td>lecture</td><td class="n">287</td><td class="n">12</td><td class="n">4,2</td><td class="n">41,7</td><td class="n">85,0</td><td></td></tr><tr><td>3. nœud redémarré</td><td>ONE</td><td>ecriture</td><td class="n">866</td><td class="n">866</td><td class="n">100,0</td><td class="n">17,9</td><td class="n">52,2</td><td></td></tr><tr><td>3. nœud redémarré</td><td>ONE</td><td>lecture</td><td class="n">866</td><td class="n">866</td><td class="n">100,0</td><td class="n">20,5</td><td class="n">52,7</td><td></td></tr><tr><td>3. nœud redémarré</td><td>QUORUM</td><td>ecriture</td><td class="n">822</td><td class="n">822</td><td class="n">100,0</td><td class="n">19,9</td><td class="n">55,2</td><td></td></tr><tr><td>3. nœud redémarré</td><td>QUORUM</td><td>lecture</td><td class="n">822</td><td class="n">822</td><td class="n">100,0</td><td class="n">25,4</td><td class="n">62,3</td><td></td></tr><tr><td>3. nœud redémarré</td><td>ALL</td><td>ecriture</td><td class="n">744</td><td class="n">0</td><td class="n">0,0</td><td class="n">—</td><td class="n">—</td><td>Unavailable × 1488</td></tr><tr><td>3. nœud redémarré</td><td>ALL</td><td>lecture</td><td class="n">744</td><td class="n">0</td><td class="n">0,0</td><td class="n">—</td><td class="n">—</td><td></td></tr></table>
+<figure><img src="../figures/panne_ecriture.svg" alt="Écritures pendant la panne, par niveau de cohérence"><figcaption>Figure 5 — Écritures pendant la panne, par niveau de cohérence</figcaption></figure><figure><img src="../figures/panne_lecture.svg" alt="Lectures pendant la panne, par niveau de cohérence"><figcaption>Figure 6 — Lectures pendant la panne, par niveau de cohérence</figcaption></figure>
+<p><b>Vérification après repair</b> : 0 écriture confirmée perdue.</p>
+<table><tr><th>Niveau</th><th class="n">Écritures confirmées</th><th class="n">Relues en ALL après repair</th><th class="n">Perdues</th></tr><tr><td>ONE</td><td class="n">1544</td><td class="n">1544</td><td class="n">0</td></tr><tr><td>QUORUM</td><td class="n">1470</td><td class="n">1470</td><td class="n">0</td></tr><tr><td>ALL</td><td class="n">208</td><td class="n">208</td><td class="n">0</td></tr></table>
+<h3>Interprétation avec CAP et PACELC</h3>
+<p>Pendant la panne, <b>ONE</b> (100,0 % d'écritures réussies) et <b>QUORUM</b> (100,0 %) restent
+disponibles : deux copies sur trois suffisent. Les écritures destinées au nœud absent sont gardées par le coordinateur sous
+forme de <i>hints</i>, puis rejouées à son retour. <b>ALL</b> exige les trois copies : il tombe à 4,2 %
+d'écritures réussies. Ses seules réussites ont lieu dans les 2,1 premières secondes après l'arrêt brutal. Vient ensuite
+un dépassement de délai (<code>WriteTimeout</code>, à 2,3 s), puis uniquement des refus immédiats (<code>Unavailable</code>) dès
+que le détecteur de pannes a déclaré le nœud absent. Le nœud n'est redevenu joignable que bien après la fin de la charge
+(il rejoue son journal de validation au démarrage) : ALL reste donc à 0,0 % pendant la phase 3, alors que ONE
+et QUORUM restent à 100 %. Selon le théorème CAP
+(Brewer, 2012), une panne oblige à choisir entre cohérence et disponibilité. ALL choisit la cohérence et refuse ; ONE et
+QUORUM choisissent la disponibilité. QUORUM la garde tout en assurant R + W &gt; N, donc une lecture à jour, tant qu'au plus
+un nœud est absent.</p>
+<p>PACELC (Abadi, 2012) ajoute le cas sans panne : il faut alors choisir entre latence et cohérence. La phase 1 le mesure :
+latence médiane d'écriture de 11,1 ms en ONE, 11,9 ms en QUORUM et 11,9 ms en ALL, et
+de lecture de 12,2 ms, 15,9 ms et 17,0 ms. Les trois nœuds partagent le même ordinateur,
+donc les écarts sont faibles ; ils sont plus nets en lecture, où le coordinateur doit attendre et comparer plusieurs réponses.
+L'ordre est celui que prévoit la théorie : plus de copies attendues, plus de latence. Après la panne, le
+repair et la relecture en ALL montrent qu'aucune écriture confirmée n'a été perdue : les copies ont convergé, ce qui est la
+définition de la cohérence à terme.</p>
+
+<h2 id="s27">7.4 Événements hors ordre et horloges (E5, fiche P11)</h2>
+<p>La fiche demande de comparer l'ordre par horodatage du terminal et l'ordre par timeuuid, puis de proposer une horloge de
+Lamport. Le générateur simule les deux causes de désordre :</p>
+<ul>
+<li><b>dérive des horloges</b> : chaque terminal a un décalage fixe, de ±5 min en général, et de 1 à 6 h pour 10 % de
+terminaux défaillants (16 terminaux sur 150) <span class="simule">(simulé)</span> ;</li>
+<li><b>transmission en retard</b> : 5 % des scans arrivent au serveur 1 à 6 h après le scan (terminal hors ligne)
+<span class="simule">(simulé)</span>.</li>
+</ul>
+<p>Le <b>timeuuid</b> <code>event_id</code> est fixé à la réception : il reflète l'ordre d'arrivée. L'<b>horloge de Lamport</b>
+(Lamport, 1978) est implémentée dans <code>src/lamport.py</code>. Chaque terminal garde un compteur ; le colis joue le rôle du
+message, car son étiquette porte la valeur du dernier scan. Au scan suivant, le terminal calcule</p>
+<pre class="clair">L = max(L_terminal, L_étiquette) + 1      # puis écrit L dans l'événement et sur l'étiquette</pre>
+<p>Le long du trajet d'un colis, les valeurs sont donc strictement croissantes, quelles que soient les horloges et l'ordre de
+réception. Les égalités entre colis différents sont départagées par l'identifiant du terminal (ordre total). Le script
+<code>python -m src.cli ordre</code> compare les trois ordres à l'ordre réel, connu du seul simulateur, sur 100 000 colis
+(594 632 événements) :</p>
+<table><tr><th>Ordre utilisé</th><th class="n">Colis mal ordonnés</th><th class="n">Taux (%)</th><th class="n">Paires inversées</th><th class="n">Taux de paires (%)</th></tr><tr><td>Horodatage du terminal</td><td class="n">15 353</td><td class="n">15,35</td><td class="n">15 952</td><td class="n">3,225</td></tr><tr><td>timeuuid de réception</td><td class="n">6 517</td><td class="n">6,52</td><td class="n">6 658</td><td class="n">1,346</td></tr><tr><td>Horloge de Lamport</td><td class="n">0</td><td class="n">0,00</td><td class="n">0</td><td class="n">0,000</td></tr></table>
+<figure><img src="../figures/ordres.svg" alt="Erreurs d&#x27;ordre selon la méthode (mesure sur le jeu chargé)"><figcaption>Figure 7 — Erreurs d&#x27;ordre selon la méthode (mesure sur le jeu chargé)</figcaption></figure>
+<p>Exemples réels de colis mal ordonnés : <code>CX-0362008</code> : réel [1, 2, 3, 4, 5, 6], terminal [2, 1, 3, 4, 5, 6], timeuuid [1, 2, 3, 4, 5, 6], Lamport [1, 2, 3, 4, 5, 6]<br><code>CX-0048032</code> : réel [1, 2, 3, 4, 5, 6, 7, 8, 9], terminal [1, 2, 3, 4, 5, 6, 7, 8, 9], timeuuid [1, 3, 2, 4, 5, 6, 7, 9, 8], Lamport [1, 2, 3, 4, 5, 6, 7, 8, 9]<br><code>CX-0145580</code> : réel [1, 2, 3, 4, 5], terminal [1, 4, 2, 3, 5], timeuuid [1, 2, 3, 4, 5], Lamport [1, 2, 3, 4, 5].</p>
+<p>L'horodatage du terminal se trompe dès que deux scans successifs ont lieu à moins de quelques heures d'intervalle et que l'un des
+terminaux est décalé. Le timeuuid se trompe quand un scan est transmis en retard. L'horloge de Lamport ne se trompe jamais sur
+l'ordre d'un colis, car chaque scan dépasse le précédent par construction. Elle ne donne cependant pas l'heure : pour les durées
+(A1), nous utilisons l'heure de réception, avec une médiane qui résiste aux retards.</p>
+
+<h2 id="s28">7.5 Mises à jour concurrentes et LWT (E5)</h2>
+<p>Deux postes peuvent scanner le même colis presque en même temps. Chaque scan lit l'étiquette de Lamport du colis
+(<code>colis_statut.lamport</code>) et écrit étiquette + 1. En version naïve, lecture puis écriture, deux scans simultanés lisent
+la même valeur et écrivent la même valeur suivante : une mise à jour est perdue et deux événements portent le même compteur. La
+correction est une <b>transaction légère</b> (LWT), mise à jour conditionnelle exécutée par consensus Paxos :</p>
+<pre class="clair">UPDATE colis_statut SET statut = ?, dernier_event_at = ?, dernier_agence = ?, livre = ?, lamport = ?
+ WHERE numero_suivi = ? IF lamport = ?;      -- appliquée seulement si personne n'a écrit entre-temps</pre>
+<p>Si la condition échoue, le scan relit l'étiquette et recommence. Sous forte charge, nous avons observé des réponses « CAS
+operation result is unknown » : le tour Paxos n'a pas abouti dans le délai. Le code relit alors l'état en cohérence SERIAL, ce
+qui termine le tour en cours, pour savoir si la mise à jour a été appliquée avant de la rejouer.</p>
+<p>Le test <code>tests/test_integration.py::test_course_sur_le_scan_d_un_colis</code> lance 6 scans simultanés du même colis
+et exige 7 valeurs de Lamport distinctes (1 à 7) et une étiquette finale à 7. La même fonction est testée deux fois :</p>
+<table>
+<tr><th>Variante</th><th>Résultat du test</th><th>Signification</th></tr>
+<tr><td>Sans LWT (<code>lwt=False</code>)</td><td class="ko">échec attendu (xfail strict)</td><td>valeurs en double, étiquette finale trop basse : la course est démontrée</td></tr>
+<tr><td>Avec LWT (<code>lwt=True</code>)</td><td class="ok">réussi</td><td>une seule mise à jour gagne à chaque tour ; les autres relisent</td></tr>
+</table>
+<p>Sortie réelle de la suite de tests : <code>17 passed, 1 xfailed in 29.07s</code>.</p>
+
+<h1 id="p9">8. Traitements analytiques et performances (E6, E8)</h1>
+<h2 id="s29">8.1 Quatre traitements analytiques</h2>
+<h3>A1 — Délai par liaison (map-reduce)</h3>
+<p><i>Map</i> : pour chaque colis, les événements sont triés par horloge de Lamport ; chaque paire de scans consécutifs dans deux
+agences différentes donne un tronçon A → B et sa durée, calculée entre les heures de réception au serveur. <i>Reduce</i> :
+les durées sont regroupées par liaison (moyenne et médiane). Mesuré sur 50 000 colis en 63 s. Les dix liaisons
+les plus empruntées :</p>
+<table><tr><th>Liaison</th><th class="n">Passages</th><th class="n">Moyenne (h)</th><th class="n">Médiane (h)</th><th class="n">Durée du réseau (h, simulée)</th></tr><tr><td>AG-035 – AG-039</td><td class="n">18 177</td><td class="n">6,01</td><td class="n">6,01</td><td class="n">5,0</td></tr><tr><td>AG-015 – AG-035</td><td class="n">13 304</td><td class="n">10,00</td><td class="n">9,99</td><td class="n">9,0</td></tr><tr><td>AG-039 – AG-044</td><td class="n">12 176</td><td class="n">4,50</td><td class="n">4,50</td><td class="n">3,5</td></tr><tr><td>AG-008 – AG-015</td><td class="n">11 227</td><td class="n">5,01</td><td class="n">5,00</td><td class="n">4,0</td></tr><tr><td>AG-015 – AG-020</td><td class="n">8 216</td><td class="n">3,51</td><td class="n">3,49</td><td class="n">2,5</td></tr><tr><td>AG-008 – AG-025</td><td class="n">6 607</td><td class="n">3,52</td><td class="n">3,50</td><td class="n">2,5</td></tr><tr><td>AG-001 – AG-035</td><td class="n">6 365</td><td class="n">11,01</td><td class="n">11,02</td><td class="n">10,0</td></tr><tr><td>AG-001 – AG-015</td><td class="n">4 708</td><td class="n">6,00</td><td class="n">6,03</td><td class="n">5,0</td></tr><tr><td>AG-001 – AG-008</td><td class="n">4 393</td><td class="n">5,00</td><td class="n">5,01</td><td class="n">4,0</td></tr><tr><td>AG-001 – AG-032</td><td class="n">3 683</td><td class="n">8,05</td><td class="n">7,99</td><td class="n">7,0</td></tr></table>
+<p>La médiane vaut la durée simulée de la liaison plus environ une heure, l'attente moyenne simulée avant le départ
+(0 à 2 h) : le traitement retrouve bien le paramètre du réseau. Moyenne et médiane sont presque égales. Un scan transmis en
+retard décale à la fois la fin d'un tronçon et le début du suivant, et ces écarts se compensent sur les milliers de passages ;
+la médiane reste toutefois l'indicateur le plus sûr.</p>
+<h3>A2 — Taux de livraison en moins de 48 heures</h3>
+<p>Parcours complet de <code>colis_statut</code> (500 000 colis, 98,8 s) :
+<b>95,37 %</b> des 478 102 colis livrés l'ont été en moins de 48 h après leur dépôt. Rapporté aux
+475 475 colis déposés au moins 48 h avant la date de référence, qui ont tous eu le temps d'arriver, le taux est de
+<b>93,84 %</b>. La différence vient des colis bloqués et des trajets les plus longs.</p>
+<table><tr><th>Statut courant</th><th class="n">Colis</th></tr><tr><td>LIVRAISON</td><td class="n">478 102</td></tr><tr><td>TRANSIT</td><td class="n">9 049</td></tr><tr><td>ARRIVEE</td><td class="n">8 042</td></tr><tr><td>DEPOT</td><td class="n">2 849</td></tr><tr><td>TRI</td><td class="n">1 958</td></tr></table>
+<h3>A3 — Agences les plus centrales (Cypher + APOC)</h3>
+<p>Sans GDS, nous calculons en Cypher une <b>intermédiarité pondérée</b> : pour chacune des 1 225 paires d'agences,
+<code>apoc.algo.dijkstra</code> donne le plus court chemin en durée ; on compte combien de chemins traversent chaque agence
+(extrémités exclues). La <b>proximité</b> est la durée moyenne pour joindre toutes les autres agences. Le calcul prend
+7,7 s.</p>
+<table><tr><th class="n">Rang</th><th>Agence</th><th>Région</th><th>Hub</th><th class="n">Intermédiarité</th><th class="n">Degré</th><th class="n">Proximité (h)</th></tr><tr><td class="n">1</td><td>AG-035</td><td>Adamaoua</td><td>oui</td><td class="n">546</td><td class="n">7</td><td class="n">10,90</td></tr><tr><td class="n">2</td><td>AG-015</td><td>Ouest</td><td>oui</td><td class="n">536</td><td class="n">8</td><td class="n">9,20</td></tr><tr><td class="n">3</td><td>AG-039</td><td>Nord</td><td>oui</td><td class="n">446</td><td class="n">6</td><td class="n">13,55</td></tr><tr><td class="n">4</td><td>AG-008</td><td>Littoral</td><td>oui</td><td class="n">426</td><td class="n">10</td><td class="n">9,98</td></tr><tr><td class="n">5</td><td>AG-001</td><td>Centre</td><td>oui</td><td class="n">380</td><td class="n">11</td><td class="n">9,22</td></tr><tr><td class="n">6</td><td>AG-044</td><td>Extreme-Nord</td><td>oui</td><td class="n">260</td><td class="n">7</td><td class="n">16,12</td></tr><tr><td class="n">7</td><td>AG-020</td><td>Nord-Ouest</td><td>oui</td><td class="n">180</td><td class="n">6</td><td class="n">10,92</td></tr><tr><td class="n">8</td><td>AG-025</td><td>Sud-Ouest</td><td>oui</td><td class="n">138</td><td class="n">5</td><td class="n">11,71</td></tr><tr><td class="n">9</td><td>AG-029</td><td>Sud</td><td>oui</td><td class="n">94</td><td class="n">4</td><td class="n">11,24</td></tr><tr><td class="n">10</td><td>AG-032</td><td>Est</td><td>oui</td><td class="n">94</td><td class="n">4</td><td class="n">12,57</td></tr></table>
+<figure><img src="../figures/centralite.svg" alt="Agences les plus centrales (A3, Cypher + APOC)"><figcaption>Figure 8 — Agences les plus centrales (A3, Cypher + APOC)</figcaption></figure>
+<p>Les hubs des régions de jonction concentrent les plus courts chemins : ce sont eux qu'il faut surveiller pour la saturation
+(Q5, A4) et ceux dont la coupure aurait le plus d'effet sur les itinéraires (réacheminement, §10.3).</p>
+<h3>A4 et Q5 — Saturation des hubs</h3>
+<p>Q5 pour le 2026-10-21 : moyenne de 3 765,0 scans de transit par hub. Un hub est saturé au-delà de 1,5 fois cette moyenne.</p>
+<table><tr><th>Hub</th><th>Région</th><th class="n">Scans de transit</th><th class="n">Ratio / moyenne</th><th class="n">Stock non livré</th><th>Saturé</th></tr><tr><td>AG-035</td><td>Adamaoua</td><td class="n">6 592</td><td class="n">1,75</td><td class="n">2 753</td><td><b>oui</b></td></tr><tr><td>AG-015</td><td>Ouest</td><td class="n">6 583</td><td class="n">1,75</td><td class="n">2 317</td><td><b>oui</b></td></tr><tr><td>AG-039</td><td>Nord</td><td class="n">5 353</td><td class="n">1,42</td><td class="n">1 661</td><td>non</td></tr><tr><td>AG-008</td><td>Littoral</td><td class="n">5 074</td><td class="n">1,35</td><td class="n">1 492</td><td>non</td></tr><tr><td>AG-001</td><td>Centre</td><td class="n">4 718</td><td class="n">1,25</td><td class="n">1 867</td><td>non</td></tr><tr><td>AG-044</td><td>Extreme-Nord</td><td class="n">3 166</td><td class="n">0,84</td><td class="n">881</td><td>non</td></tr><tr><td>AG-020</td><td>Nord-Ouest</td><td class="n">2 252</td><td class="n">0,60</td><td class="n">697</td><td>non</td></tr><tr><td>AG-025</td><td>Sud-Ouest</td><td class="n">1 751</td><td class="n">0,47</td><td class="n">606</td><td>non</td></tr><tr><td>AG-032</td><td>Est</td><td class="n">1 091</td><td class="n">0,29</td><td class="n">625</td><td>non</td></tr><tr><td>AG-029</td><td>Sud</td><td class="n">1 070</td><td class="n">0,28</td><td class="n">513</td><td>non</td></tr></table>
+<p>A4 applique la même règle à chacun des 40 jours de la période :</p>
+<table><tr><th>Hub</th><th>Région</th><th class="n">Transit total</th><th class="n">Transit moyen / jour</th><th class="n">Jours saturés</th></tr><tr><td>AG-035</td><td>Adamaoua</td><td class="n">262 363</td><td class="n">6 559,1</td><td class="n">40</td></tr><tr><td>AG-015</td><td>Ouest</td><td class="n">258 711</td><td class="n">6 467,8</td><td class="n">40</td></tr><tr><td>AG-039</td><td>Nord</td><td class="n">214 331</td><td class="n">5 358,3</td><td class="n">0</td></tr><tr><td>AG-008</td><td>Littoral</td><td class="n">198 222</td><td class="n">4 955,6</td><td class="n">0</td></tr><tr><td>AG-001</td><td>Centre</td><td class="n">190 776</td><td class="n">4 769,4</td><td class="n">0</td></tr><tr><td>AG-044</td><td>Extreme-Nord</td><td class="n">125 139</td><td class="n">3 128,5</td><td class="n">0</td></tr><tr><td>AG-020</td><td>Nord-Ouest</td><td class="n">87 218</td><td class="n">2 180,4</td><td class="n">0</td></tr><tr><td>AG-025</td><td>Sud-Ouest</td><td class="n">66 918</td><td class="n">1 673,0</td><td class="n">0</td></tr><tr><td>AG-029</td><td>Sud</td><td class="n">45 209</td><td class="n">1 130,2</td><td class="n">0</td></tr><tr><td>AG-032</td><td>Est</td><td class="n">44 977</td><td class="n">1 124,4</td><td class="n">0</td></tr></table>
+<p>Les hubs qui dépassent souvent le seuil sont ceux que A3 classe comme les plus centraux : la saturation vient de la
+position dans le réseau, pas du hasard de la simulation.</p>
+<h3>Q4 — Colis en souffrance</h3>
+<p>6 835 colis n'ont pas été scannés depuis plus de 72 h à la date de référence (lecture de 50 partitions en
+1,41 s). Ce sont les colis bloqués de la simulation (7 466 colis, soit 1,5 %), sauf ceux qui se sont
+arrêtés dans les trois derniers jours : ils ne sont pas encore « en souffrance ».</p>
+
+<h2 id="s30">8.2 Temps de réponse des requêtes</h2>
+<p>Mesurés par <code>scripts/collecter_resultats.py</code> sur le jeu complet, sans cache applicatif :</p>
+<table><tr><th>Requête</th><th class="n">Durée mesurée (s)</th></tr><tr><td>Q1</td><td class="n">0,04</td></tr><tr><td>Q2</td><td class="n">0,05</td></tr><tr><td>Q3</td><td class="n">0,11</td></tr><tr><td>Q4</td><td class="n">1,41</td></tr><tr><td>Q5</td><td class="n">1,35</td></tr><tr><td>Q6</td><td class="n">0,07</td></tr><tr><td>Q8</td><td class="n">0,11</td></tr><tr><td>Q9</td><td class="n">1,81</td></tr><tr><td>A2</td><td class="n">98,84</td></tr><tr><td>A3</td><td class="n">7,69</td></tr><tr><td>A4</td><td class="n">21,56</td></tr></table>
+
+<h2 id="s31">8.3 Mesures avant et après index (E8)</h2>
+<h3>Cassandra (TRACING)</h3>
+<p>Question : « quels colis non livrés ont eu leur dernier scan à l'agence AG-001 ? ». Sans table dédiée ni index, la seule
+façon de répondre est <code>ALLOW FILTERING</code> sur <code>colis_statut</code> : chaque nœud parcourt toutes ses partitions. Nous la
+comparons à la même requête avec deux index SAI (<i>Storage-Attached Index</i>, Cassandra 5) sur <code>livre</code> et
+<code>dernier_agence</code>, puis à notre table <code>colis_non_livres</code>, qui ne lit qu'une partition. Traces complètes :
+<code>docs/rapport/resultats/index_traces_*.txt</code>. La mesure de référence est la durée côté coordinateur, relevée par
+TRACING. La durée vue par le client inclut le rapatriement des traces, très nombreuses avec l'index.</p>
+<p>Premier constat : avec des pages de 5 000 lignes, la version sans index et la version SAI échouent toutes deux
+(<code>ReadFailure</code> après 5 s). Pour remplir une page, chaque réplica doit parcourir ses 500 000 lignes et dépasse son
+délai de lecture. Il a fallu descendre à des pages de 100 lignes (19 pages) pour obtenir une réponse. Cette fragilité est
+précisément ce que la modélisation guidée par les requêtes évite.</p>
+<table><tr><th>Requête</th><th>Résultat</th><th class="n">Durée client (s)</th><th class="n">Coordinateur (ms)</th><th class="n">Lignes</th><th class="n">Événements de trace</th></tr><tr><td>a) sans index (ALLOW FILTERING, pages de 100)</td><td>ok</td><td class="n">29,838</td><td class="n">28 546,4</td><td class="n">1 867</td><td class="n">413</td></tr><tr><td>b) avec index SAI (livre, dernier_agence), pages de 100</td><td>ok</td><td class="n">24,562</td><td class="n">7 737,4</td><td class="n">1 867</td><td class="n">6 477</td></tr><tr><td>c) table dédiée colis_non_livres (une partition)</td><td>ok</td><td class="n">0,169</td><td class="n">76,8</td><td class="n">1 867</td><td class="n">11</td></tr></table>
+<h3>Neo4j (PROFILE)</h3>
+<p>Requête : <code>MATCH (a:Agence {code: 'AG-039'})-[:LIAISON]-(b) RETURN b.code</code>. Sans la contrainte d'unicité, Neo4j
+parcourt toutes les agences (<code>NodeByLabelScan</code> puis filtre) ; avec elle, il utilise l'index
+(<code>NodeUniqueIndexSeek</code>).</p>
+<table><tr><th>Requête</th><th class="n">Lignes</th><th class="n">db hits</th><th>Opérateurs du plan</th><th class="n">Durée (ms)</th></tr><tr><td>sans index (contrainte supprimée)</td><td class="n">6</td><td class="n">120</td><td>ProduceResults@neo4j → Projection@neo4j → Filter@neo4j → Expand(All)@neo4j → Filter@neo4j → NodeByLabelScan@neo4j</td><td class="n">410</td></tr><tr><td>avec index (contrainte d&#x27;unicité)</td><td class="n">6</td><td class="n">21</td><td>ProduceResults@neo4j → Projection@neo4j → Filter@neo4j → Expand(All)@neo4j → NodeUniqueIndexSeek@neo4j</td><td class="n">374</td></tr></table>
+<figure><img src="../figures/index_cassandra.svg" alt="Effet de l&#x27;index et de la table dédiée (TRACING)"><figcaption>Figure 9 — Effet de l&#x27;index et de la table dédiée (TRACING)</figcaption></figure><figure><img src="../figures/index_neo4j.svg" alt="Effet de l&#x27;index sur Agence.code (PROFILE)"><figcaption>Figure 10 — Effet de l&#x27;index sur Agence.code (PROFILE)</figcaption></figure>
+<p>Dans Cassandra, l'index secondaire évite le parcours de toutes les lignes. Il reste toutefois interrogé sur chaque nœud,
+car ses entrées sont rangées avec les partitions qu'elles indexent (Hassana Daouda, 2026b, §4.3.10). La table dédiée, conçue
+pour la requête, ne lit qu'une partition : c'est la démarche guidée par les requêtes du chapitre 3. Les index SAI ont été
+supprimés après la mesure, car le modèle n'en a pas besoin. Dans Neo4j, avec seulement 50 agences, l'écart en temps est faible,
+mais le nombre d'accès (<i>db hits</i>) montre le changement de plan.</p>
 
 <h1 id="p10">9. Guide de reproduction (E12)</h1>
-<h2 id="s24">9.1 Prérequis</h2>
+<h2 id="s32">9.1 Prérequis</h2>
 <ul>
 <li>Une machine avec <b>Git</b> et <b>Docker</b> (Engine 24 ou plus récent, Compose v2) ; rien d'autre à installer.</li>
 <li>Environ 6 Go de RAM libres ; 5 Go de disque pour les images et les données de démonstration.</li>
@@ -372,23 +565,23 @@ simultanées) en cohérence ONE, et rejoue les écritures refusées. Sur notre p
 <li>Images téléchargées au premier lancement si elles sont absentes : <code>cassandra:5.0</code>, <code>neo4j:5</code>,
 <code>python:3.12-slim</code> (environ 600 Mo compressés au total).</li>
 </ul>
-<h2 id="s25">9.2 Cinq commandes</h2>
+<h2 id="s33">9.2 Cinq commandes</h2>
 <pre>git clone https://github.com/awatnour410-boop/colisExpress.git
 cd colisExpress
 cp .env.example .env           # ou ./scripts/generer_env.sh pour des mots de passe aléatoires
 docker compose up -d
 ./scripts/demo.sh</pre>
-<h2 id="s26">9.3 Résultats attendus</h2>
+<h2 id="s34">9.3 Résultats attendus</h2>
 <table>
 <tr><th>Étape</th><th>Ce qu'on doit voir</th><th>Durée mesurée</th></tr>
-<tr><td><code>docker compose up -d</code></td><td>Six services ; <code>docker compose ps</code> montre trois nœuds Cassandra et Neo4j « healthy », <code>init</code> « Exited (0) », <code>app</code> « Up »</td><td><span class="a-completer">[À MESURER : clone_up]</span></td></tr>
+<tr><td><code>docker compose up -d</code></td><td>Six services ; <code>docker compose ps</code> montre trois nœuds Cassandra et Neo4j « healthy », <code>init</code> « Exited (0) », <code>app</code> « Up »</td><td>9 min 27 s (567 s)</td></tr>
 <tr><td>Fin de <code>init</code></td><td>« Initialisation terminée. » dans <code>docker compose logs init</code> ; 5 000 colis chargés</td><td>inclus</td></tr>
-<tr><td><code>./scripts/demo.sh</code></td><td>Trois nœuds <code>UN</code>, puis les sorties de Q6, Q1, Q2, Q7, Q3, Q8, Q9, Q4, Q5, A3, A1, ordres, A2</td><td><span class="a-completer">[À MESURER : clone_demo]</span></td></tr>
+<tr><td><code>./scripts/demo.sh</code></td><td>Trois nœuds <code>UN</code>, puis les sorties de Q6, Q1, Q2, Q7, Q3, Q8, Q9, Q4, Q5, A3, A1, ordres, A2</td><td>2 min 15 s (135 s)</td></tr>
 <tr><td>http://localhost:8000</td><td>Page de suivi public ; <code>CX-0000001</code> affiche « Livré »</td><td>—</td></tr>
 </table>
 <p>Ce guide a été suivi à la lettre dans un dossier vierge, avec un projet Compose distinct (<code>-p</code>) :
-<span class="a-completer">[À MESURER : clone_resultat]</span></p>
-<h2 id="s27">9.4 Pour aller plus loin</h2>
+le 01/12/2026, clone vierge de la branche dans un dossier temporaire, projet Compose « colistest2 », .env copié depuis .env.example, image de l&#x27;application déjà construite (connexion lente). « docker compose up -d » s&#x27;est terminé sans erreur (3 nœuds UN, init terminé) ; « ./scripts/demo.sh » a affiché toutes les sections (code de sortie 0) ; la page http://localhost:8000/?numero=CX-0000001 répond 200 « Livré ». Un premier essai (projet « colistest ») avait révélé un défaut corrigé depuis : data/reprise/ créé par Docker en root dans un clone vierge, d&#x27;où un échec d&#x27;écriture du point de reprise ; le dossier est maintenant versionné. L&#x27;interface web n&#x27;était disponible qu&#x27;après la création des 52 comptes (hachage PBKDF2) ; ils sont désormais créés en arrière-plan.</p>
+<h2 id="s35">9.4 Pour aller plus loin</h2>
 <table>
 <tr><th>Objectif</th><th>Commande</th></tr>
 <tr><td>Volume complet de la fiche (reprenable)</td><td><code>./scripts/seed.sh 500000</code></td></tr>
@@ -399,7 +592,7 @@ docker compose up -d
 <tr><td>Une requête précise</td><td><code>docker compose exec app python -m src.cli q3 AG-039 AG-008</code></td></tr>
 <tr><td>Arrêter sans perdre les données</td><td><code>docker compose down</code> (sans <code>-v</code>)</td></tr>
 </table>
-<h2 id="s28">9.5 Problèmes connus</h2>
+<h2 id="s36">9.5 Problèmes connus</h2>
 <ul>
 <li>Au premier démarrage, les trois nœuds démarrent l'un après l'autre : comptez 5 à 10 minutes sur un portable avant que
 <code>app</code> réponde.</li>
@@ -409,7 +602,7 @@ même commande <code>./scripts/seed.sh 500000</code>.</li>
 </ul>
 
 <h1 id="p11">10. Limites, difficultés et perspectives</h1>
-<h2 id="s29">10.1 Limites</h2>
+<h2 id="s37">10.1 Limites</h2>
 <ul>
 <li><b>Un seul ordinateur</b> : les trois nœuds partagent le même processeur et le même disque. L'expérience de panne
 montre la logique de la réplication, pas les performances d'un vrai cluster. Les latences mesurées incluent la
@@ -425,7 +618,7 @@ incohérences connues, sans les rendre impossibles.</li>
 itinéraires, ce qui est acceptable car le réseau change rarement.</li>
 <li><b>Saturation</b> : la règle de 1,5 fois la moyenne des hubs est un choix argumenté, pas une capacité réelle d'agence.</li>
 </ul>
-<h2 id="s30">10.2 Difficultés rencontrées</h2>
+<h2 id="s38">10.2 Difficultés rencontrées</h2>
 <ul>
 <li>Le premier dépôt n'avait ni README, ni cluster, ni authentification, et ses tests échouaient. Nous l'avons audité,
 puis corrigé par une suite de petits commits.</li>
@@ -433,10 +626,13 @@ puis corrigé par une suite de petits commits.</li>
 téléchargés une seule fois, puis installés hors ligne dans l'image.</li>
 <li>Coupures de courant : le générateur reprenable, les commits fréquents et une sauvegarde de l'historique Git hors de la
 machine virtuelle ont évité de perdre du travail.</li>
+<li>Le test « machine neuve » a révélé un défaut invisible sur notre poste : dans un clone vierge, Docker créait le dossier
+<code>data/reprise/</code> au nom de root, et le conteneur ne pouvait pas y écrire son point de reprise. Le dossier est
+maintenant versionné, et l'utilisateur des conteneurs est réglable (<code>UID_HOTE</code>).</li>
 <li>Sous charge, des LWT ont renvoyé « CAS operation result is unknown ». Nous avons ajouté une lecture SERIAL pour
 savoir si la mise à jour avait été appliquée avant de la rejouer.</li>
 </ul>
-<h2 id="s31">10.3 Perspectives</h2>
+<h2 id="s39">10.3 Perspectives</h2>
 <ul>
 <li>Réacheminement automatique quand une liaison est coupée (« pour aller plus loin » de la fiche) : retirer la
 liaison dans Neo4j et recalculer Q3 pour les colis en route.</li>
@@ -444,7 +640,7 @@ liaison dans Neo4j et recalculer Q3 pour les colis en route.</li>
 envoyés en retard.</li>
 <li>Second centre de données avec <code>LOCAL_QUORUM</code>, pour une agence par région.</li>
 </ul>
-<h2 id="s32">10.4 Conclusion</h2>
+<h2 id="s40">10.4 Conclusion</h2>
 <p>ColisExpress montre comment le choix du modèle découle des requêtes. Cassandra sert les accès par colis et par
 agence-jour en une seule partition et reste disponible quand un nœud tombe, dans les limites mesurées au §7.
 Neo4j répond aux questions de chemin et de centralité. Le traitement des événements hors ordre montre ce que le cours
@@ -470,11 +666,211 @@ conditionnelle (LWT) protège cette étiquette contre deux scans simultanés.</p
 <p style="text-align:left">The Apache Software Foundation. (2026). <i>Apache Cassandra documentation</i>. Consulté le 28 octobre 2026 à https://cassandra.apache.org/doc/latest/</p>
 
 <h1 id="annexes">Annexes</h1>
-<h2 id="s33">Annexe A — Matrice de conformité au sujet</h2>
-<span class="a-completer">[À MESURER : ANNEXE_CONFORMITE]</span>
-<h2 id="s34">Annexe B — Résultats bruts</h2>
+<h2 id="s41">Annexe A — Matrice de conformité au sujet</h2>
+<h3>Matrice de conformité finale (branche correctifs-p11)</h3>
+<p>Statuts : ✅ conforme · 🟡 partiel · ❌ manquant. Chaque statut est justifié par une commande exécutée le 01/12/2026</p>
+<p>(sortie conservée dans ce dossier quand elle est longue).</p>
+<h3>Fiche P11</h3>
+<table><tr><th>Code</th><th>Exigence</th><th>Statut</th><th>Preuve (commande exécutée → résultat)</th></tr><tr><td>F1</td><td>Événements : une table par colis, une par agence et par jour</td><td>✅</td><td><code>scripts/schema.cql</code> ; <code>python -m src.cli q1 CX-0000001</code> et <code>q2 AG-013 2026-10-01</code> → lignes renvoyées (<code>demo_*.txt</code>)</td></tr><tr><td>F2</td><td>Réseau Neo4j ; plus court chemin pondéré (Dijkstra)</td><td>✅</td><td><code>python -m src.cli q3 AG-039 AG-008</code> → AG-039 → AG-035 → AG-015 → AG-008, 18 h ; test <code>test_q3_dijkstra_neo4j_identique_au_calcul_python</code> vert</td></tr><tr><td>F3</td><td>Suivi public d&#x27;un colis</td><td>✅</td><td><code>curl http://localhost:8000/?numero=CX-0000001</code> → 200 (<code>web/fumee.txt</code>)</td></tr><tr><td>F4</td><td>Colis en souffrance (&gt; 72 h sans scan)</td><td>✅</td><td><code>python -m src.cli q4</code> → <code>analyses.json</code> (q4) ; test <code>test_q4_colis_en_souffrance</code> vert</td></tr><tr><td>Q1</td><td>Historique d&#x27;un colis</td><td>✅</td><td><code>q1 CX-0000001</code> (<code>demo_*.txt</code>)</td></tr><tr><td>Q2</td><td>Colis arrivés dans une agence un jour donné</td><td>✅</td><td><code>q2 AG-013 2026-10-01</code> ; test <code>test_q2_arrivees_coherentes_avec_l_historique</code> vert</td></tr><tr><td>Q3</td><td>Itinéraire entre deux agences</td><td>✅</td><td><code>q3 AG-039 AG-008</code> (APOC dans Neo4j)</td></tr><tr><td>Q4</td><td>Colis en souffrance</td><td>✅</td><td><code>q4</code> (date de référence = fin des données)</td></tr><tr><td>Q5</td><td>Agences de transit saturées</td><td>✅</td><td><code>q5 2026-10-20</code> ; définition écrite (README, rapport §2.3) ; test <code>test_q5_agences_saturees</code> vert</td></tr><tr><td>D</td><td>3 nœuds ; arrêt d&amp;#x27;un nœud ; &lt;code&gt;nodetool repair&lt;/code&gt; au retour</td><td>✅</td><td><code>nodetool status colisexpress</code> (<code>nodetool_status.txt</code>) ; <code>./scripts/panne.sh</code> (<code>panne_*.md</code>)</td></tr><tr><td>C</td><td>Ordre terminal contre timeuuid, puis horloge de Lamport</td><td>✅</td><td><code>python -m src.cli ordre</code> (<code>analyses.json</code>, clé ordre) ; <code>tests/test_lamport.py</code>, <code>tests/test_ordre.py</code> verts</td></tr><tr><td>A1</td><td>Délai moyen par liaison</td><td>✅</td><td><code>python -m src.cli a1</code> (<code>analyses.json</code>, clé a1)</td></tr><tr><td>A2</td><td>Taux de livraison en moins de 48 h</td><td>✅</td><td><code>python -m src.cli a2</code> sur tous les colis (<code>analyses.json</code>, clé a2)</td></tr><tr><td>A3</td><td>Agences les plus centrales</td><td>✅</td><td><code>python -m src.cli a3</code> (<code>analyses.json</code>, clé a3)</td></tr><tr><td>V</td><td>50 agences, 500 000 colis, 3 M d&#x27;événements</td><td>voir bilan</td><td><code>./scripts/seed.sh 500000</code> → <code>generation_colisexpress_500000.json</code></td></tr></table>
+<h3>Exigences communes (sujet §2)</h3>
+<table><tr><th>Code</th><th>Exigence</th><th>Statut</th><th>Preuve</th></tr><tr><td>E1</td><td>Choix des bases et comparaison au relationnel</td><td>✅</td><td>README « Choix des bases » ; rapport partie 4</td></tr><tr><td>E2</td><td>≥ 8 requêtes, modèle déduit, schéma dans &lt;code&gt;docs/modele/&lt;/code&gt;</td><td>✅</td><td>9 requêtes + 4 traitements (README, CLI, rapport) ; &lt;code&gt;docs/modele/*.svg&lt;/code&gt;, &lt;code&gt;matrice_requetes.md&lt;/code&gt;</td></tr><tr><td>E3</td><td>3 nœuds Cassandra, RF = 3, Docker Compose</td><td>✅</td><td><code>docker compose ps</code> ; <code>nodetool status colisexpress</code> → 3 × UN, 100 % chacun</td></tr><tr><td>E4</td><td>Panne pendant une charge, niveaux de cohérence, CAP/PACELC</td><td>✅</td><td><code>./scripts/panne.sh</code> → <code>panne_*_resume.csv</code>, <code>panne_*.md</code> ; rapport §7.2–7.3</td></tr><tr><td>E5</td><td>Mises à jour concurrentes : démonstration et correction (LWT), test</td><td>✅</td><td><code>python -m pytest -k course</code> → 1 xfailed (sans LWT), 1 passed (avec LWT)</td></tr><tr><td>E6</td><td>≥ 4 traitements analytiques</td><td>✅</td><td>A1, A2, A3, A4 (+ comparaison des ordres) : &lt;code&gt;scripts/collecter_resultats.py&lt;/code&gt; → &lt;code&gt;analyses.json&lt;/code&gt;</td></tr><tr><td>E7</td><td>Générateur reproductible, graine fixe, volume de la fiche</td><td>✅ / bilan</td><td>graine 42, identifiants déterministes (vérifié : mêmes données à deux exécutions) ; volume : &lt;code&gt;generation_colisexpress_500000.json&lt;/code&gt;</td></tr><tr><td>E8</td><td>≥ 2 requêtes mesurées avant/après index</td><td>✅</td><td><code>python scripts/bench.py</code> → <code>index.md</code>, <code>index.json</code>, <code>index_traces_*.txt</code></td></tr><tr><td>E9</td><td>API REST documentée ou CLI</td><td>✅</td><td><code>python -m src.cli --help</code> ; README « Requêtes métier et traitements »</td></tr><tr><td>E10</td><td>Tests automatisés + &lt;code&gt;scripts/demo.sh&lt;/code&gt;</td><td>✅</td><td><code>tests.txt</code> (pytest + Django) ; <code>./scripts/demo.sh</code> → <code>demo_*.txt</code></td></tr><tr><td>E11</td><td>Authentification des bases, secrets dans &lt;code&gt;.env&lt;/code&gt;, &lt;code&gt;.env.example&lt;/code&gt;</td><td>✅</td><td><code>PasswordAuthenticator</code>, compte par défaut désactivé ; <code>git ls-files .env</code> → vide ; recherche de secrets dans le dépôt → aucun</td></tr><tr><td>E12</td><td>Clonage → démonstration en 5 commandes</td><td>✅</td><td>test « machine neuve » (&lt;code&gt;clone.json&lt;/code&gt;)</td></tr></table>
+<h3>Dépôt et rendu (sujet §1.3, §3, §4, §5)</h3>
+<table><tr><th>Code</th><th>Exigence</th><th>Statut</th><th>Preuve / raison</th></tr><tr><td>S1</td><td>Structure imposée (§3.2)</td><td>✅</td><td><code>README.md</code>, <code>docker-compose.yml</code>, <code>.env.example</code>, <code>data/</code>, <code>src/</code>, <code>scripts/</code>, <code>tests/</code>, <code>docs/modele/</code>, <code>docs/rapport/</code>, <code>docs/presentation/</code></td></tr><tr><td>S2</td><td>Dépôt de l&#x27;organisation ShadowcodeAcademy</td><td>🟡</td><td>n&#x27;existe pas encore (plateforme, 30/11) ; travail sur le dépôt du binôme, à transférer s&#x27;il apparaît</td></tr><tr><td>R1</td><td>Les deux membres committent sous leur compte</td><td>🟡</td><td>binôme : 2 commits ; Mkdf73 : branche correctifs-p11. Le binôme doit relire, compléter et committer (noms, déclaration IA)</td></tr><tr><td>R2</td><td>Aucun secret, aucun fichier &gt; 10 Mo</td><td>✅</td><td>aucun mot de passe dans les fichiers suivis ; plus gros fichier suivi &lt; 1 Mo (sauf PDF/PPTX, &lt; 10 Mo)</td></tr><tr><td>R3</td><td>Licence libre (MIT)</td><td>✅</td><td><code>LICENSE</code></td></tr><tr><td>R4</td><td>Usage de l&#x27;IA déclaré dans le rapport</td><td>✅</td><td>rapport, partie 1 (à compléter par chaque membre)</td></tr><tr><td>L1</td><td>Rapport PDF 20–35 pages, 12 parties, APA</td><td>✅</td><td><code>docs/rapport/rapport.pdf</code> (<code>pdfinfo</code>)</td></tr><tr><td>L2</td><td>PowerPoint 12–18 diapositives + PDF</td><td>✅</td><td><code>docs/presentation/presentation.pptx</code> et <code>.pdf</code> (14 diapositives)</td></tr><tr><td>J2</td><td>Étiquette v1.0</td><td>🟡</td><td>à poser par l&#x27;étudiant après la fusion (commandes dans le guide)</td></tr><tr><td>J1</td><td>Jalons J3, J7, J12, J16 (tickets, démo)</td><td>❌</td><td>non vérifiable / non faits sur ce dépôt (créé le 28/11) : question ouverte pour le binôme</td></tr></table>
+<h2 id="s42">Annexe B — Résultats bruts</h2>
 <p>Tous les fichiers sont dans <code>docs/rapport/resultats/</code> du dépôt :</p>
-<ul><li><code>generation_colisexpress_dev_20000.json</code></li></ul>
-<h2 id="s35">Annexe C — Sortie complète de la démonstration</h2>
-<pre><span class="a-completer">[À MESURER : ANNEXE_DEMO]</span></pre>
+<ul><li><code>analyses.json</code></li><li><code>clone.json</code></li><li><code>clone_test.txt</code></li><li><code>conformite.md</code></li><li><code>demo_20261201_1005.txt</code></li><li><code>generation_colisexpress_500000.json</code></li><li><code>generation_colisexpress_dev_20000.json</code></li><li><code>index.json</code></li><li><code>index.md</code></li><li><code>index_traces_20261201_0840.txt</code></li><li><code>index_traces_20261201_0846.txt</code></li><li><code>nodetool_status.txt</code></li><li><code>panne_20261201_0946.md</code></li><li><code>panne_20261201_0946_operations.csv</code></li><li><code>panne_20261201_0946_phases.csv</code></li><li><code>panne_20261201_0946_resume.csv</code></li><li><code>panne_20261201_0946_verification.csv</code></li><li><code>tests.txt</code></li></ul>
+<h2 id="s43">Annexe C — Sortie complète de la démonstration</h2>
+<pre>==== Attente de l&#x27;application (initialisation : rôles, schéma, réseau, données)
+SERVICE      STATUS
+app          Up 19 seconds
+cassandra1   Up 3 hours (healthy)
+cassandra2   Up 3 hours (healthy)
+cassandra3   Up 17 minutes (healthy)
+neo4j        Up 3 hours (healthy)
+
+==== Cluster Cassandra : 3 nœuds, keyspace en RF = 3
+--  Address     Load        Tokens  Owns (effective)  Host ID                               Rack 
+UN  172.19.0.4  257.55 MiB  16      100.0%            4bce3749-7171-4062-b49c-810ffcb1c48c  rack1
+UN  172.19.0.5  257.55 MiB  16      100.0%            4467f2f7-3f24-4419-ae90-b51d4c98e245  rack1
+UN  172.19.0.3  259.32 MiB  16      100.0%            1035c63a-7883-4904-8356-383d227d7c2a  rack1
+
+==== Q6 — suivi public d&#x27;un colis (F3)
+Q6 — suivi public de CX-0000001
+  numero_suivi  agence_depot  agence_destination  depose_le            dernier_agence  dernier_event_at     lamport  livre  statut   
+  ------------  ------------  ------------------  -------------------  --------------  -------------------  -------  -----  ---------
+  CX-0000001    AG-024        AG-013              2026-10-01 00:03:20  AG-013          2026-10-02 09:08:33  1443     True   LIVRAISON
+[q6 exécutée en 2.761 s]
+
+==== Q1 — historique : ordre de réception (timeuuid) puis ordre de Lamport
+Q1 — historique de CX-0000001 : 6 événement(s)
+Ordre de RÉCEPTION (regroupement de la table, timeuuid) :
+  recu                 type       agence  terminal  heure_terminal       lamport
+  -------------------  ---------  ------  --------  -------------------  -------
+  2026-10-01 00:03:20  DEPOT      AG-024  T-024-02  2026-09-30 23:59:47  1      
+  2026-10-01 02:08:45  TRANSIT    AG-020  T-020-03  2026-10-01 02:11:00  11     
+  2026-10-01 05:46:38  TRANSIT    AG-015  T-015-01  2026-10-01 05:38:06  87     
+  2026-10-01 11:11:39  TRANSIT    AG-008  T-008-02  2026-10-01 12:36:56  399    
+  2026-10-01 13:50:46  ARRIVEE    AG-013  T-013-01  2026-10-01 13:46:26  400    
+  2026-10-02 09:08:33  LIVRAISON  AG-013  T-013-02  2026-10-02 09:05:35  1443   
+Ordre de LAMPORT (ordre causal reconstitué) :
+  lamport  type       agence  terminal  heure_terminal       recu               
+  -------  ---------  ------  --------  -------------------  -------------------
+  1        DEPOT      AG-024  T-024-02  2026-09-30 23:59:47  2026-10-01 00:03:20
+  11       TRANSIT    AG-020  T-020-03  2026-10-01 02:11:00  2026-10-01 02:08:45
+  87       TRANSIT    AG-015  T-015-01  2026-10-01 05:38:06  2026-10-01 05:46:38
+  399      TRANSIT    AG-008  T-008-02  2026-10-01 12:36:56  2026-10-01 11:11:39
+  400      ARRIVEE    AG-013  T-013-01  2026-10-01 13:46:26  2026-10-01 13:50:46
+  1443     LIVRAISON  AG-013  T-013-02  2026-10-02 09:05:35  2026-10-02 09:08:33
+[q1 exécutée en 0.045 s]
+
+==== Q2 — colis arrivés à l&#x27;agence AG-013 le 01/10/2026
+Q2 — colis arrivés à AG-013 le 2026-10-01 : 89
+  numero      recu               
+  ----------  -------------------
+  CX-0000015  2026-10-01 04:24:53
+  CX-0002398  2026-10-01 06:45:11
+  CX-0000568  2026-10-01 07:48:54
+  CX-0000539  2026-10-01 07:53:30
+  CX-0002023  2026-10-01 08:37:25
+  CX-0000352  2026-10-01 09:36:47
+  CX-0003433  2026-10-01 10:00:02
+  CX-0002960  2026-10-01 10:04:45
+  … 81 ligne(s) de plus
+[q2 exécutée en 0.049 s]
+
+==== Q7 — colis déposés à l&#x27;agence AG-024 le 01/10/2026
+Q7 — colis déposés à AG-024 le 2026-10-01 : 264
+  numero      recu               
+  ----------  -------------------
+  CX-0000001  2026-10-01 00:03:20
+  CX-0000103  2026-10-01 00:12:13
+  CX-0000123  2026-10-01 00:18:57
+  CX-0000225  2026-10-01 00:28:50
+  CX-0000239  2026-10-01 00:29:30
+  CX-0000232  2026-10-01 00:30:11
+  CX-0000320  2026-10-01 00:39:17
+  CX-0000393  2026-10-01 00:49:12
+  … 256 ligne(s) de plus
+[q7 exécutée en 0.104 s]
+
+==== Q3 — itinéraire le plus court pondéré (Dijkstra dans Neo4j, APOC)
+Q3 — AG-039 → AG-008 : AG-039 → AG-035 → AG-015 → AG-008
+  durée 18 h, 1080 km, 3 liaison(s) (durées SIMULÉES)
+[q3 exécutée en 0.068 s]
+
+==== Q8 — agences voisines de AG-001
+Q8 — voisines de AG-001 : 11
+  code    nom                region    type      duree_h  distance_km
+  ------  -----------------  --------  --------  -------  -----------
+  AG-004  Agence Centre 4    Centre    region    1        60         
+  AG-007  Agence Centre 7    Centre    region    1        60         
+  AG-002  Agence Centre 2    Centre    region    1.5      90         
+  AG-005  Agence Centre 5    Centre    region    1.5      90         
+  AG-003  Agence Centre 3    Centre    region    2        120        
+  AG-006  Agence Centre 6    Centre    region    2        120        
+  AG-029  Agence Sud 1       Sud       corridor  3        180        
+  AG-008  Agence Littoral 1  Littoral  corridor  4        240        
+  AG-015  Agence Ouest 1     Ouest     corridor  5        300        
+  AG-032  Agence Est 1       Est       corridor  7        420        
+  AG-035  Agence Adamaoua 1  Adamaoua  corridor  10       600        
+[q8 exécutée en 0.052 s]
+
+==== Q9 — activité de l&#x27;agence AG-001 sur 5 jours
+Q9 — activité de AG-001 sur 5 jour(s) jusqu&#x27;au 2026-10-20
+  jour        DEPOT  TRANSIT  TRI  ARRIVEE  LIVRAISON
+  ----------  -----  -------  ---  -------  ---------
+  2026-10-16  239    4080     840  249      275      
+  2026-10-17  273    3995     789  265      258      
+  2026-10-18  278    4025     784  246      259      
+  2026-10-19  222    4096     827  267      252      
+  2026-10-20  259    4062     836  245      253      
+[q9 exécutée en 0.811 s]
+
+==== Q4 — colis en souffrance (aucun scan depuis plus de 72 h, F4)
+Q4 — colis sans scan depuis plus de 72 h à la date de référence 2026-11-10 00:00:00 : 6835
+  numero      statut   agence  dernier_scan         heures_sans_scan
+  ----------  -------  ------  -------------------  ----------------
+  CX-0000161  DEPOT    AG-017  2026-10-01 00:20:03  959.7           
+  CX-0000719  DEPOT    AG-041  2026-10-01 01:23:32  958.6           
+  CX-0000792  DEPOT    AG-010  2026-10-01 01:33:35  958.4           
+  CX-0000878  DEPOT    AG-008  2026-10-01 01:42:16  958.3           
+  CX-0001674  DEPOT    AG-032  2026-10-01 03:15:04  956.7           
+  CX-0001698  DEPOT    AG-049  2026-10-01 03:15:36  956.7           
+  CX-0001728  DEPOT    AG-043  2026-10-01 03:23:21  956.6           
+  CX-0000816  ARRIVEE  AG-039  2026-10-01 03:29:34  956.5           
+  … 6827 ligne(s) de plus
+[q4 exécutée en 0.757 s]
+
+==== Q5 — agences de transit saturées le 20/10/2026
+Q5 — hubs le 2026-10-20 : moyenne 3774.4 scans de transit, saturé si &gt; 1.5 × la moyenne
+  code    region        transit  ratio  stock_non_livres  saturee
+  ------  ------------  -------  -----  ----------------  -------
+  AG-035  Adamaoua      6591     1.75   2753              True   
+  AG-015  Ouest         6536     1.73   2317              True   
+  AG-039  Nord          5408     1.43   1661              False  
+  AG-008  Littoral      5029     1.33   1492              False  
+  AG-001  Centre        4898     1.3    1867              False  
+  AG-044  Extreme-Nord  3102     0.82   881               False  
+  AG-020  Nord-Ouest    2215     0.59   697               False  
+  AG-025  Sud-Ouest     1669     0.44   606               False  
+  AG-029  Sud           1155     0.31   513               False  
+  AG-032  Est           1141     0.3    625               False  
+[q5 exécutée en 0.891 s]
+
+==== A3 — agences les plus centrales (Cypher + APOC)
+A3 — agences les plus centrales (intermédiarité pondérée, degré, proximité)
+  code    region        hub   intermediarite  degre  proximite_h
+  ------  ------------  ----  --------------  -----  -----------
+  AG-035  Adamaoua      True  546             7      10.9       
+  AG-015  Ouest         True  536             8      9.2        
+  AG-039  Nord          True  446             6      13.55      
+  AG-008  Littoral      True  426             10     9.98       
+  AG-001  Centre        True  380             11     9.22       
+  AG-044  Extreme-Nord  True  260             7      16.12      
+  AG-020  Nord-Ouest    True  180             6      10.92      
+  AG-025  Sud-Ouest     True  138             5      11.71      
+  … 42 ligne(s) de plus
+[a3 exécutée en 4.795 s]
+
+==== A1 — délai par liaison (map-reduce sur 5 000 colis)
+A1 — délai par liaison sur 5000 colis (heures ; réseau = durée SIMULÉE)
+  liaison          passages  moyenne_h  mediane_h  duree_reseau_h
+  ---------------  --------  ---------  ---------  --------------
+  AG-035 – AG-039  1838      6.01       5.96       5             
+  AG-015 – AG-035  1333      9.99       9.96       9             
+  AG-039 – AG-044  1226      4.46       4.48       3.5           
+  AG-008 – AG-015  1132      5.03       5.02       4             
+  AG-015 – AG-020  829       3.46       3.42       2.5           
+  AG-008 – AG-025  658       3.47       3.51       2.5           
+  AG-001 – AG-035  645       11.01      10.98      10            
+  AG-001 – AG-015  480       6.04       6.06       5             
+  … 84 ligne(s) de plus
+[a1 exécutée en 8.820 s]
+
+==== Événements hors ordre : terminal, timeuuid, Lamport (5 000 colis)
+Ordres comparés sur 5000 colis, 29895 événements
+  methode   colis_mal_ordonnes  taux_colis_pct  paires_inversees  taux_paires_pct
+  --------  ------------------  --------------  ----------------  ---------------
+  terminal  778                 15.56           819               3.29           
+  timeuuid  327                 6.54            335               1.346          
+  lamport   0                   0               0                 0              
+  ex. CX-0362008 : réel [1, 2, 3, 4, 5, 6] | terminal [2, 1, 3, 4, 5, 6] | timeuuid [1, 2, 3, 4, 5, 6] | Lamport [1, 2, 3, 4, 5, 6]
+  ex. CX-0048032 : réel [1, 2, 3, 4, 5, 6, 7, 8, 9] | terminal [1, 2, 3, 4, 5, 6, 7, 8, 9] | timeuuid [1, 3, 2, 4, 5, 6, 7, 9, 8] | Lamport [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  ex. CX-0145580 : réel [1, 2, 3, 4, 5] | terminal [1, 4, 2, 3, 5] | timeuuid [1, 2, 3, 4, 5] | Lamport [1, 2, 3, 4, 5]
+[ordre exécutée en 7.908 s]
+
+==== A2 — taux de livraison en moins de 48 h (tous les colis)
+A2 — livraison en moins de 48 h
+  reference            colis   livres  taux_livres_en_moins_de_48h  colis_deposes_avant_reference_moins_48h  taux_global_moins_de_48h
+  -------------------  ------  ------  ---------------------------  ---------------------------------------  ------------------------
+  2026-11-10 00:00:00  500000  478102  95.37                        475475                                   93.84                   
+Répartition par statut :
+  LIVRAISON  TRANSIT  ARRIVEE  DEPOT  TRI 
+  ---------  -------  -------  -----  ----
+  478102     9049     8042     2849   1958
+[a2 exécutée en 90.825 s]
+
+[démonstration des requêtes : 118 s]
+
+==== Interface web : http://localhost:8000 (suivi public sans connexion ; espace siège : compte « Colis Express »)</pre>
 </body></html>

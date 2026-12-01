@@ -61,8 +61,8 @@ setsid nohup ./scripts/seed.sh 500000 > data/reprise/seed.log 2>&1 &   # ou en t
 Le générateur (`data/generateur.py`) est **reproductible** (graine fixe, identifiants déterministes) et
 **reprenable** : il écrit par tranches de 10 000 colis et garde un point de reprise dans `data/reprise/`.
 Relancer la même commande après une coupure reprend à la dernière tranche confirmée, sans doublon.
-Mesuré sur notre portable (i5-8265U, 3 nœuds RF = 3) : environ 49 colis/s, soit près de 3 h pour 500 000 colis.
-Le bilan exact est écrit dans `docs/rapport/resultats/generation_colisexpress_500000.json`.
+Mesuré sur notre portable (i5-8265U, 3 nœuds RF = 3) : 500 000 colis et 2 972 870 événements en 2 h 10 min
+(63,8 colis/s). Bilan : `docs/rapport/resultats/generation_colisexpress_500000.json`.
 
 ## Architecture
 

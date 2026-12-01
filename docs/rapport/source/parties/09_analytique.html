@@ -6,9 +6,10 @@ agences différentes donne un tronçon A → B et sa durée, calculée entre les
 les durées sont regroupées par liaison (moyenne et médiane). Mesuré sur {{a1_colis}} colis en {{a1_duree}} s. Les dix liaisons
 les plus empruntées :</p>
 {{TABLE_A1}}
-<p>La médiane vaut à peu près la durée simulée de la liaison, plus l'attente simulée avant le départ (0 à 2 h) : le
-traitement retrouve bien le paramètre du réseau. La moyenne est tirée vers le haut par les scans transmis en retard ; c'est
-pourquoi nous retenons la médiane.</p>
+<p>La médiane vaut la durée simulée de la liaison plus environ une heure, l'attente moyenne simulée avant le départ
+(0 à 2 h) : le traitement retrouve bien le paramètre du réseau. Moyenne et médiane sont presque égales. Un scan transmis en
+retard décale à la fois la fin d'un tronçon et le début du suivant, et ces écarts se compensent sur les milliers de passages ;
+la médiane reste toutefois l'indicateur le plus sûr.</p>
 <h3>A2 — Taux de livraison en moins de 48 heures</h3>
 <p>Parcours complet de <code>colis_statut</code> ({{a2_colis}} colis, {{a2_duree}} s) :
 <b>{{a2_taux_livres}} %</b> des {{a2_livres}} colis livrés l'ont été en moins de 48 h après leur dépôt. Rapporté aux
@@ -33,7 +34,8 @@ pourquoi nous retenons la médiane.</p>
 position dans le réseau, pas du hasard de la simulation.</p>
 <h3>Q4 — Colis en souffrance</h3>
 <p>{{q4_total}} colis n'ont pas été scannés depuis plus de 72 h à la date de référence (lecture de 50 partitions en
-{{q4_duree}} s). Ce sont les colis bloqués de la simulation (1,5 % des colis s'arrêtent en route).</p>
+{{q4_duree}} s). Ce sont les colis bloqués de la simulation ({{gen_bloques}} colis, soit 1,5 %), sauf ceux qui se sont
+arrêtés dans les trois derniers jours : ils ne sont pas encore « en souffrance ».</p>
 
 <h2>8.2 Temps de réponse des requêtes</h2>
 <p>Mesurés par <code>scripts/collecter_resultats.py</code> sur le jeu complet, sans cache applicatif :</p>
@@ -45,7 +47,12 @@ position dans le réseau, pas du hasard de la simulation.</p>
 façon de répondre est <code>ALLOW FILTERING</code> sur <code>colis_statut</code> : chaque nœud parcourt toutes ses partitions. Nous la
 comparons à la même requête avec deux index SAI (<i>Storage-Attached Index</i>, Cassandra 5) sur <code>livre</code> et
 <code>dernier_agence</code>, puis à notre table <code>colis_non_livres</code>, qui ne lit qu'une partition. Traces complètes :
-<code>docs/rapport/resultats/index_traces_*.txt</code>.</p>
+<code>docs/rapport/resultats/index_traces_*.txt</code>. La mesure de référence est la durée côté coordinateur, relevée par
+TRACING. La durée vue par le client inclut le rapatriement des traces, très nombreuses avec l'index.</p>
+<p>Premier constat : avec des pages de 5 000 lignes, la version sans index et la version SAI échouent toutes deux
+(<code>ReadFailure</code> après 5 s). Pour remplir une page, chaque réplica doit parcourir ses 500 000 lignes et dépasse son
+délai de lecture. Il a fallu descendre à des pages de 100 lignes (19 pages) pour obtenir une réponse. Cette fragilité est
+précisément ce que la modélisation guidée par les requêtes évite.</p>
 {{TABLE_INDEX_C}}
 <h3>Neo4j (PROFILE)</h3>
 <p>Requête : <code>MATCH (a:Agence {code: 'AG-039'})-[:LIAISON]-(b) RETURN b.code</code>. Sans la contrainte d'unicité, Neo4j

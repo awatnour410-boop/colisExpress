@@ -242,7 +242,10 @@ def valeurs():
                     "web_tableau.png": "Tableau de bord du siège (données réelles du jeu chargé)",
                     "web_itineraire.png": "Itinéraire AG-039 → AG-008 calculé dans Neo4j",
                     "web_colis.png": "Historique d'un colis : ordre de Lamport et scans reçus en retard"}
-        v["FIG_WEB"] = "".join(figure(c.name, legendes.get(c.name, c.stem), nf()) for c in captures)
+        cellules = "".join(f'<div><img src="../figures/{c.name}" alt="{esc(legendes.get(c.name, c.stem))}">'
+                           f'<span>{chr(97 + i)}) {esc(legendes.get(c.name, c.stem))}</span></div>' for i, c in enumerate(captures))
+        v["FIG_WEB"] = (f'<figure class="grille">{cellules}<figcaption>Figure {nf()} — Captures réelles de '
+                        "l'application web sur le jeu complet</figcaption></figure>")
     else:
         v["FIG_WEB"] = ""
 
@@ -264,7 +267,7 @@ def valeurs():
                                                    if l["phase"] == ph and l["niveau"] == niveau and l["operation"] == op), 0.0)
                                              for ph in phases]))
             barres(f"panne_{op}.svg", f"Taux de succès des {'écritures' if op == 'ecriture' else 'lectures'} par phase",
-                   [ph.split(". ", 1)[1] for ph in phases], serie, unite="% de succès", maxi=110, largeur=700, hauteur=290)
+                   [ph.split(". ", 1)[1] for ph in phases], serie, unite="% de succès", maxi=100, largeur=700, hauteur=290)
         v["FIG_PANNE"] = figure("panne_ecriture.svg", "Écritures pendant la panne, par niveau de cohérence", nf()) + \
             figure("panne_lecture.svg", "Lectures pendant la panne, par niveau de cohérence", nf())
         for l in lignes:
@@ -357,6 +360,12 @@ def assembler(v, pages=None):
         manquants.add(cle)
         return f'<span class="a-completer">[À MESURER : {cle}]</span>'
     corps = re.sub(r"\{\{(\w+)\}\}", remplacer, corps)
+    numero = [0]
+
+    def renumeroter(m):                       # figures numérotées dans l'ordre du document
+        numero[0] += 1
+        return f"<figcaption>Figure {numero[0]} —"
+    corps = re.sub(r"<figcaption>Figure \d+ —", renumeroter, corps)
     page = ('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>ColisExpress — rapport P11</title>'
             '<link rel="stylesheet" href="style.css"></head><body>' + corps + "</body></html>")
     (ICI / "rapport.html").write_text(page, encoding="utf-8")
