@@ -101,6 +101,7 @@ services:
     environment:
       CASSANDRA_HOSTS: cassandra1,cassandra2,cassandra3
       NEO4J_URI: bolt://neo4j:7687
+      DJANGO_DB_PATH: /app/data/reprise/comptes.sqlite3
     volumes:
       - ./data/reprise:/app/data/reprise
       - ./docs/rapport/resultats:/app/docs/rapport/resultats

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <rect width="900" height="560" fill="#ffffff"/>
+  <text x="450" y="28" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f2937">Modèle Cassandra : une table par requête (keyspace colisexpress, RF = 3)</text>
+  <g>
+    <rect x="20" y="50" width="420" height="215" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+    <rect x="20" y="50" width="420" height="30" rx="8" fill="#2563eb"/>
+    <text x="230" y="70" text-anchor="middle" fill="#fff" font-weight="bold">evenements_par_colis — Q1, A1, ordres</text>
+    <text x="35" y="102"><tspan font-weight="bold" fill="#b91c1c">K</tspan>  numero_suivi text</text>
+    <text x="35" y="124"><tspan font-weight="bold" fill="#1d4ed8">C↑</tspan> event_id timeuuid  (heure de réception)</text>
+    <text x="35" y="146">type_evenement text</text>
+    <text x="35" y="168">agence_code text, terminal_id text</text>
+    <text x="35" y="190">horodatage_terminal timestamp  (dérive SIMULÉE)</text>
+    <text x="35" y="212">lamport bigint  (horloge de Lamport)</text>
+    <text x="35" y="234">rang_reel int  (vérité du simulateur)</text>
+    <text x="35" y="256" fill="#6b7280" font-size="12">≈ 6 lignes par partition</text>
+  </g>
+  <g>
+    <rect x="460" y="50" width="420" height="170" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+    <rect x="460" y="50" width="420" height="30" rx="8" fill="#2563eb"/>
+    <text x="670" y="70" text-anchor="middle" fill="#fff" font-weight="bold">evenements_par_agence_jour — Q2, Q5, Q7, Q9, A4</text>
+    <text x="475" y="102"><tspan font-weight="bold" fill="#b91c1c">K</tspan>  agence_code text</text>
+    <text x="475" y="124"><tspan font-weight="bold" fill="#b91c1c">K</tspan>  jour date  (jour de réception)</text>
+    <text x="475" y="146"><tspan font-weight="bold" fill="#1d4ed8">C↑</tspan> type_evenement text</text>
+    <text x="475" y="168"><tspan font-weight="bold" fill="#1d4ed8">C↑</tspan> event_id timeuuid</text>
+    <text x="475" y="190">numero_suivi text</text>
+    <text x="475" y="212" fill="#6b7280" font-size="12">le jour borne la partition (≈ 1 500 lignes en moyenne)</text>
+  </g>
+  <g>
+    <rect x="20" y="290" width="420" height="230" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+    <rect x="20" y="290" width="420" height="30" rx="8" fill="#16a34a"/>
+    <text x="230" y="310" text-anchor="middle" fill="#fff" font-weight="bold">colis_statut — Q6 (suivi public), A2, LWT</text>
+    <text x="35" y="342"><tspan font-weight="bold" fill="#b91c1c">K</tspan>  numero_suivi text</text>
+    <text x="35" y="364">statut text, livre boolean</text>
+    <text x="35" y="386">dernier_event_at timestamp, dernier_agence text</text>
+    <text x="35" y="408">agence_depot text, agence_destination text</text>
+    <text x="35" y="430">depose_le timestamp</text>
+    <text x="35" y="452">lamport bigint  (étiquette du colis)</text>
+    <text x="35" y="480" fill="#166534" font-size="12">UPDATE … IF lamport = ?  (LWT, Paxos)</text>
+    <text x="35" y="500" fill="#6b7280" font-size="12">1 ligne par colis</text>
+  </g>
+  <g>
+    <rect x="460" y="240" width="420" height="150" rx="8" fill="#fff7ed" stroke="#ea580c"/>
+    <rect x="460" y="240" width="420" height="30" rx="8" fill="#ea580c"/>
+    <text x="670" y="260" text-anchor="middle" fill="#fff" font-weight="bold">colis_non_livres — Q4, indicateur de Q5</text>
+    <text x="475" y="292"><tspan font-weight="bold" fill="#b91c1c">K</tspan>  agence_code text  (agence du dernier scan)</text>
+    <text x="475" y="314"><tspan font-weight="bold" fill="#1d4ed8">C↑</tspan> dernier_event_at timestamp</text>
+    <text x="475" y="336"><tspan font-weight="bold" fill="#1d4ed8">C↑</tspan> numero_suivi text</text>
+    <text x="475" y="358">statut text</text>
+    <text x="475" y="380" fill="#6b7280" font-size="12">supprimée à la livraison ; jamais une partition unique</text>
+  </g>
+  <g>
+    <rect x="460" y="410" width="200" height="110" rx="8" fill="#f9fafb" stroke="#6b7280"/>
+    <text x="560" y="434" text-anchor="middle" font-weight="bold">meta</text>
+    <text x="475" y="458"><tspan font-weight="bold" fill="#b91c1c">K</tspan> cle text, valeur text</text>
+    <text x="475" y="480" font-size="12">graine, volume,</text>
+    <text x="475" y="498" font-size="12">date de référence</text>
+    <rect x="680" y="410" width="200" height="110" rx="8" fill="#f9fafb" stroke="#6b7280"/>
+    <text x="780" y="434" text-anchor="middle" font-weight="bold">essais_panne (E4)</text>
+    <text x="695" y="458"><tspan font-weight="bold" fill="#b91c1c">K</tspan> (essai, niveau)</text>
+    <text x="695" y="480"><tspan font-weight="bold" fill="#1d4ed8">C↑</tspan> numero</text>
+    <text x="695" y="502">valeur</text>
+  </g>
+  <text x="20" y="548" font-size="12" fill="#374151"><tspan font-weight="bold" fill="#b91c1c">K</tspan> clé de partition (égalité, choisit les nœuds)   <tspan font-weight="bold" fill="#1d4ed8">C↑</tspan> colonne de regroupement (tri dans la partition)   Un scan est écrit dans 3 à 4 tables : dénormalisation assumée.</text>
+</svg>
