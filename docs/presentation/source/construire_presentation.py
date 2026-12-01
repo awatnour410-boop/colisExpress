@@ -209,7 +209,7 @@ body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #111; }
 .d .pied { position: absolute; bottom: 5mm; left: 13mm; right: 13mm; font-size: 10pt; color: #666; }
 .titre { background: linear-gradient(#14325c 0 56%, #fff 56% 100%); }
 .titre h1 { color: #fff; font-size: 54pt; margin: 22mm 0 3mm; } .titre .st { color: #dbe7f7; font-size: 26pt; }
-.titre ul { list-style: none; padding: 0; margin-top: 30mm; font-size: 17pt; color: #333; }
+.titre ul { list-style: none; padding: 0; position: absolute; top: 116mm; left: 13mm; right: 13mm; margin: 0; font-size: 17pt; color: #333; }
 """
 GRAPHIQUES_SVG = {"panne": "panne_ecriture.svg", "ordre": "ordres.svg", "index": "index_cassandra.svg"}
 
@@ -275,13 +275,13 @@ Ouvrir deux fenêtres : un terminal dans le dépôt et le navigateur sur http://
 | 1:50 | Orateur 1 | `docker compose exec app python -m src.cli q2 AG-013 2026-10-01` puis `q3 AG-039 AG-008` | une partition lue ; Dijkstra dans Neo4j |
 | 2:40 | Orateur 2 | `docker compose exec app python -m src.cli q4` puis `q5 2026-10-20` | colis en souffrance ; hubs saturés |
 | 3:20 | Orateur 2 | `docker compose kill cassandra3` puis `docker compose exec app python -m src.cli q1 CX-0000001` | la lecture fonctionne avec un nœud en moins |
-| 4:00 | Orateur 2 | `docker compose start cassandra3` puis `docker compose exec app python -m pytest -k course -q` | course sans LWT (xfail) et avec LWT (vert) |
-| 4:40 | Orateur 1 | `docker compose exec app python -m src.cli a3` | agences les plus centrales |
+| 4:00 | Orateur 3 | `docker compose start cassandra3` puis `docker compose exec app python -m pytest -k course -q` | course sans LWT (xfail) et avec LWT (vert) |
+| 4:20 | Orateur 3 | `docker compose exec app python -m src.cli couper AG-035 AG-015 --simulation` (≈ 40 s) | réacheminement des colis en route (trinôme) |
 
 En cas de problème : `./scripts/demo.sh` rejoue toute la démonstration en moins de 5 minutes.
 """
 
-QUESTIONS = """## Questions probables du jury (réparties entre les deux membres)
+QUESTIONS = """## Questions probables du jury (réparties entre les trois membres)
 
 | N° | Question | Qui répond | Réponse courte |
 |---|---|---|---|
@@ -289,12 +289,14 @@ QUESTIONS = """## Questions probables du jury (réparties entre les deux membres
 | 2 | Pourquoi le jour dans la clé de partition de `evenements_par_agence_jour` ? | Orateur 1 | Pour borner la partition : sans lui, un hub accumulerait tous ses événements dans une seule partition. Avec lui, une partition fait environ {{part_agence_moy}} lignes. |
 | 3 | Que se passe-t-il si on lit en ONE juste après une écriture en ONE ? | Orateur 2 | R + W = 2 ≤ N = 3 : on peut lire une copie pas encore à jour. C'est la cohérence à terme ; acceptable pour le suivi public. Pour une garantie, QUORUM/QUORUM (4 > 3). |
 | 4 | À quoi sert `nodetool repair` si les hints existent ? | Orateur 2 | Les hints ne couvrent qu'une fenêtre limitée (3 h par défaut) et peuvent se perdre ; repair compare les copies (arbres de Merkle) et resynchronise tout. |
-| 5 | Pourquoi Lamport ne se trompe-t-il jamais ? | Orateur 2 | Le colis porte la dernière valeur sur son étiquette ; chaque scan prend max(local, étiquette) + 1, donc strictement plus que le scan précédent du même colis. |
-| 6 | Lamport donne-t-il l'heure réelle ? | Orateur 2 | Non : un ordre causal, pas une heure. Deux scans de colis différents peuvent avoir le même compteur ; on départage par terminal. |
-| 7 | Qu'est-ce qu'une LWT et combien coûte-t-elle ? | Orateur 1 | Une mise à jour conditionnelle exécutée par consensus Paxos : plusieurs allers-retours entre les nœuds, donc plus lente qu'une écriture simple. Réservée à l'étiquette de Lamport. |
+| 5 | Pourquoi Lamport ne se trompe-t-il jamais ? | Orateur 3 | Le colis porte la dernière valeur sur son étiquette ; chaque scan prend max(local, étiquette) + 1, donc strictement plus que le scan précédent du même colis. |
+| 6 | Lamport donne-t-il l'heure réelle ? | Orateur 3 | Non : un ordre causal, pas une heure. Deux scans de colis différents peuvent avoir le même compteur ; on départage par terminal. |
+| 7 | Qu'est-ce qu'une LWT et combien coûte-t-elle ? | Orateur 3 | Une mise à jour conditionnelle exécutée par consensus Paxos : plusieurs allers-retours entre les nœuds, donc plus lente qu'une écriture simple. Réservée à l'étiquette de Lamport. |
 | 8 | Comment est calculée la centralité sans GDS ? | Orateur 2 | `apoc.algo.dijkstra` sur toutes les paires d'agences (1 225 chemins) ; on compte les passages par chaque agence intermédiaire. |
 | 9 | Comment garantissez-vous la reproductibilité du générateur ? | Orateur 1 | Le hasard du colis i vient de Random(f"{graine}-{i}") ; les timeuuid sont construits avec ce hasard ; une tranche rejouée réécrit les mêmes clés. |
 | 10 | Quelle est la plus grande limite du projet ? | Orateur 1 | Les trois nœuds tournent sur un seul ordinateur : l'expérience montre la logique de la réplication, pas les performances réelles d'un cluster. |
+| 11 | Comment le réacheminement trouve-t-il les colis concernés sans tout relire ? | Orateur 3 | Il lit les 50 partitions de `colis_non_livres` (colis en route), calcule l'itinéraire une fois par couple (agence courante, destination) et ne recalcule que les couples qui passaient par la liaison coupée. |
+| 12 | Pourquoi changer le type de la relation plutôt que la supprimer ? | Orateur 3 | La liaison garde sa durée et sa distance pour être rétablie à l'identique ; Dijkstra ne suit que `LIAISON`, donc aucune autre requête n'est modifiée. |
 """
 
 
@@ -305,7 +307,8 @@ def notes():
     lignes = ["# Notes orales — soutenance ColisExpress (P11)", "",
               "Format de la plateforme : **10 min d'exposé**, 5 min de démonstration en direct, 10 min de questions individuelles.",
               f"Texte de l'exposé : {mots} mots, soit environ {mots / 130:.1f} min à 130 mots par minute. "
-              "Partage : orateur 1 = diapositives 1 à 5, 13, 14 ; orateur 2 = diapositives 6 à 12.", "",
+              "Partage (trinôme) : orateur 1 = diapositives 1 à 5 ; orateur 2 = diapositives 6 à 10 ; "
+              "orateur 3 = diapositives 11 à 15.", "",
               "## Exposé (10 minutes)", ""]
     for n, d in enumerate(liste, 1):
         lignes += [f"### {n}. {d['titre']} — {d['orateur']} — {mmss(d['debut'])} → {mmss(d['fin'])} ({d['duree']} s)", "", d["note"], ""]

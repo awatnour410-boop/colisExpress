@@ -31,6 +31,7 @@ docker compose up -d
 <tr><td>Mesures avant/après index (E8)</td><td><code>docker compose exec app python scripts/bench.py</code></td></tr>
 <tr><td>Tests unitaires et d'intégration</td><td><code>docker compose exec app python -m pytest</code></td></tr>
 <tr><td>Tests de l'application web</td><td><code>docker compose exec -w /app/src/web app python manage.py test core --settings=colisexpress_project.settings_test</code></td></tr>
+<tr><td>Réacheminement (trinôme), en simulation</td><td><code>docker compose exec app python -m src.cli couper AG-035 AG-015 --simulation</code></td></tr>
 <tr><td>Une requête précise</td><td><code>docker compose exec app python -m src.cli q3 AG-039 AG-008</code></td></tr>
 <tr><td>Arrêter sans perdre les données</td><td><code>docker compose down</code> (sans <code>-v</code>)</td></tr>
 </table>

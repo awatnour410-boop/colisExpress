@@ -6,8 +6,9 @@
 <tr><td><code>src/requetes.py</code></td><td>Requêtes Q1–Q9 et traitements A1–A4, partagés par la CLI et l'interface web</td></tr>
 <tr><td><code>src/scans.py</code></td><td>Écritures : dépôt d'un colis (LWT <code>IF NOT EXISTS</code>), scan (LWT <code>IF lamport = ?</code>), suppression</td></tr>
 <tr><td><code>src/lamport.py</code>, <code>src/ordre.py</code></td><td>Horloge de Lamport ; comparaison des ordres d'événements</td></tr>
+<tr><td><code>src/reacheminement.py</code></td><td>Extension du trinôme : coupure d'une liaison et réacheminement des colis en route (§8.4)</td></tr>
 <tr><td><code>src/cli.py</code></td><td>Interface en ligne de commande (E9)</td></tr>
-<tr><td><code>src/web/</code></td><td>Application Django du binôme (suivi public, espaces agence et siège), branchée sur les modules ci-dessus</td></tr>
+<tr><td><code>src/web/</code></td><td>Application Django du premier dépôt (suivi public, espaces agence et siège), branchée sur les modules ci-dessus</td></tr>
 <tr><td><code>data/generateur.py</code></td><td>Générateur reproductible et reprenable (E7)</td></tr>
 <tr><td><code>scripts/</code></td><td><code>init.py</code>, <code>schema.cql</code>, <code>seed.sh</code>, <code>bench.py</code>, <code>panne.sh</code>, <code>demo.sh</code></td></tr>
 </table>
@@ -16,7 +17,7 @@
 <code>app</code> : <code>docker compose exec app python -m src.cli q1 CX-0000001</code>. La sortie réelle de Q1 sur le
 jeu complet montre les deux ordres de l'historique :</p>
 <pre>{{DEMO_Q1}}</pre>
-<p>L'application web Django, écrite par le binôme, offre le suivi public sans connexion, un tableau de bord par agence et
+<p>L'application web Django, écrite dans le premier dépôt, offre le suivi public sans connexion, un tableau de bord par agence et
 un espace du siège (statistiques, réseau, itinéraires, colis en souffrance). L'audit y avait trouvé une faille : une
 agence connectée pouvait ouvrir toutes les pages du siège. Ces pages sont maintenant protégées par
 <code>@siege_requis</code>, et le menu du siège n'est plus affiché aux agences. Le test qui le vérifie passe.</p>

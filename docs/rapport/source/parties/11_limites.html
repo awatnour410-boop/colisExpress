@@ -31,8 +31,8 @@ savoir si la mise à jour avait été appliquée avant de la rejouer.</li>
 </ul>
 <h2>10.3 Perspectives</h2>
 <ul>
-<li>Réacheminement automatique quand une liaison est coupée (« pour aller plus loin » de la fiche) : retirer la
-liaison dans Neo4j et recalculer Q3 pour les colis en route.</li>
+<li>Réacheminement : tenir compte de la saturation des hubs (Q5) dans le poids des liaisons, pour éviter de reporter
+tout le flux d'une liaison coupée sur un seul hub déjà chargé.</li>
 <li>Recevoir les scans par une file de messages (par exemple Kafka) pour absorber les pointes et rejouer les scans
 envoyés en retard.</li>
 <li>Second centre de données avec <code>LOCAL_QUORUM</code>, pour une agence par région.</li>

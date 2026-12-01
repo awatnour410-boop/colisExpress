@@ -9,9 +9,10 @@
     <div class="sous-titre">Suivi de colis interurbain avec Cassandra et Neo4j<br>Projet de TP P11 — rapport final</div>
   </div>
   <div class="cadre">
-    <b>Binôme</b><br>
-    <span class="a-completer">[NOM PRÉNOM DU BINÔME]</span> — <span class="a-completer">[MATRICULE DU BINÔME]</span> — GitHub : awatnour410-boop<br>
-    <span class="a-completer">[NOM PRÉNOM]</span> — 24GLO40IU — GitHub : Mkdf73<br><br>
+    <b>Trinôme</b><br>
+    <span class="a-completer">[NOM PRÉNOM — MEMBRE 1]</span> — <span class="a-completer">[MATRICULE]</span> — GitHub : awatnour410-boop<br>
+    <span class="a-completer">[NOM PRÉNOM — MEMBRE 2]</span> — 24GLO40IU — GitHub : Mkdf73<br>
+    <span class="a-completer">[NOM PRÉNOM — MEMBRE 3]</span> — <span class="a-completer">[MATRICULE]</span> — GitHub : <span class="a-completer">[COMPTE]</span><br><br>
     <b>Enseignant</b> : Daouda HASSANA DAOUDA, MSc Computer Science<br>
     <b>Dépôt</b> : https://github.com/awatnour410-boop/colisExpress (étiquette v1.0)
   </div>
@@ -31,8 +32,9 @@ chargé {{gen_colis}} colis et {{gen_evenements}} événements. Nous avons mené
 nœud pendant une charge en ONE, QUORUM et ALL, puis <code>nodetool repair</code>), démontré une course entre deux scans
 simultanés et sa correction par une transaction légère (LWT), et comparé trois manières d'ordonner les événements d'un
 colis : l'horodatage du terminal se trompe pour {{ordre_terminal_pct}} % des colis, le timeuuid de réception pour
-{{ordre_timeuuid_pct}} %, l'horloge de Lamport pour {{ordre_lamport_pct}} %. Le projet est reproductible en cinq
-commandes à partir du dépôt.</p>
+{{ordre_timeuuid_pct}} %, l'horloge de Lamport pour {{ordre_lamport_pct}} %. En trinôme, nous avons aussi traité
+l'extension de la fiche : le réacheminement automatique des colis en route quand une liaison du réseau est coupée.
+Le projet est reproductible en cinq commandes à partir du dépôt.</p>
 <p><b>Mots-clés</b> : Cassandra, Neo4j, modélisation guidée par les requêtes, réplication, niveaux de cohérence, CAP,
 PACELC, horloge de Lamport, transactions légères, Docker Compose.</p>
 
@@ -47,6 +49,7 @@ l'éditeur VS Code, pendant les phases suivantes :</p>
   <li><b>audit</b> du premier dépôt (lecture du code, exécution des scripts et des tests, liste de 16 défauts) ;</li>
   <li><b>corrections et compléments</b> : restructuration du dépôt, cluster Cassandra à 3 nœuds authentifié, générateur
   rapide et reprenable, horloge de Lamport, LWT, CLI, scripts de mesure, de panne et de démonstration, tests ;</li>
+  <li><b>extension du trinôme</b> : réacheminement automatique quand une liaison est coupée, avec son test ;</li>
   <li><b>rédaction d'une première version</b> de ce rapport, de la présentation et des notes orales.</li>
 </ul>
 <p>Ce que nous avons vérifié nous-mêmes : chaque commande du guide de reproduction a été exécutée ; chaque chiffre du

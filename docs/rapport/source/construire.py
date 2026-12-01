@@ -64,7 +64,8 @@ def esc(t):
 def table(entetes, lignes, num=()):
     h = "<table><tr>" + "".join(f"<th{' class=\"n\"' if i in num else ''}>{esc(e)}</th>" for i, e in enumerate(entetes)) + "</tr>"
     for l in lignes:
-        h += "<tr>" + "".join(f"<td{' class=\"n\"' if i in num else ''}>{v if str(v).startswith('<') else esc(v)}</td>"
+        h += "<tr>" + "".join(f"<td{' class=\"n\"' if i in num else ''}>"
+                              f"{v if str(v).startswith('<') or '<code>' in str(v) else esc(v)}</td>"
                               for i, v in enumerate(l)) + "</tr>"
     return h + "</table>"
 
@@ -103,7 +104,7 @@ def barres(fichier, titre, categories, series, unite="", maxi=None, largeur=760,
     for nom, coul, _ in series:
         out.append(f'<rect x="{lx}" y="{hauteur - 18}" width="12" height="12" fill="{coul}"/>'
                    f'<text x="{lx + 16}" y="{hauteur - 8}" fill="#111">{esc(nom)}</text>')
-        lx += 22 + 7 * len(nom)
+        lx += 30 + 9 * len(nom)
     if unite:
         out.append(f'<text x="14" y="{marge_h + h / 2}" transform="rotate(-90 14 {marge_h + h / 2})" text-anchor="middle" fill="#555">{esc(unite)}</text>')
     out.append("</svg>")

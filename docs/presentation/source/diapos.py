@@ -1,21 +1,24 @@
 """Contenu de la présentation (source unique pour le .pptx, le PDF et les notes orales).
 
-Exposé de 10 minutes (version de la plateforme) : 14 diapositives d'environ 43 s, deux orateurs à parts égales.
+Exposé de 10 minutes (version de la plateforme) : 15 diapositives d'environ 40 s, trois orateurs (trinôme)
+à parts égales, environ 3 min 20 chacun.
 Les jetons {{…}} sont remplacés par les valeurs MESURÉES (docs/rapport/resultats/, via construire.py du rapport).
 """
-O1 = "Orateur 1 : [NOM PRÉNOM DU BINÔME] (awatnour410-boop)"
-O2 = "Orateur 2 : [NOM PRÉNOM] (Mkdf73)"
+O1 = "Orateur 1 : [NOM PRÉNOM — MEMBRE 1] (awatnour410-boop)"
+O2 = "Orateur 2 : [NOM PRÉNOM — MEMBRE 2] (Mkdf73)"
+O3 = "Orateur 3 : [NOM PRÉNOM — MEMBRE 3]"
 
 DIAPOS = [
     dict(titre="ColisExpress", orateur=O1, duree=25, type="titre",
          sous_titre="Suivi de colis interurbain avec Cassandra et Neo4j",
-         puces=["IFT533 – Bases de données non structurées (NoSQL) — projet P11",
-                "[NOM PRÉNOM DU BINÔME] (awatnour410-boop) · [NOM PRÉNOM] (Mkdf73)",
+         puces=["IFT533 – Bases de données non structurées (NoSQL) — projet P11, trinôme",
+                "[NOM PRÉNOM — MEMBRE 1] · [NOM PRÉNOM — MEMBRE 2] · [NOM PRÉNOM — MEMBRE 3]",
                 "Enseignant : Daouda HASSANA DAOUDA — IUT de Ngaoundéré, 2026-2027"],
          note="Bonjour. Nous présentons ColisExpress, le sujet P11 : le suivi de colis d'un transporteur fictif, "
-              "construit avec deux bases NoSQL, Cassandra et Neo4j. Je présente le contexte, les requêtes et le modèle Cassandra ; "
-              "mon binôme présente le réseau, l'architecture, la panne et la concurrence, puis je conclus."),
-    dict(titre="50 agences, 3 millions de scans, des horloges qui dérivent", orateur=O1, duree=45,
+              "construit avec deux bases NoSQL, Cassandra et Neo4j. Je présente le contexte, les requêtes et le modèle ; "
+              "le deuxième orateur présente le réseau, l'architecture et la panne ; le troisième présente l'ordre des "
+              "événements, la concurrence, le réacheminement et les résultats."),
+    dict(titre="50 agences, 3 millions de scans, des horloges qui dérivent", orateur=O1, duree=40,
          puces=["Chaque scan d'un colis (dépôt, transit, tri, arrivée, livraison) est un événement",
                 "Volume de la fiche : 500 000 colis, 3 millions d'événements",
                 "Un terminal peut être hors ligne : son scan arrive en retard",
@@ -37,7 +40,7 @@ DIAPOS = [
               "neuf, plus quatre traitements analytiques. Elles ont les mêmes numéros dans le README, la ligne de commande et "
               "le rapport. Deux définitions ont été fixées par nous : un colis est en souffrance s'il n'a pas été scanné depuis "
               "72 heures à la date de référence des données ; un hub est saturé si son flux dépasse 1,5 fois la moyenne des hubs."),
-    dict(titre="Deux formes de données, deux bases", orateur=O1, duree=45,
+    dict(titre="Deux formes de données, deux bases", orateur=O1, duree=40,
          colonnes=[("Cassandra — événements", ["Ajout seul, écriture massive", "Lecture par clé : colis, agence-jour",
                                               "Pair-à-pair, RF réglable, disponible en panne"]),
                    ("Neo4j — réseau", ["50 agences, 92 liaisons", "Plus court chemin pondéré, voisins",
@@ -79,14 +82,14 @@ DIAPOS = [
               "événements. Il écrit par tranches de dix mille colis et garde un point de reprise. C'est utile : la machine s'est "
               "éteinte pendant notre nuit de travail, et la génération repart toujours de la dernière tranche confirmée. Le volume "
               "complet a pris {{gen_duree}} sur notre portable."),
-    dict(titre="Un nœud tombe pendant la charge", orateur=O2, duree=50, graphique="panne",
+    dict(titre="Un nœud tombe pendant la charge", orateur=O2, duree=45, graphique="panne",
          puces=["ONE : {{taux_p2_ONE_e}} % d'écritures réussies", "QUORUM : {{taux_p2_QUORUM_e}} %",
                 "ALL : {{taux_p2_ALL_e}} %", "Repair : {{panne_repair_s}} s ; écritures perdues : {{panne_perdues}}"],
          note="Expérience de panne : trois clients écrivent et lisent en continu, en ONE, QUORUM et ALL. Après {{panne_t1}} "
               "secondes, nous tuons le troisième nœud. Pendant la panne, ONE réussit {{taux_p2_ONE_e}} % des écritures, QUORUM "
               "{{taux_p2_QUORUM_e}} %, ALL {{taux_p2_ALL_e}} %. Nous redémarrons le nœud, lançons nodetool repair, puis relisons "
               "en ALL chaque écriture confirmée : {{panne_perdues}} perdue."),
-    dict(titre="Le niveau de cohérence est un curseur", orateur=O2, duree=45, entete=True,
+    dict(titre="Le niveau de cohérence est un curseur", orateur=O2, duree=40, entete=True,
          tableau=[["Niveau (N = 3)", "Pendant la panne", "Garantie"],
                   ["ONE / ONE", "disponible", "R + W = 2 ≤ 3 : cohérence à terme"],
                   ["QUORUM / QUORUM", "disponible (2 nœuds sur 3)", "R + W = 4 > 3 : dernière écriture lue"],
@@ -97,7 +100,7 @@ DIAPOS = [
               "refuse : il choisit la cohérence. Avec QUORUM, deux nœuds sur trois suffisent : il reste disponible et, si on lit "
               "et écrit en QUORUM, R plus W vaut 4, plus que N égal 3 : on lit toujours la dernière écriture. PACELC ajoute qu'en "
               "l'absence de panne, on paie la cohérence en latence. Nous avons donc choisi le niveau donnée par donnée."),
-    dict(titre="Remettre les événements dans l'ordre", orateur=O2, duree=50, graphique="ordre",
+    dict(titre="Remettre les événements dans l'ordre", orateur=O3, duree=45, graphique="ordre",
          puces=["Horodatage du terminal : {{ordre_terminal_pct}} % de colis mal ordonnés",
                 "timeuuid de réception : {{ordre_timeuuid_pct}} %", "Horloge de Lamport : {{ordre_lamport_pct}} %",
                 "L = max(L local, étiquette du colis) + 1"],
@@ -105,7 +108,7 @@ DIAPOS = [
               "des horloges qui dérivent. Le timeuuid, l'heure de réception au serveur, se trompe pour {{ordre_timeuuid_pct}} %, à "
               "cause des scans envoyés en retard. L'horloge de Lamport ne se trompe jamais : chaque terminal garde un compteur, "
               "l'étiquette du colis porte la dernière valeur, et chaque scan prend le maximum des deux plus un."),
-    dict(titre="Deux scans simultanés : la LWT corrige", orateur=O2, duree=45,
+    dict(titre="Deux scans simultanés : la LWT corrige", orateur=O3, duree=40,
          code="UPDATE colis_statut SET statut = ?, lamport = ?, …\n WHERE numero_suivi = ?\n IF lamport = ?   -- LWT : Paxos",
          puces=["Test : 6 scans en même temps sur le même colis", "Sans LWT : étiquettes en double, mise à jour perdue (échec attendu)",
                 "Avec LWT : valeurs 2 à 7, toutes distinctes (vert)", "Résultat CAS inconnu sous charge : lecture SERIAL"],
@@ -113,7 +116,21 @@ DIAPOS = [
               "les deux écrivent la même, une mise à jour est perdue. Notre test lance six scans simultanés. Sans protection, il "
               "échoue, c'est la démonstration du problème. Avec une transaction légère, une mise à jour conditionnelle IF lamport "
               "égal la valeur lue, un seul scan gagne à chaque tour, les autres relisent, et le même test passe."),
-    dict(titre="Analyses et index mesurés", orateur=O1, duree=45, graphique="index",
+    dict(titre="Trinôme : une liaison coupée, les colis réacheminés", orateur=O3, duree=40, entete=True,
+         tableau=[["Coupure AG-035–AG-015 (volume complet)", "Mesuré"],
+                  ["Colis en route examinés", "13 856"],
+                  ["Colis réacheminés", "3 464"],
+                  ["Colis sans autre chemin", "0"],
+                  ["Surcoût moyen (durées simulées)", "3,91 h"]],
+         puces=["LIAISON → LIAISON_COUPEE (APOC) : Dijkstra l'évite sans autre changement",
+                "Un calcul par couple (agence courante, destination), journal dans Cassandra"],
+         note="En trinôme, la fiche impose le réacheminement automatique quand une liaison est coupée. Une liaison coupée "
+              "change de type dans Neo4j : Dijkstra, qui ne suit que les liaisons actives, l'évite sans aucune autre "
+              "modification. Nous cherchons ensuite les colis non livrés dont l'itinéraire restant passait par cette liaison, "
+              "nous recalculons leur chemin et nous journalisons chaque décision dans Cassandra. En coupant la liaison entre "
+              "AG-035 et AG-015, 3 464 colis sont réacheminés en 41 secondes, aucun ne reste bloqué, pour 3,9 heures de "
+              "détour en moyenne."),
+    dict(titre="Analyses et index mesurés", orateur=O3, duree=40, graphique="index",
          puces=["A2 : {{a2_taux_livres}} % des colis livrés l'ont été en moins de 48 h",
                 "A1 : délai médian par liaison ≈ durée du réseau + attente",
                 "Cassandra : ALLOW FILTERING {{idx_c0_s}} s → index SAI {{idx_c1_s}} s → table dédiée {{idx_c2_s}} s",
@@ -123,7 +140,7 @@ DIAPOS = [
               "ALLOW FILTERING, qui parcourt tout le cluster, {{idx_c1_s}} avec un index SAI, et {{idx_c2_s}} avec notre table "
               "dédiée, qui ne lit qu'une partition. Dans Neo4j, l'index sur le code d'agence fait passer de {{idx_n0_hits}} à "
               "{{idx_n1_hits}} accès."),
-    dict(titre="Limites et ce que nous retenons", orateur=O1, duree=35,
+    dict(titre="Limites et ce que nous retenons", orateur=O3, duree=35,
          puces=["Limites : un seul PC, données simulées, Neo4j non distribué",
                 "Le modèle découle des requêtes", "La cohérence se règle donnée par donnée",
                 "L'ordre causal demande une horloge logique, pas l'heure", "Démonstration en direct : 5 minutes"],
@@ -157,6 +174,8 @@ COMPLEMENTS = [
     "de réception au serveur et la médiane.",
     "Sous forte charge, une transaction légère peut répondre que son résultat est inconnu ; nous relisons alors en SERIAL "
     "pour savoir si notre mise à jour a été retenue avant de la rejouer.",
+    "Un test d'intégration coupe la liaison, vérifie que le nouveau chemin l'évite et n'est jamais plus court, puis la "
+    "rétablit et retrouve l'itinéraire d'origine.",
     "La centralité est calculée sans GDS, avec APOC, sur les 1 225 paires d'agences. Les hubs les plus centraux sont "
     "aussi ceux qui saturent le plus souvent.",
     "Tous les chiffres présentés viennent de sorties conservées dans le dépôt, et le rapport détaille chaque mesure.",
