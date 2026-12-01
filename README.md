@@ -175,6 +175,7 @@ Niveaux de cohérence choisis **donnée par donnée** (`src/bases.py`, chapitre 
 
 ```bash
 ./scripts/panne.sh                                    # E4 : arrêt d'un nœud pendant la charge, ONE/QUORUM/ALL, repair
+./scripts/demo_panne.sh                               # version courte pour la soutenance (≈ 2 min, pause entre les étapes)
 docker compose exec app python scripts/bench.py       # E8 : TRACING (Cassandra) et PROFILE (Neo4j), avant/après index
 ```
 
