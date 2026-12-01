@@ -1,0 +1,25 @@
+{
+ "graine": 42,
+ "colis": 20000,
+ "evenements": 118774,
+ "date_reference": "2026-11-10T00:00:00",
+ "debut_simulation": "2026-10-01T00:00:00",
+ "keyspace": "colisexpress_dev",
+ "duree_generation_s": 406.1,
+ "colis_par_seconde": 49.3,
+ "evenements_par_colis": 5.939,
+ "colis_bloques": 294,
+ "colis_non_livres_a_la_reference": 858,
+ "scans_recus_en_retard": 4879,
+ "evenements_par_type": {
+  "DEPOT": 20000,
+  "TRANSIT": 50242,
+  "TRI": 9926,
+  "ARRIVEE": 19464,
+  "LIVRAISON": 19142
+ },
+ "terminaux_defaillants": 16,
+ "terminaux": 150,
+ "lance_le": "2026-11-30T22:17:23",
+ "fini_le": "2026-11-30T22:24:16"
+}

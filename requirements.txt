@@ -1,13 +1,5 @@
+# Dépendances réellement importées par le projet (versions figées et testées)
 django==5.2.19
-djangorestframework==3.18.3
 cassandra-driver==3.30.0
-neo4j
-python-dotenv
-djangorestframework-simplejwt
-drf-spectacular
-django-cors-headers
-pytest
-pytest-django
-Faker
-pandas
-networkx
+neo4j==6.4.1
+pytest==9.2.0

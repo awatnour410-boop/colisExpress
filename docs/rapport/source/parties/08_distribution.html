@@ -1,0 +1,96 @@
+<h1 id="p8">7. Distribution et cohérence (E4, E5)</h1>
+<h2>7.1 Niveaux de cohérence choisis donnée par donnée</h2>
+<p>Le chapitre 5 met en garde contre un niveau unique pour toute l'application (Hassana Daouda, 2026c, §5.8). Nous avons
+appliqué la démarche du cours (questions C1 à C5) à chaque donnée, avec N = 3 copies :</p>
+<table>
+<tr><th>Donnée</th><th>Questions du cours</th><th>Choix</th></tr>
+<tr><td>Événement de scan (écriture)</td><td>C3 ajout seul : aucun conflit ; C4 pendant une panne, il vaut mieux accepter</td><td><b>ONE</b> : AP, un scan n'est jamais refusé</td></tr>
+<tr><td>Suivi public (lecture)</td><td>C1 aucune décision irréversible</td><td><b>ONE</b> : cohérence à terme acceptable</td></tr>
+<tr><td>État du colis et étiquette de Lamport</td><td>C2 deux scans simultanés possibles et dangereux</td><td><b>QUORUM</b> et <b>LWT</b> (SERIAL)</td></tr>
+<tr><td>Création d'un numéro de colis</td><td>C2 deux dépôts ne doivent pas recevoir le même numéro</td><td><b>LWT</b> <code>IF NOT EXISTS</code></td></tr>
+<tr><td>Traitements analytiques</td><td>C1 non ; lectures massives</td><td><b>ONE</b></td></tr>
+</table>
+<p>Avec ONE en écriture et en lecture, R + W = 2 ≤ N : une lecture peut manquer une écriture toute récente. Pour le suivi
+d'un colis, quelques secondes de retard sont sans conséquence. Avec QUORUM des deux côtés, R + W = 4 &gt; 3 : la lecture
+voit toujours la dernière écriture (Hassana Daouda, 2026c, §5.6 ; DeCandia et al., 2007).</p>
+
+<h2>7.2 Protocole de l'expérience de panne</h2>
+<p>Le script <code>scripts/panne.sh</code> déroule l'expérience demandée par la fiche, sur le cluster chargé avec le volume complet
+(essai <code>{{panne_essai}}</code>) :</p>
+<ol>
+<li>trois clients tournent en parallèle, un par niveau de cohérence (ONE, QUORUM, ALL). Chacun écrit une ligne puis la relit,
+toutes les 100 ms, et chaque opération est journalisée : instant, succès, latence, type d'erreur ;</li>
+<li>après {{panne_t1}} s, le nœud <code>cassandra3</code> est arrêté <b>brutalement</b> (<code>docker compose kill</code>) ;</li>
+<li>{{panne_t2}} s plus tard, il est redémarré ; la charge continue {{panne_t3}} s ;</li>
+<li>quand le nœud est de nouveau joignable, <code>nodetool repair -full</code> resynchronise la table de l'expérience
+({{panne_repair_s}} s) ;</li>
+<li>enfin, chaque écriture <i>confirmée au client</i> est relue en ALL : une écriture absente serait une donnée perdue.</li>
+</ol>
+<h2>7.3 Résultats</h2>
+{{TABLE_PANNE}}
+{{FIG_PANNE}}
+<p><b>Vérification après repair</b> : {{panne_perdues}} écriture confirmée perdue.</p>
+{{TABLE_PANNE_VERIF}}
+<h3>Interprétation avec CAP et PACELC</h3>
+<p>Pendant la panne, <b>ONE</b> ({{taux_p2_ONE_e}} % d'écritures réussies) et <b>QUORUM</b> ({{taux_p2_QUORUM_e}} %) restent
+disponibles : deux copies sur trois suffisent. Les écritures destinées au nœud absent sont gardées par le coordinateur sous
+forme de <i>hints</i>, puis rejouées à son retour. <b>ALL</b> exige les trois copies : il tombe à {{taux_p2_ALL_e}} %
+d'écritures réussies. Ses seules réussites ont lieu dans les 2,1 premières secondes après l'arrêt brutal. Vient ensuite
+un dépassement de délai (<code>WriteTimeout</code>, à 2,3 s), puis uniquement des refus immédiats (<code>Unavailable</code>) dès
+que le détecteur de pannes a déclaré le nœud absent. Le nœud n'est redevenu joignable que bien après la fin de la charge
+(il rejoue son journal de validation au démarrage) : ALL reste donc à {{taux_p3_ALL_e}} % pendant la phase 3, alors que ONE
+et QUORUM restent à 100 %. Selon le théorème CAP
+(Brewer, 2012), une panne oblige à choisir entre cohérence et disponibilité. ALL choisit la cohérence et refuse ; ONE et
+QUORUM choisissent la disponibilité. QUORUM la garde tout en assurant R + W &gt; N, donc une lecture à jour, tant qu'au plus
+un nœud est absent.</p>
+<p>PACELC (Abadi, 2012) ajoute le cas sans panne : il faut alors choisir entre latence et cohérence. La phase 1 le mesure :
+latence médiane d'écriture de {{lat_p1_ONE_e}} ms en ONE, {{lat_p1_QUORUM_e}} ms en QUORUM et {{lat_p1_ALL_e}} ms en ALL, et
+de lecture de {{lat_p1_ONE_l}} ms, {{lat_p1_QUORUM_l}} ms et {{lat_p1_ALL_l}} ms. Les trois nœuds partagent le même ordinateur,
+donc les écarts sont faibles ; ils sont plus nets en lecture, où le coordinateur doit attendre et comparer plusieurs réponses.
+L'ordre est celui que prévoit la théorie : plus de copies attendues, plus de latence. Après la panne, le
+repair et la relecture en ALL montrent qu'aucune écriture confirmée n'a été perdue : les copies ont convergé, ce qui est la
+définition de la cohérence à terme.</p>
+
+<h2>7.4 Événements hors ordre et horloges (E5, fiche P11)</h2>
+<p>La fiche demande de comparer l'ordre par horodatage du terminal et l'ordre par timeuuid, puis de proposer une horloge de
+Lamport. Le générateur simule les deux causes de désordre :</p>
+<ul>
+<li><b>dérive des horloges</b> : chaque terminal a un décalage fixe, de ±5 min en général, et de 1 à 6 h pour 10 % de
+terminaux défaillants ({{gen_term_def}} terminaux sur 150) <span class="simule">(simulé)</span> ;</li>
+<li><b>transmission en retard</b> : 5 % des scans arrivent au serveur 1 à 6 h après le scan (terminal hors ligne)
+<span class="simule">(simulé)</span>.</li>
+</ul>
+<p>Le <b>timeuuid</b> <code>event_id</code> est fixé à la réception : il reflète l'ordre d'arrivée. L'<b>horloge de Lamport</b>
+(Lamport, 1978) est implémentée dans <code>src/lamport.py</code>. Chaque terminal garde un compteur ; le colis joue le rôle du
+message, car son étiquette porte la valeur du dernier scan. Au scan suivant, le terminal calcule</p>
+<pre class="clair">L = max(L_terminal, L_étiquette) + 1      # puis écrit L dans l'événement et sur l'étiquette</pre>
+<p>Le long du trajet d'un colis, les valeurs sont donc strictement croissantes, quelles que soient les horloges et l'ordre de
+réception. Les égalités entre colis différents sont départagées par l'identifiant du terminal (ordre total). Le script
+<code>python -m src.cli ordre</code> compare les trois ordres à l'ordre réel, connu du seul simulateur, sur {{ordre_colis}} colis
+({{ordre_evenements}} événements) :</p>
+{{TABLE_ORDRE}}
+{{FIG_ORDRE}}
+<p>Exemples réels de colis mal ordonnés : {{EXEMPLES_ORDRE}}.</p>
+<p>L'horodatage du terminal se trompe dès que deux scans successifs ont lieu à moins de quelques heures d'intervalle et que l'un des
+terminaux est décalé. Le timeuuid se trompe quand un scan est transmis en retard. L'horloge de Lamport ne se trompe jamais sur
+l'ordre d'un colis, car chaque scan dépasse le précédent par construction. Elle ne donne cependant pas l'heure : pour les durées
+(A1), nous utilisons l'heure de réception, avec une médiane qui résiste aux retards.</p>
+
+<h2>7.5 Mises à jour concurrentes et LWT (E5)</h2>
+<p>Deux postes peuvent scanner le même colis presque en même temps. Chaque scan lit l'étiquette de Lamport du colis
+(<code>colis_statut.lamport</code>) et écrit étiquette + 1. En version naïve, lecture puis écriture, deux scans simultanés lisent
+la même valeur et écrivent la même valeur suivante : une mise à jour est perdue et deux événements portent le même compteur. La
+correction est une <b>transaction légère</b> (LWT), mise à jour conditionnelle exécutée par consensus Paxos :</p>
+<pre class="clair">UPDATE colis_statut SET statut = ?, dernier_event_at = ?, dernier_agence = ?, livre = ?, lamport = ?
+ WHERE numero_suivi = ? IF lamport = ?;      -- appliquée seulement si personne n'a écrit entre-temps</pre>
+<p>Si la condition échoue, le scan relit l'étiquette et recommence. Sous forte charge, nous avons observé des réponses « CAS
+operation result is unknown » : le tour Paxos n'a pas abouti dans le délai. Le code relit alors l'état en cohérence SERIAL, ce
+qui termine le tour en cours, pour savoir si la mise à jour a été appliquée avant de la rejouer.</p>
+<p>Le test <code>tests/test_integration.py::test_course_sur_le_scan_d_un_colis</code> lance 6 scans simultanés du même colis
+et exige 7 valeurs de Lamport distinctes (1 à 7) et une étiquette finale à 7. La même fonction est testée deux fois :</p>
+<table>
+<tr><th>Variante</th><th>Résultat du test</th><th>Signification</th></tr>
+<tr><td>Sans LWT (<code>lwt=False</code>)</td><td class="ko">échec attendu (xfail strict)</td><td>valeurs en double, étiquette finale trop basse : la course est démontrée</td></tr>
+<tr><td>Avec LWT (<code>lwt=True</code>)</td><td class="ok">réussi</td><td>une seule mise à jour gagne à chaque tour ; les autres relisent</td></tr>
+</table>
+<p>Sortie réelle de la suite de tests : <code>{{tests_pytest}}</code>.</p>

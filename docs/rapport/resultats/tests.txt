@@ -1,0 +1,29 @@
+# Tests du 01/12/2026 09:57 sur le cluster chargé (500 000 colis)
+
+$ docker compose exec app python -m pytest -rxX
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /app
+configfile: pytest.ini
+testpaths: tests
+collected 18 items
+
+tests/test_generateur.py ...                                             [ 16%]
+tests/test_integration.py ......x.                                       [ 61%]
+tests/test_lamport.py ....                                               [ 83%]
+tests/test_ordre.py ...                                                  [100%]
+
+=========================== short test summary info ============================
+XFAIL tests/test_integration.py::test_course_sur_le_scan_d_un_colis[sans_lwt] - course démontrée : mises à jour perdues
+======================== 17 passed, 1 xfailed in 29.07s ========================
+
+$ docker compose exec -w /app/src/web app python manage.py test core --settings=colisexpress_project.settings_test
+Found 31 test(s).
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+...............................
+----------------------------------------------------------------------
+Ran 31 tests in 3.913s
+
+OK
+Destroying test database for alias 'default'...

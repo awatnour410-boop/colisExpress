@@ -1,0 +1,54 @@
+===== c) table dédiée colis_non_livres (une partition)
+SELECT numero_suivi, statut FROM colis_non_livres WHERE agence_code = %s  ['AG-001']
+0:00:00.001085  172.19.0.5  Parsing SELECT numero_suivi, statut FROM colis_non_livres WHERE agence_code = 'AG-001'
+0:00:00.002346  172.19.0.5  Preparing statement
+0:00:00.004959  172.19.0.5  reading data from /172.19.0.4:7000
+0:00:00.005708  172.19.0.5  reading digest from /172.19.0.3:7000
+0:00:00.005801  172.19.0.5  Sending READ_REQ message to cassandra1/172.19.0.4:7000 message size 133 bytes
+0:00:00.006403  172.19.0.5  Sending READ_REQ message to /172.19.0.3:7000 message size 134 bytes
+0:00:00.000075  172.19.0.4  READ_REQ message received from /172.19.0.5:7000
+0:00:00.000874  172.19.0.4  Executing single-partition query on roles
+0:00:00.000136  172.19.0.3  READ_REQ message received from /172.19.0.5:7000
+0:00:00.001043  172.19.0.4  Acquiring sstable references
+0:00:00.001245  172.19.0.4  Skipped 0/1 non-slice-intersecting sstables, included 0 due to tombstones
+0:00:00.001422  172.19.0.4  Key cache hit for sstable 2, size = 0
+0:00:00.001786  172.19.0.4  Merged data from memtables and 1 sstables
+0:00:00.001912  172.19.0.4  Read 1 live rows and 0 tombstone cells
+0:00:00.001988  172.19.0.4  Enqueuing response to /172.19.0.5:7000
+0:00:00.002797  172.19.0.4  Sending READ_RSP message to /172.19.0.5:7000 message size 134 bytes
+0:00:00.010844  172.19.0.5  READ_RSP message received from /172.19.0.4:7000
+0:00:00.011682  172.19.0.5  Processing response from /172.19.0.4:7000
+0:00:00.006424  172.19.0.3  Executing single-partition query on roles
+0:00:00.006857  172.19.0.3  Acquiring sstable references
+0:00:00.007274  172.19.0.3  Skipped 0/1 non-slice-intersecting sstables, included 0 due to tombstones
+0:00:00.007499  172.19.0.3  Key cache hit for sstable 2, size = 0
+0:00:00.014261  172.19.0.3  Merged data from memtables and 1 sstables
+0:00:00.015466  172.19.0.3  Read 1 live rows and 0 tombstone cells
+0:00:00.015795  172.19.0.3  Enqueuing response to /172.19.0.5:7000
+0:00:00.016677  172.19.0.3  Sending READ_RSP message to /172.19.0.5:7000 message size 51 bytes
+0:00:00.026453  172.19.0.5  READ_RSP message received from /172.19.0.3:7000
+0:00:00.026940  172.19.0.5  Processing response from /172.19.0.3:7000
+0:00:00.028991  172.19.0.5  reading data from /172.19.0.4:7000
+0:00:00.029694  172.19.0.5  Sending READ_REQ message to cassandra1/172.19.0.4:7000 message size 102 bytes
+0:00:00.030236  172.19.0.5  speculating read retry on Full(/172.19.0.3:7000,(806116326698779824,1259635911136612560])
+0:00:00.000055  172.19.0.4  READ_REQ message received from /172.19.0.5:7000
+0:00:00.030679  172.19.0.5  Sending READ_REQ message to /172.19.0.3:7000 message size 102 bytes
+0:00:00.000838  172.19.0.4  Executing single-partition query on colis_non_livres
+0:00:00.001500  172.19.0.4  Acquiring sstable references
+0:00:00.000403  172.19.0.3  READ_REQ message received from /172.19.0.5:7000
+0:00:00.002629  172.19.0.4  Skipped 0/0 non-slice-intersecting sstables, included 0 due to tombstones
+0:00:00.001666  172.19.0.3  Executing single-partition query on colis_non_livres
+0:00:00.001969  172.19.0.3  Acquiring sstable references
+0:00:00.002489  172.19.0.3  Skipped 0/0 non-slice-intersecting sstables, included 0 due to tombstones
+0:00:00.024294  172.19.0.3  Merged data from memtables and 0 sstables
+0:00:00.025583  172.19.0.3  Read 1867 live rows and 0 tombstone cells
+0:00:00.026472  172.19.0.3  Enqueuing response to /172.19.0.5:7000
+0:00:00.026877  172.19.0.3  Sending READ_RSP message to /172.19.0.5:7000 message size 64065 bytes
+0:00:00.061545  172.19.0.5  READ_RSP message received from /172.19.0.3:7000
+0:00:00.061990  172.19.0.5  Processing response from /172.19.0.3:7000
+0:00:00.032816  172.19.0.4  Merged data from memtables and 0 sstables
+0:00:00.040700  172.19.0.4  Read 1867 live rows and 0 tombstone cells
+0:00:00.041125  172.19.0.4  Enqueuing response to /172.19.0.5:7000
+0:00:00.041506  172.19.0.4  Sending READ_RSP message to /172.19.0.5:7000 message size 64065 bytes
+0:00:00.080500  172.19.0.5  READ_RSP message received from /172.19.0.4:7000
+0:00:00.080902  172.19.0.5  Processing response from /172.19.0.4:7000

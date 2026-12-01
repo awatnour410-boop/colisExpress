@@ -1,0 +1,69 @@
+<h1 id="p7">6. Implémentation</h1>
+<h2>6.1 Organisation du code</h2>
+<table>
+<tr><th>Fichier</th><th>Rôle</th></tr>
+<tr><td><code>src/bases.py</code></td><td>Connexions (paramètres lus dans <code>.env</code>), profils de cohérence par type de donnée</td></tr>
+<tr><td><code>src/requetes.py</code></td><td>Requêtes Q1–Q9 et traitements A1–A4, partagés par la CLI et l'interface web</td></tr>
+<tr><td><code>src/scans.py</code></td><td>Écritures : dépôt d'un colis (LWT <code>IF NOT EXISTS</code>), scan (LWT <code>IF lamport = ?</code>), suppression</td></tr>
+<tr><td><code>src/lamport.py</code>, <code>src/ordre.py</code></td><td>Horloge de Lamport ; comparaison des ordres d'événements</td></tr>
+<tr><td><code>src/reacheminement.py</code></td><td>Extension du trinôme : coupure d'une liaison et réacheminement des colis en route (§8.4)</td></tr>
+<tr><td><code>src/cli.py</code></td><td>Interface en ligne de commande (E9)</td></tr>
+<tr><td><code>src/web/</code></td><td>Application Django du premier dépôt (suivi public, espaces agence et siège), branchée sur les modules ci-dessus</td></tr>
+<tr><td><code>data/generateur.py</code></td><td>Générateur reproductible et reprenable (E7)</td></tr>
+<tr><td><code>scripts/</code></td><td><code>init.py</code>, <code>schema.cql</code>, <code>seed.sh</code>, <code>bench.py</code>, <code>panne.sh</code>, <code>demo.sh</code></td></tr>
+</table>
+<h2>6.2 Interface : CLI et application web (E9)</h2>
+<p>Toutes les requêtes et tous les traitements sont accessibles par une commande, dans le conteneur
+<code>app</code> : <code>docker compose exec app python -m src.cli q1 CX-0000001</code>. La sortie réelle de Q1 sur le
+jeu complet montre les deux ordres de l'historique :</p>
+<pre>{{DEMO_Q1}}</pre>
+<p>L'application web Django, écrite dans le premier dépôt, offre le suivi public sans connexion, un tableau de bord par agence et
+un espace du siège (statistiques, réseau, itinéraires, colis en souffrance). L'audit y avait trouvé une faille : une
+agence connectée pouvait ouvrir toutes les pages du siège. Ces pages sont maintenant protégées par
+<code>@siege_requis</code>, et le menu du siège n'est plus affiché aux agences. Le test qui le vérifie passe.</p>
+{{FIG_WEB}}
+<h2>6.3 Requêtes principales</h2>
+<h3>Q2 — une seule partition lue</h3>
+<pre class="clair">SELECT event_id, numero_suivi FROM evenements_par_agence_jour
+ WHERE agence_code = ? AND jour = ? AND type_evenement = 'ARRIVEE';</pre>
+<h3>Q3 — Dijkstra exécuté dans Neo4j</h3>
+<p>La première version calculait le plus court chemin en Python, à partir des liaisons lues dans Neo4j. Le graphe ne
+servait alors que de stockage. Q3 s'exécute maintenant dans Neo4j avec la procédure <code>apoc.algo.dijkstra</code> d'APOC.
+APOC est inclus dans l'image <code>neo4j:5</code> ; GDS ne l'est pas et serait téléchargé à chaque démarrage.</p>
+<pre class="clair"># src/requetes.py — Q3
+MATCH (s:Agence {code: $dep}), (t:Agence {code: $arr})
+CALL apoc.algo.dijkstra(s, t, 'LIAISON', 'duree_h') YIELD path, weight   // type sans direction : deux sens
+RETURN [n IN nodes(path) | n.code] AS chemin, weight AS duree,
+       reduce(km = 0.0, l IN relationships(path) | km + l.distance_km) AS km</pre>
+<p>Un test d'intégration vérifie que ce résultat est identique au Dijkstra du générateur, pour trois paires d'agences.</p>
+<h3>Q4 — 50 partitions lues en parallèle</h3>
+<pre class="clair"># src/requetes.py — Q4 : une lecture par agence, exécutées en parallèle
+prep = s.prepare("SELECT agence_code, dernier_event_at, numero_suivi, statut FROM colis_non_livres "
+                 "WHERE agence_code = ? AND dernier_event_at < ?")
+res = execute_concurrent_with_args(s, prep, [(c, reference - 72 h) for c in codes], concurrency=16)</pre>
+<h2>6.4 Niveaux de cohérence dans le code</h2>
+<p>Chaque requête choisit explicitement un profil d'exécution défini dans <code>src/bases.py</code> ; le choix est
+justifié au §7.1.</p>
+<pre class="clair"># src/bases.py (extrait)
+PROFIL_EVENEMENT : ONE      # un scan est un ajout seul ; ne jamais refuser un scan pendant une panne
+PROFIL_SUIVI     : ONE      # suivi public : aucune décision irréversible
+PROFIL_STATUT    : QUORUM + SERIAL   # état du colis : écritures concurrentes, mises à jour conditionnelles
+PROFIL_ANALYSE   : ONE, délai de 600 s   # parcours complets pour les traitements analytiques</pre>
+<h2>6.5 Générateur reproductible et reprenable (E7)</h2>
+<p>Le générateur dérive tout le hasard d'un colis de la graine : <code>Random(f"{graine}-{i}")</code>. Les numéros de colis et les
+timeuuid des événements (<code>uuid_from_time(reçu, node=…, clock_seq=…)</code>, nœud et séquence tirés du même
+générateur) sont donc identiques d'une exécution à l'autre. Le travail est découpé en tranches de 10 000 colis. Après
+chaque tranche <i>confirmée</i> par Cassandra, il écrit un point de reprise : prochaine tranche, compteurs de Lamport des
+150 terminaux et statistiques. L'écriture est atomique (fichier temporaire, <code>fsync</code>, renommage). Une tranche
+rejouée après une coupure réécrit exactement les mêmes clés, donc sans doublon. Ce mécanisme a servi réellement :
+l'ordinateur s'est éteint pendant la nuit de travail.</p>
+<pre class="clair"># data/generateur.py (extrait) — boucle principale
+while etat["prochain"] &lt; a.colis:
+    recus, par_colis, par_partition, infos = tranche(sim, debut, fin, compteurs, stats)
+    executer(session, ecritures(st, par_colis, par_partition, infos, stats), a.concurrence)
+    etat.update(prochain=fin, compteurs=compteurs, ...)
+    ecrire_json(fichier, etat)          # point de reprise APRÈS confirmation des écritures</pre>
+<p>Pour la vitesse, le générateur regroupe les écritures en <b>lots non journalisés d'une seule partition</b> (tous les
+événements d'un colis, puis 30 lignes au plus par partition agence-jour), les envoie en parallèle (96 requêtes
+simultanées) en cohérence ONE, et rejoue les écritures refusées. Sur notre portable, il a chargé {{gen_colis}} colis en
+{{gen_duree}}, soit {{gen_vitesse}} colis par seconde, sur un keyspace répliqué trois fois.</p>
