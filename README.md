@@ -27,6 +27,8 @@ Licence MIT (voir `LICENSE`).
 - Environ 6 Go de RAM libres pour les conteneurs (3 nœuds Cassandra à 512 Mo de heap, Neo4j, application).
 - Ports libres : 8000 (web), 7474 et 7687 (Neo4j). Ils se changent dans `.env` (`APP_PORT`, `NEO4J_HTTP_PORT`, `NEO4J_BOLT_PORT`).
 - Images utilisées : `cassandra:5.0`, `neo4j:5` (APOC inclus), `python:3.12-slim`.
+- Sous Linux, si votre identifiant n'est pas 1000 (`id -u`), décommentez `UID_HOTE` et `GID_HOTE` dans `.env` :
+  les conteneurs écrivent dans `data/reprise/` et `docs/rapport/resultats/`.
 
 ## Installation et démonstration (5 commandes)
 

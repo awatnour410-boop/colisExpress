@@ -13,7 +13,8 @@ db.sqlite3
 stats_cache.json
 comptes_a_distribuer.csv
 mes_mots_de_passe.csv
-data/reprise/
+data/reprise/*
+!data/reprise/.gitkeep
 *.log
 
 # Cache local de wheels (connexion lente) : facultatif, jamais versionné

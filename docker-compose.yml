@@ -83,6 +83,7 @@ services:
       CASSANDRA_HOSTS: cassandra1,cassandra2,cassandra3
       NEO4J_URI: bolt://neo4j:7687
     command: ["python", "scripts/init.py"]
+    user: "${UID_HOTE:-1000}:${GID_HOTE:-1000}"    # écrit dans data/reprise/ : même utilisateur que l'hôte
     volumes:
       - ./data/reprise:/app/data/reprise
       - ./docs/rapport/resultats:/app/docs/rapport/resultats
@@ -106,6 +107,7 @@ services:
       - ./data/reprise:/app/data/reprise
       - ./docs/rapport/resultats:/app/docs/rapport/resultats
     command: ["sh", "scripts/demarrer_app.sh"]
+    user: "${UID_HOTE:-1000}:${GID_HOTE:-1000}"
     ports:
       - "${APP_PORT:-8000}:8000"
     depends_on:
