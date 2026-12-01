@@ -2,12 +2,12 @@
 # Expérience de panne (E4, fiche P11) : arrêt brutal d'un nœud Cassandra PENDANT une charge
 # d'écritures et de lectures en ONE, QUORUM et ALL, redémarrage, nodetool repair, vérification.
 # Résultats : docs/rapport/resultats/panne_<essai>*.csv et panne_<essai>.md
-# Durées par défaut : 40 s normal, 60 s nœud arrêté, 50 s après redémarrage.
+# Durées par défaut : 40 s normal, 60 s nœud arrêté, 120 s après redémarrage (le nœud met 60 à 90 s à revenir).
 set -e
 cd "$(dirname "$0")/.."
 ESSAI="${ESSAI:-$(date +%Y%m%d_%H%M)}"
 NOEUD="${NOEUD:-cassandra3}"
-T1="${T1:-40}"; T2="${T2:-60}"; T3="${T3:-50}"
+T1="${T1:-40}"; T2="${T2:-60}"; T3="${T3:-120}"
 R=docs/rapport/resultats
 PHASES="$R/panne_${ESSAI}_phases.csv"
 mkdir -p "$R"
