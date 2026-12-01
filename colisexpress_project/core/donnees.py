@@ -33,7 +33,7 @@ def cassandra():
     global _session
     if _session is None:
         cluster = Cluster(
-            ["127.0.0.1"], port=9042,
+           ["127.0.0.1", "127.0.0.2", "127.0.0.3"], port=9042,
             protocol_version=5,
             connect_timeout=60,
             control_connection_timeout=60,
