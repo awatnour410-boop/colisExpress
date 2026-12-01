@@ -11,7 +11,8 @@ import random
 import time
 from datetime import datetime, timezone
 
-from cassandra.query import BatchStatement, BatchType
+from cassandra import ConsistencyLevel
+from cassandra.query import BatchStatement, BatchType, SimpleStatement
 from cassandra.util import datetime_from_uuid1, uuid_from_time
 
 from src import bases
@@ -80,6 +81,19 @@ def creer_colis(agence, numero=None, keyspace=None):
     return retenu
 
 
+def _verifier_cas(s, numero, valeur, t):
+    """Après une LWT au résultat inconnu : notre mise à jour est-elle celle qui a été retenue ?"""
+    for _ in range(5):
+        try:
+            r = s.execute(SimpleStatement("SELECT lamport, dernier_event_at FROM colis_statut "
+                                          "WHERE numero_suivi = %s", consistency_level=ConsistencyLevel.SERIAL),
+                          [numero], timeout=20).one()
+            return bool(r and r.lamport == valeur and r.dernier_event_at == t.replace(microsecond=t.microsecond // 1000 * 1000))
+        except Exception:  # noqa: BLE001
+            time.sleep(0.5)
+    return False
+
+
 def enregistrer_scan(numero, nouveau, agence=None, lwt=True, pause=0.0, keyspace=None, max_essais=50):
     """Ajoute un scan au colis et met à jour son état. Renvoie la valeur de Lamport écrite,
     ou None si le colis n'existe pas. `pause` élargit volontairement la fenêtre entre la lecture
@@ -98,12 +112,18 @@ def enregistrer_scan(numero, nouveau, agence=None, lwt=True, pause=0.0, keyspace
         if pause:
             time.sleep(pause)
         if lwt:
-            r = s.execute("UPDATE colis_statut SET statut = %s, dernier_event_at = %s, dernier_agence = %s, "
-                          "livre = %s, lamport = %s WHERE numero_suivi = %s IF lamport = %s",
-                          [nouveau, t, ag, livre, valeur, numero, st.lamport],
-                          execution_profile=bases.PROFIL_STATUT)
-            if not r.was_applied:
-                time.sleep(random.uniform(0.01, 0.05))      # un autre scan est passé avant : on relit
+            try:
+                r = s.execute("UPDATE colis_statut SET statut = %s, dernier_event_at = %s, dernier_agence = %s, "
+                              "livre = %s, lamport = %s WHERE numero_suivi = %s IF lamport = %s",
+                              [nouveau, t, ag, livre, valeur, numero, st.lamport],
+                              execution_profile=bases.PROFIL_STATUT)
+                applique = r.was_applied
+            except Exception:  # noqa: BLE001
+                # délai Paxos dépassé (« CAS result unknown ») : l'écriture a pu passer ou non.
+                # Une lecture SERIAL termine le tour Paxos en cours et donne la valeur engagée.
+                applique = _verifier_cas(s, numero, valeur, t)
+            if not applique:
+                time.sleep(random.uniform(0.02, 0.2))       # un autre scan est passé avant : on relit
                 continue
         else:
             s.execute("UPDATE colis_statut SET statut = %s, dernier_event_at = %s, dernier_agence = %s, "

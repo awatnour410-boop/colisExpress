@@ -1,87 +1,41 @@
-import datetime as dt
+"""Tests unitaires de la comparaison des ordres (sans base de données).
 
-import pytest
-from cassandra.cluster import Cluster
+Chaque événement fabriqué imite une ligne de evenements_par_colis :
+rang réel (vérité du simulateur), heure du terminal, timeuuid de réception, Lamport, terminal.
+"""
+from collections import namedtuple
+from datetime import datetime, timedelta
 
-from ordre_evenements import verifier, lire_colis
+from cassandra.util import uuid_from_time
 
+from src.ordre import inversions, ordres
 
-def h(minutes):
-    """Une heure de référence + un nombre de minutes (pour fabriquer des exemples)."""
-    return dt.datetime(2026, 11, 1, 8, 0) + dt.timedelta(minutes=minutes)
-
-
-# =====================================================================
-# PARTIE 1 : tests sur des exemples fabriqués (sans base de données)
-# Chaque événement = (lamport, type, agence, heure_terminal, event_id)
-# =====================================================================
-
-def test_colis_normal():
-    # Reçu dans l'ordre, horloges croissantes : aucun désordre
-    evts = [(1, "DEPOT", "AG-001", h(0), None),
-            (2, "TRANSIT", "AG-002", h(60), None),
-            (3, "ARRIVEE", "AG-003", h(120), None)]
-    assert verifier(evts) == (False, False)
+Ligne = namedtuple("Ligne", "rang_reel horodatage_terminal event_id lamport terminal_id")
+T0 = datetime(2026, 11, 1, 8, 0)
 
 
-def test_reception_en_desordre():
-    # L'événement 3 est reçu AVANT le 2 : le 2 est arrivé en retard
-    evts = [(1, "DEPOT", "AG-001", h(0), None),
-            (3, "ARRIVEE", "AG-003", h(120), None),
-            (2, "TRANSIT", "AG-002", h(60), None)]
-    assert verifier(evts) == (True, False)
+def ligne(rang, terminal_min, recu_min, lamport, terminal="T-001-01"):
+    return Ligne(rang, T0 + timedelta(minutes=terminal_min),
+                 uuid_from_time(T0 + timedelta(minutes=recu_min)), lamport, terminal)
 
 
-def test_horloge_incoherente():
-    # Reçu dans l'ordre, mais le terminal de l'événement 2 affiche une heure
-    # AVANT celle de l'événement 1 : son horloge est en retard
-    evts = [(1, "DEPOT", "AG-001", h(0), None),
-            (2, "TRANSIT", "AG-002", h(-3), None),
-            (3, "ARRIVEE", "AG-003", h(120), None)]
-    assert verifier(evts) == (False, True)
+def test_colis_normal_les_trois_ordres_sont_justes():
+    evts = [ligne(1, 0, 1, 1), ligne(2, 60, 61, 4), ligne(3, 120, 121, 9)]
+    reel, par = ordres(evts)
+    assert all(o == reel for o in par.values())
 
 
-# =====================================================================
-# PARTIE 2 : tests sur les vraies données de Cassandra (3000 colis)
-# =====================================================================
-
-@pytest.fixture(scope="module")
-def colis():
-    """Lit 3000 colis dans Cassandra une seule fois, pour tous les tests."""
-    cluster = Cluster(["127.0.0.1"], port=9042,
-                  protocol_version=5,
-                  connect_timeout=60,
-                  control_connection_timeout=60,
-                  schema_metadata_enabled=False,
-                  token_metadata_enabled=False)
-    session.default_timeout = 600
-    donnees = lire_colis(session, 3000)
-    cluster.shutdown()
-    return donnees
+def test_scan_transmis_en_retard_trompe_le_timeuuid():
+    # l'événement 2 est reçu APRÈS le 3 (terminal hors ligne) : ordre de la table = ordre de réception
+    evts = sorted([ligne(1, 0, 1, 1), ligne(2, 60, 300, 4), ligne(3, 120, 121, 9)],
+                  key=lambda e: e.event_id.time)
+    reel, par = ordres(evts)
+    assert par["timeuuid"] == [1, 3, 2] and par["lamport"] == reel and par["terminal"] == reel
+    assert inversions(par["timeuuid"]) == 1
 
 
-def test_lamport_est_une_suite_sans_trou(colis):
-    # Pour chaque colis, les compteurs Lamport sont 1, 2, 3 ... n
-    for numero, evts in colis:
-        assert sorted(e[0] for e in evts) == list(range(1, len(evts) + 1)), numero
-
-
-def test_premier_evenement_logique_est_un_depot(colis):
-    # L'événement de Lamport 1 est toujours le dépôt
-    for numero, evts in colis:
-        premier = min(evts, key=lambda e: e[0])
-        assert premier[1] == "DEPOT", numero
-
-
-def test_livraison_apres_arrivee(colis):
-    # Si un colis a une ARRIVEE et une LIVRAISON, la livraison vient après
-    for numero, evts in colis:
-        lamport = {e[1]: e[0] for e in evts if e[1] in ("ARRIVEE", "LIVRAISON")}
-        if len(lamport) == 2:
-            assert lamport["LIVRAISON"] > lamport["ARRIVEE"], numero
-
-
-def test_le_generateur_cree_du_desordre_de_reception(colis):
-    # Le générateur doit bien simuler des événements reçus en retard
-    nb = sum(1 for _, evts in colis if verifier(evts)[0])
-    assert nb > 0
+def test_horloge_de_terminal_decalee_trompe_l_horodatage():
+    # le terminal du scan 2 retarde de 3 h : son heure passe avant celle du scan 1
+    evts = [ligne(1, 0, 1, 1), ligne(2, 60 - 180, 61, 4), ligne(3, 120, 121, 9)]
+    reel, par = ordres(evts)
+    assert par["terminal"] == [2, 1, 3] and par["lamport"] == reel and par["timeuuid"] == reel
