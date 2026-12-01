@@ -55,6 +55,21 @@ CREATE TABLE IF NOT EXISTS {KEYSPACE}.colis_non_livres (
   PRIMARY KEY ((agence_code), dernier_event_at, numero_suivi)
 ) WITH CLUSTERING ORDER BY (dernier_event_at ASC, numero_suivi ASC);
 
+-- Pour aller plus loin (trinôme) : réacheminement quand une liaison est coupée.
+-- Une partition par coupure (liaison + instant) : journal borné des décisions de réacheminement.
+CREATE TABLE IF NOT EXISTS {KEYSPACE}.reacheminements (
+  liaison          text,           -- 'AG-035|AG-015' (codes triés)
+  coupee_le        timestamp,
+  numero_suivi     text,
+  agence_courante  text,
+  destination      text,
+  ancien_chemin    list<text>,
+  nouveau_chemin   list<text>,     -- vide si aucun autre chemin
+  ancienne_duree_h double,
+  nouvelle_duree_h double,
+  PRIMARY KEY ((liaison, coupee_le), numero_suivi)
+);
+
 -- Métadonnées du jeu généré (graine, volume, date de référence de la simulation).
 CREATE TABLE IF NOT EXISTS {KEYSPACE}.meta (
   cle    text PRIMARY KEY,

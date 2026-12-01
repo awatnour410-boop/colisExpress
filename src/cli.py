@@ -19,6 +19,11 @@ Traitements analytiques :
     a3                        agences les plus centrales (Cypher + APOC)
     a4 DEBUT FIN              jours de saturation des hubs sur une période
     ordre [--max-colis N]     comparaison des ordres : terminal, timeuuid, Lamport
+Pour aller plus loin (trinôme) — réacheminement quand une liaison est coupée :
+    couper A B [--simulation] coupe la liaison A–B et réachemine les colis concernés
+                              (--simulation : la liaison est rétablie à la fin)
+    retablir A B              rétablit la liaison A–B
+    coupees                   liaisons actuellement coupées
 Options communes : --keyspace, --json (sortie brute), --sortie FICHIER (enregistre le JSON).
 """
 import argparse
@@ -27,7 +32,7 @@ import sys
 import time
 from datetime import date, datetime
 
-from src import ordre, requetes
+from src import ordre, reacheminement, requetes
 
 
 def _txt(v):
@@ -128,6 +133,22 @@ def executer(a):
         for e in r["exemples"]:
             print(f"  ex. {e['numero']} : réel {e['reel']} | terminal {e['terminal']} | "
                   f"timeuuid {e['timeuuid']} | Lamport {e['lamport']}")
+    elif c == "couper":
+        r = reacheminement.reacheminer(a.a, a.b, ks, garder_coupee=not a.simulation)
+        print(f"Coupure de la liaison {a.a}–{a.b} ({'simulation, liaison rétablie' if a.simulation else 'liaison maintenue coupée'})")
+        print(f"  colis en route : {r['colis_en_route']} ; couples (agence courante, destination) examinés : "
+              f"{r['couples_examines']}, touchés : {r['couples_touches']}")
+        print(f"  colis réacheminés : {r['colis_reachemines']} ; sans autre chemin : {r['colis_sans_chemin']} ; "
+              f"surcoût moyen : {r['surcout_moyen_h']:g} h (durées SIMULÉES)")
+        tableau(r["couples"], ["courante", "destination", "colis", "ancien", "nouveau", "surcout_h"], maxi=a.max)
+    elif c == "retablir":
+        n = reacheminement.retablir(a.a, a.b)
+        r = {"liaison": reacheminement.cle_liaison(a.a, a.b), "relations_retablies": n}
+        print(f"Liaison {a.a}–{a.b} : {'rétablie' if n else 'n était pas coupée'}")
+    elif c == "coupees":
+        r = reacheminement.coupees()
+        print(f"Liaisons coupées : {len(r)}")
+        tableau(r)
     else:
         raise SystemExit(f"commande inconnue : {c}")
     return r
@@ -166,6 +187,13 @@ def analyseur():
     x.add_argument("debut")
     x.add_argument("fin")
     sp.add_parser("ordre").add_argument("--max-colis", type=int, default=None)
+    for nom in ("couper", "retablir"):
+        x = sp.add_parser(nom)
+        x.add_argument("a")
+        x.add_argument("b")
+        if nom == "couper":
+            x.add_argument("--simulation", action="store_true")
+    sp.add_parser("coupees")
     return p
 
 

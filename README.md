@@ -15,8 +15,11 @@ Toutes les données sont **fictives et simulées** (trajets, durées, distances,
 
 | Membre | Compte GitHub |
 |---|---|
-| [NOM PRÉNOM DU BINÔME] | [awatnour410-boop](https://github.com/awatnour410-boop) |
-| [NOM PRÉNOM] | [Mkdf73](https://github.com/Mkdf73) |
+| [NOM PRÉNOM — MEMBRE 1] | [awatnour410-boop](https://github.com/awatnour410-boop) |
+| [NOM PRÉNOM — MEMBRE 2] | [Mkdf73](https://github.com/Mkdf73) |
+| [NOM PRÉNOM — MEMBRE 3] | [COMPTE GITHUB — MEMBRE 3] |
+
+Projet réalisé en **trinôme** : l'extension « pour aller plus loin » (réacheminement automatique) est traitée.
 
 Cours IFT533 – Bases de données non structurées (NoSQL), IUT de Ngaoundéré, 2026-2027.
 Licence MIT (voir `LICENSE`).
@@ -78,7 +81,7 @@ Mesuré sur notre portable (i5-8265U, 3 nœuds RF = 3) : 500 000 colis et 2 972 
 ```
 data/        générateur (generateur.py) et réseau Neo4j (reseau.cypher)
 src/         bases.py (connexions, niveaux de cohérence), requetes.py (Q1–Q9, A1–A4), scans.py (écritures, LWT),
-             lamport.py, ordre.py, cli.py ; web/ : application Django
+             lamport.py, ordre.py, reacheminement.py, cli.py ; web/ : application Django
 scripts/     init.py, schema.cql, seed.sh, bench.py, panne.sh, charge_panne.py, demo.sh, generer_env.sh
 tests/       tests unitaires et d'intégration (pytest)
 docs/        modele/ (schémas), rapport/ (rapport.pdf, sources, resultats/), presentation/
@@ -131,10 +134,22 @@ Dans le conteneur de l'application : `docker compose exec app python -m src.cli 
 | A3 | Agences les plus centrales (intermédiarité, degré, proximité) | `a3` | Neo4j (Cypher + APOC) |
 | A4 | Jours de saturation des hubs sur une période | `a4 2026-10-01 2026-11-09` | Cassandra + Neo4j |
 | — | Comparaison des ordres : horodatage du terminal, timeuuid, Lamport | `ordre [--max-colis N]` | Cassandra |
+| X1 | Coupure d'une liaison et réacheminement automatique des colis en route | `couper AG-035 AG-015 [--simulation]` | Neo4j + Cassandra `colis_non_livres`, `colis_statut`, `reacheminements` |
+| X2 | Rétablir une liaison / lister les liaisons coupées | `retablir AG-035 AG-015`, `coupees` | Neo4j |
 
 **Q4** compte 72 h avant la **date de référence** des données (fin de la simulation, 10/11/2026 00:00,
 table `meta`), et non avant l'heure du jour. **Q5** : un hub est saturé un jour J si son flux de transit
 (scans `TRANSIT` + `TRI`) dépasse 1,5 fois la moyenne des hubs ce jour-là (goulot d'étranglement).
+
+### Pour aller plus loin (trinôme) : réacheminement quand une liaison est coupée
+
+`src/reacheminement.py`. Une liaison coupée change de type dans Neo4j (`LIAISON` → `LIAISON_COUPEE`,
+`apoc.refactor.setType`, propriétés conservées) : Dijkstra, qui ne suit que `LIAISON`, l'évite sans autre
+changement. Les colis non livrés dont l'itinéraire restant (agence du dernier scan → destination) passait par
+cette liaison reçoivent un nouvel itinéraire, journalisé dans la table `reacheminements` (une partition par
+coupure). Mesure sur le volume complet (`docs/rapport/resultats/reacheminement_AG-035_AG-015.json`) :
+coupure AG-035–AG-015, 13 856 colis en route examinés, 3 464 réacheminés, aucun sans chemin,
+surcoût moyen 3,91 h (durées simulées), 41 s. Test : `test_reacheminement_quand_une_liaison_est_coupee`.
 
 ## Cohérence, concurrence et horloges
 

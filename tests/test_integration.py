@@ -8,7 +8,7 @@ from datetime import timedelta
 
 import pytest
 
-from src import bases, ordre, requetes, scans
+from src import bases, ordre, reacheminement, requetes, scans
 
 pytestmark = pytest.mark.integration
 
@@ -71,6 +71,29 @@ def test_lamport_donne_l_ordre_reel_sur_les_donnees(keyspace):
     assert r["colis_mal_ordonnes"]["lamport"] == 0
     assert r["colis_mal_ordonnes"]["terminal"] > 0       # la dérive simulée trompe l'horodatage
     assert r["colis_mal_ordonnes"]["timeuuid"] > 0       # les scans en retard trompent la réception
+
+
+def test_reacheminement_quand_une_liaison_est_coupee(keyspace):
+    """Pour aller plus loin (trinôme) : AG-039 -> AG-008 passe par AG-035–AG-015 (Q3).
+    Liaison coupée : Dijkstra prend un autre chemin, jamais plus court, qui évite la liaison ;
+    chaque colis concerné reçoit un nouvel itinéraire. Rétablie : chemin d'origine."""
+    origine = requetes.itineraire("AG-039", "AG-008")
+    assert reacheminement._emprunte(origine["chemin"], "AG-035", "AG-015")
+    try:
+        r = reacheminement.reacheminer("AG-035", "AG-015", keyspace, garder_coupee=True, journaliser=False)
+        detour = requetes.itineraire("AG-039", "AG-008")
+        assert detour is not None
+        assert not reacheminement._emprunte(detour["chemin"], "AG-035", "AG-015")
+        assert detour["duree"] >= origine["duree"]
+        assert {x["de"] for x in reacheminement.coupees()} <= {"AG-035", "AG-015"}
+        for couple in r["couples"]:
+            assert "AG-035 → AG-015" not in couple["nouveau"] and "AG-015 → AG-035" not in couple["nouveau"]
+            if couple["surcout_h"] is not None:
+                assert couple["surcout_h"] >= 0
+    finally:
+        reacheminement.retablir("AG-035", "AG-015")
+    assert requetes.itineraire("AG-039", "AG-008")["chemin"] == origine["chemin"]
+    assert reacheminement.coupees() == []
 
 
 SCANS_SIMULTANES = 6
