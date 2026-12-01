@@ -1,0 +1,46 @@
+<h1 id="p4">3. Choix des bases (E1)</h1>
+<h2>3.1 Deux familles pour deux formes de données</h2>
+<p>Les données de ColisExpress ont deux formes très différentes. Les <b>événements de suivi</b> sont nombreux, écrits
+en continu, jamais modifiés (ajout seul) et lus selon quelques chemins connus à l'avance : par colis, par agence et
+par jour. Le <b>réseau</b> est petit (50 agences, 92 liaisons) mais on l'interroge par parcours : plus court chemin
+pondéré, voisins, centralité. Le cours recommande de partir des accès pour choisir le modèle (Hassana Daouda, 2026a,
+§3.1) ; nous avons donc retenu une base par forme de données, ce que Sadalage et Fowler (2012) appellent la
+persistance polyglotte.</p>
+<table>
+<tr><th>Critère</th><th>Cassandra (colonnes larges)</th><th>Neo4j (graphe)</th></tr>
+<tr><td>Données</td><td>Événements, état des colis</td><td>Agences, liaisons</td></tr>
+<tr><td>Accès dominants</td><td>Lecture d'une partition par clé (colis, agence-jour)</td><td>Parcours : Dijkstra, voisinage, toutes les paires</td></tr>
+<tr><td>Écritures</td><td>Massives, réparties, sans coordinateur unique</td><td>Rares (ouverture d'une agence)</td></tr>
+<tr><td>Distribution</td><td>Pair-à-pair, hachage cohérent, RF réglable (ch. 4)</td><td>Un seul serveur suffit ; Community ne se distribue pas</td></tr>
+<tr><td>Cohérence</td><td>Réglable par requête : ONE, QUORUM, ALL, LWT (ch. 5)</td><td>Transactions ACID locales</td></tr>
+</table>
+<p>Conformément au tableau de couverture du sujet, Cassandra est la base principale et Neo4j la base secondaire ;
+l'exigence E3 (3 nœuds) porte donc sur Cassandra.</p>
+
+<h2>3.2 Comparaison avec une solution relationnelle</h2>
+<p>Une base relationnelle (PostgreSQL par exemple) stockerait les tables <code>agence</code>, <code>liaison</code>,
+<code>colis</code> et <code>evenement</code>, avec des clés étrangères.</p>
+<table>
+<tr><th>Ce que le relationnel ferait mieux</th><th>Ce qu'il ferait moins bien</th></tr>
+<tr><td>
+<ul>
+<li>Intégrité garantie par le SGBD : une clé étrangère interdit un événement dans une agence inexistante.</li>
+<li>Transactions ACID multi-tables : un scan et la mise à jour du statut seraient atomiques sans LWT.</li>
+<li>Requêtes ad hoc en SQL : une nouvelle question n'exige pas une nouvelle table.</li>
+<li>Agrégats directs (<code>GROUP BY</code>, fenêtres) pour les statistiques.</li>
+</ul></td><td>
+<ul>
+<li>Écriture continue de millions d'événements : un serveur principal unique devient le goulot ; le
+partitionnement horizontal n'est pas natif.</li>
+<li>Disponibilité pendant une panne : avec un primaire et des réplicas, la panne du primaire bloque les écritures
+jusqu'au basculement ; Cassandra continue d'écrire en ONE ou QUORUM avec un nœud en moins (§7).</li>
+<li>Itinéraires et centralité : des requêtes récursives (<code>WITH RECURSIVE</code>) coûteuses, alors que Neo4j
+parcourt les relations directement.</li>
+<li>Modèle rigide : ajouter une colonne à une table de 3 millions de lignes demande une migration.</li>
+</ul></td></tr>
+</table>
+<div class="encadre"><p>En résumé, le relationnel serait le bon choix pour un petit transporteur au volume modeste, qui
+privilégie l'intégrité et les requêtes libres. ColisExpress écrit beaucoup, doit rester disponible et connaît ses
+requêtes à l'avance : ce profil correspond à Cassandra, et le calcul d'itinéraires à Neo4j. Le prix à payer est la
+dénormalisation (un scan écrit dans trois ou quatre tables) et une cohérence à gérer nous-mêmes entre les tables et
+entre les deux bases (§5.5 et §11).</p></div>

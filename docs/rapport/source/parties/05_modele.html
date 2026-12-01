@@ -1,0 +1,57 @@
+<h1 id="p5">4. Modélisation (E2)</h1>
+<h2>4.1 Démarche</h2>
+<p>Nous avons suivi la démarche du chapitre 3 : inventorier les entités, lister les accès (§2.3), puis, pour Cassandra,
+créer une table par accès (Hassana Daouda, 2026a, §3.7 ; Chebotko et al., 2015). Les règles de passage sont celles du
+cours : les attributs cherchés par égalité forment la clé de partition ; les attributs cherchés par plage ou servant au
+tri deviennent des colonnes de regroupement ; on complète la clé pour garantir l'unicité. Le modèle conceptuel compte
+quatre entités : <i>Agence</i>, <i>Liaison</i> (entre deux agences), <i>Colis</i> et <i>Événement</i> (un scan d'un
+colis dans une agence, par un terminal).</p>
+<h2>4.2 Tables Cassandra</h2>
+<figure><img src="../../modele/cassandra.svg" alt="Tables Cassandra"><figcaption>Figure 1 — Tables Cassandra, clés de partition (K) et colonnes de regroupement (C)</figcaption></figure>
+<table>
+<tr><th>Table</th><th>Clé primaire</th><th>Requêtes servies</th><th>Taille des partitions</th></tr>
+<tr><td><code>evenements_par_colis</code></td><td><code>((numero_suivi), event_id)</code></td><td>Q1, A1, ordres</td><td>≈ 6 lignes (un colis)</td></tr>
+<tr><td><code>evenements_par_agence_jour</code></td><td><code>((agence_code, jour), type_evenement, event_id)</code></td><td>Q2, Q5, Q7, Q9, A4</td><td>{{part_agence_moy}} lignes en moyenne</td></tr>
+<tr><td><code>colis_statut</code></td><td><code>((numero_suivi))</code></td><td>Q6, A2, LWT</td><td>1 ligne</td></tr>
+<tr><td><code>colis_non_livres</code></td><td><code>((agence_code), dernier_event_at, numero_suivi)</code></td><td>Q4, Q5 (stock)</td><td>colis non livrés de l'agence</td></tr>
+</table>
+<p>Quatre décisions méritent une justification.</p>
+<ol>
+<li><b>Le jour dans la clé de partition</b> de <code>evenements_par_agence_jour</code>. Sans lui, tous les événements d'un hub
+depuis sa création s'accumuleraient dans une seule partition, qui grossirait sans limite. Avec lui, une partition
+contient une journée d'activité d'une agence, comme le mois borne la partition dans l'exemple du cours (§3.7.2).
+Le type d'événement est la première colonne de regroupement : Q2 (ARRIVEE) et Q7 (DEPOT) lisent une tranche contiguë
+de la partition.</li>
+<li><b><code>event_id</code> est un timeuuid de réception</b>, fixé par le serveur. L'ordre de regroupement de l'historique est
+donc l'ordre d'arrivée des scans au serveur, qui peut différer de l'ordre réel (§7.4). L'application trie ensuite
+l'historique par horloge de Lamport, stockée dans la colonne <code>lamport</code>. La colonne <code>rang_reel</code> n'existe
+que parce que les données sont simulées : elle sert uniquement à mesurer les erreurs d'ordre.</li>
+<li><b><code>colis_non_livres</code> est partitionnée par agence</b>. La première version du dépôt rangeait tous les colis non
+livrés dans une seule partition (<code>groupe = 0</code>) : point chaud sur un seul jeu de répliques et partition sans borne.
+Partitionner par l'agence du dernier scan répartit la charge ; Q4 lit 50 petites partitions en parallèle. Une ligne
+est supprimée quand le colis est livré.</li>
+<li><b><code>colis_statut</code> porte l'étiquette de Lamport</b> (<code>lamport</code>) : c'est la donnée que deux scans
+simultanés peuvent modifier ensemble, protégée par une mise à jour conditionnelle (§7.5).</li>
+</ol>
+<h3>Dénormalisation et plan de mise à jour</h3>
+<p>Un scan est écrit dans trois ou quatre tables (matrice complète : <code>docs/modele/matrice_requetes.md</code>). Le
+cours insiste : on ne recopie pas sans plan de mise à jour (Hassana Daouda, 2026a, §3.5.11). Le nôtre est le suivant :
+l'application met d'abord à jour <code>colis_statut</code> par une LWT, qui réserve la valeur de Lamport ; elle écrit ensuite
+l'événement, la vue par agence et la ligne de <code>colis_non_livres</code> dans un <b>lot journalisé</b> (tout ou rien).
+Le générateur, lui, charge en masse par <b>lots non journalisés limités à une seule partition</b>, la forme de lot qui
+n'ajoute aucun coût de coordination.</p>
+<h2>4.3 Modèle de graphe Neo4j</h2>
+<figure><img src="../../modele/neo4j.svg" alt="Modèle Neo4j"><figcaption>Figure 2 — Graphe du réseau : nœuds :Agence, relations :LIAISON pondérées</figcaption></figure>
+<p>Le graphe contient 50 nœuds <code>:Agence</code> (code unique, nom, région, indicateur de hub, indicateur d'activité) et
+92 relations <code>:LIAISON</code> portant une durée (<code>duree_h</code>) et une distance (<code>distance_km</code>),
+<span class="simule">toutes deux simulées</span>. Chaque région a un hub relié à ses agences ; 14 corridors relient les hubs.
+Les liaisons sont stockées dans un sens mais parcourues dans les deux. Une contrainte d'unicité sur <code>Agence.code</code>
+crée l'index utilisé par toutes les recherches d'agence (mesuré au §8.3). Un nœud <code>:Sequence</code> fournit les codes
+des nouvelles agences : un code supprimé n'est jamais réattribué, sinon une nouvelle agence hériterait de l'historique
+Cassandra de l'ancienne.</p>
+<h2>4.4 Cohérence entre les deux bases</h2>
+<p>Le seul lien entre Cassandra et Neo4j est le code d'agence. Aucune des deux bases ne peut vérifier l'autre ; nous
+avons donc fixé trois règles : les codes sont créés uniquement dans Neo4j par la séquence ; une agence n'est jamais
+supprimée mais fermée (<code>active = false</code>, ses liaisons sont retirées), pour que l'historique des colis garde
+son nom ; le générateur lit le réseau dans Neo4j avant d'écrire les événements, ce qui garantit que chaque événement
+cite une agence existante.</p>

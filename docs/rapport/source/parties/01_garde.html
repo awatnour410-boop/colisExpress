@@ -1,0 +1,56 @@
+<section class="garde">
+  <div class="etab">
+    Université de Ngaoundéré — Institut Universitaire de Technologie<br>
+    Licence 3 Génie Logiciel — Semestre 1 — Année académique 2026-2027<br>
+    IFT533 – Bases de données non structurées (NoSQL)
+  </div>
+  <div>
+    <div class="titre">ColisExpress</div>
+    <div class="sous-titre">Suivi de colis interurbain avec Cassandra et Neo4j<br>Projet de TP P11 — rapport final</div>
+  </div>
+  <div class="cadre">
+    <b>Binôme</b><br>
+    <span class="a-completer">[NOM PRÉNOM DU BINÔME]</span> — <span class="a-completer">[MATRICULE DU BINÔME]</span> — GitHub : awatnour410-boop<br>
+    <span class="a-completer">[NOM PRÉNOM]</span> — 24GLO40IU — GitHub : Mkdf73<br><br>
+    <b>Enseignant</b> : Daouda HASSANA DAOUDA, MSc Computer Science<br>
+    <b>Dépôt</b> : https://github.com/awatnour410-boop/colisExpress (étiquette v1.0)
+  </div>
+  <div class="bas">Rendu du 1<sup>er</sup> décembre 2026 — toutes les données sont fictives et simulées</div>
+</section>
+
+<h1 id="resume">Résumé</h1>
+<p>ColisExpress est le système de suivi d'un transporteur fictif qui achemine des colis entre 50 agences.
+Chaque scan (dépôt, transit, tri, arrivée, livraison) produit un événement envoyé par un terminal dont l'horloge
+peut dériver, et certains scans arrivent au serveur en retard. Le projet répond au sujet P11 du cours IFT533 avec
+deux familles de bases NoSQL : <b>Cassandra</b>, base orientée colonnes, stocke les événements sur un cluster de
+trois nœuds avec un facteur de réplication de 3 ; <b>Neo4j</b>, base orientée graphe, porte le réseau des agences, les
+itinéraires les plus courts pondérés et le calcul de centralité.</p>
+<p>Le modèle Cassandra est déduit de neuf requêtes métier numérotées : une table par accès, avec des clés de partition
+choisies pour borner la taille des partitions. Un générateur reproductible (graine 42), reprenable après coupure, a
+chargé {{gen_colis}} colis et {{gen_evenements}} événements. Nous avons mené une expérience de panne (arrêt brutal d'un
+nœud pendant une charge en ONE, QUORUM et ALL, puis <code>nodetool repair</code>), démontré une course entre deux scans
+simultanés et sa correction par une transaction légère (LWT), et comparé trois manières d'ordonner les événements d'un
+colis : l'horodatage du terminal se trompe pour {{ordre_terminal_pct}} % des colis, le timeuuid de réception pour
+{{ordre_timeuuid_pct}} %, l'horloge de Lamport pour {{ordre_lamport_pct}} %. Le projet est reproductible en cinq
+commandes à partir du dépôt.</p>
+<p><b>Mots-clés</b> : Cassandra, Neo4j, modélisation guidée par les requêtes, réplication, niveaux de cohérence, CAP,
+PACELC, horloge de Lamport, transactions légères, Docker Compose.</p>
+
+<h1 id="tdm">Table des matières</h1>
+{{TABLE_DES_MATIERES}}
+
+<h2 id="ia">Déclaration d'usage de l'intelligence artificielle</h2>
+<div class="encadre">
+<p>Conformément au §3.3 du sujet, nous déclarons avoir utilisé l'assistant <b>Claude Code</b> (Anthropic), dans
+l'éditeur VS Code, pendant les phases suivantes :</p>
+<ul>
+  <li><b>audit</b> du premier dépôt (lecture du code, exécution des scripts et des tests, liste de 16 défauts) ;</li>
+  <li><b>corrections et compléments</b> : restructuration du dépôt, cluster Cassandra à 3 nœuds authentifié, générateur
+  rapide et reprenable, horloge de Lamport, LWT, CLI, scripts de mesure, de panne et de démonstration, tests ;</li>
+  <li><b>rédaction d'une première version</b> de ce rapport, de la présentation et des notes orales.</li>
+</ul>
+<p>Ce que nous avons vérifié nous-mêmes : chaque commande du guide de reproduction a été exécutée ; chaque chiffre du
+rapport provient d'une sortie conservée dans <code>docs/rapport/resultats/</code> ; le code a été relu pour pouvoir être
+expliqué ligne par ligne à la soutenance. <span class="a-completer">[À COMPLÉTER PAR CHAQUE MEMBRE : ce qu'il a relu,
+testé ou réécrit lui-même]</span></p>
+</div>

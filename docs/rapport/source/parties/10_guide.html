@@ -1,0 +1,44 @@
+<h1 id="p10">9. Guide de reproduction (E12)</h1>
+<h2>9.1 Prérequis</h2>
+<ul>
+<li>Une machine avec <b>Git</b> et <b>Docker</b> (Engine 24 ou plus récent, Compose v2) ; rien d'autre à installer.</li>
+<li>Environ 6 Go de RAM libres ; 5 Go de disque pour les images et les données de démonstration.</li>
+<li>Ports 8000, 7474 et 7687 libres (modifiables dans <code>.env</code>).</li>
+<li>Images téléchargées au premier lancement si elles sont absentes : <code>cassandra:5.0</code>, <code>neo4j:5</code>,
+<code>python:3.12-slim</code> (environ 600 Mo compressés au total).</li>
+</ul>
+<h2>9.2 Cinq commandes</h2>
+<pre>git clone https://github.com/awatnour410-boop/colisExpress.git
+cd colisExpress
+cp .env.example .env           # ou ./scripts/generer_env.sh pour des mots de passe aléatoires
+docker compose up -d
+./scripts/demo.sh</pre>
+<h2>9.3 Résultats attendus</h2>
+<table>
+<tr><th>Étape</th><th>Ce qu'on doit voir</th><th>Durée mesurée</th></tr>
+<tr><td><code>docker compose up -d</code></td><td>Six services ; <code>docker compose ps</code> montre trois nœuds Cassandra et Neo4j « healthy », <code>init</code> « Exited (0) », <code>app</code> « Up »</td><td>{{clone_up}}</td></tr>
+<tr><td>Fin de <code>init</code></td><td>« Initialisation terminée. » dans <code>docker compose logs init</code> ; 5 000 colis chargés</td><td>inclus</td></tr>
+<tr><td><code>./scripts/demo.sh</code></td><td>Trois nœuds <code>UN</code>, puis les sorties de Q6, Q1, Q2, Q7, Q3, Q8, Q9, Q4, Q5, A3, A1, ordres, A2</td><td>{{clone_demo}}</td></tr>
+<tr><td>http://localhost:8000</td><td>Page de suivi public ; <code>CX-0000001</code> affiche « Livré »</td><td>—</td></tr>
+</table>
+<p>Ce guide a été suivi à la lettre dans un dossier vierge, avec un projet Compose distinct (<code>-p</code>) :
+{{clone_resultat}}</p>
+<h2>9.4 Pour aller plus loin</h2>
+<table>
+<tr><th>Objectif</th><th>Commande</th></tr>
+<tr><td>Volume complet de la fiche (reprenable)</td><td><code>./scripts/seed.sh 500000</code></td></tr>
+<tr><td>Expérience de panne (E4)</td><td><code>./scripts/panne.sh</code></td></tr>
+<tr><td>Mesures avant/après index (E8)</td><td><code>docker compose exec app python scripts/bench.py</code></td></tr>
+<tr><td>Tests unitaires et d'intégration</td><td><code>docker compose exec app python -m pytest</code></td></tr>
+<tr><td>Tests de l'application web</td><td><code>docker compose exec -w /app/src/web app python manage.py test core --settings=colisexpress_project.settings_test</code></td></tr>
+<tr><td>Une requête précise</td><td><code>docker compose exec app python -m src.cli q3 AG-039 AG-008</code></td></tr>
+<tr><td>Arrêter sans perdre les données</td><td><code>docker compose down</code> (sans <code>-v</code>)</td></tr>
+</table>
+<h2>9.5 Problèmes connus</h2>
+<ul>
+<li>Au premier démarrage, les trois nœuds démarrent l'un après l'autre : comptez 5 à 10 minutes sur un portable avant que
+<code>app</code> réponde.</li>
+<li>Sous WSL sans systemd, Docker ne démarre pas tout seul : <code>sudo service docker start</code>.</li>
+<li>Après une coupure de courant, <code>docker compose up -d</code> relance tout ; une génération interrompue reprend avec la
+même commande <code>./scripts/seed.sh 500000</code>.</li>
+</ul>

@@ -1,0 +1,43 @@
+<h1 id="p11">10. Limites, difficultés et perspectives</h1>
+<h2>10.1 Limites</h2>
+<ul>
+<li><b>Un seul ordinateur</b> : les trois nœuds partagent le même processeur et le même disque. L'expérience de panne
+montre la logique de la réplication, pas les performances d'un vrai cluster. Les latences mesurées incluent la
+concurrence entre les trois JVM.</li>
+<li><b>Données simulées</b> : les durées, la dérive des horloges (±5 min, et 1 à 6 h pour 10 % de terminaux) et les retards de
+transmission (5 % des scans) sont des hypothèses. Les taux d'erreur d'ordre dépendent directement de ces paramètres.</li>
+<li><b>Lamport côté serveur web</b> : un poste web n'a pas d'horloge locale persistante ; il fait <code>étiquette + 1</code>,
+le cas particulier de <code>max(0, étiquette) + 1</code>. C'est correct pour l'ordre d'un colis, mais pas une horloge
+complète de terminal.</li>
+<li><b>Cohérence entre Cassandra et Neo4j</b> : aucune transaction ne couvre les deux bases. Les règles du §4.4 évitent les
+incohérences connues, sans les rendre impossibles.</li>
+<li><b>Neo4j n'est pas distribué</b> : Community ne gère pas le clustering. Neo4j reste un point unique de défaillance pour les
+itinéraires, ce qui est acceptable car le réseau change rarement.</li>
+<li><b>Saturation</b> : la règle de 1,5 fois la moyenne des hubs est un choix argumenté, pas une capacité réelle d'agence.</li>
+</ul>
+<h2>10.2 Difficultés rencontrées</h2>
+<ul>
+<li>Le premier dépôt n'avait ni README, ni cluster, ni authentification, et ses tests échouaient. Nous l'avons audité,
+puis corrigé par une suite de petits commits.</li>
+<li>Connexion Internet très lente (10 à 60 Ko/s) : aucune image téléchargée pendant le projet. Les paquets Python ont été
+téléchargés une seule fois, puis installés hors ligne dans l'image.</li>
+<li>Coupures de courant : le générateur reprenable, les commits fréquents et une sauvegarde de l'historique Git hors de la
+machine virtuelle ont évité de perdre du travail.</li>
+<li>Sous charge, des LWT ont renvoyé « CAS operation result is unknown ». Nous avons ajouté une lecture SERIAL pour
+savoir si la mise à jour avait été appliquée avant de la rejouer.</li>
+</ul>
+<h2>10.3 Perspectives</h2>
+<ul>
+<li>Réacheminement automatique quand une liaison est coupée (« pour aller plus loin » de la fiche) : retirer la
+liaison dans Neo4j et recalculer Q3 pour les colis en route.</li>
+<li>Recevoir les scans par une file de messages (par exemple Kafka) pour absorber les pointes et rejouer les scans
+envoyés en retard.</li>
+<li>Second centre de données avec <code>LOCAL_QUORUM</code>, pour une agence par région.</li>
+</ul>
+<h2>10.4 Conclusion</h2>
+<p>ColisExpress montre comment le choix du modèle découle des requêtes. Cassandra sert les accès par colis et par
+agence-jour en une seule partition et reste disponible quand un nœud tombe, dans les limites mesurées au §7.
+Neo4j répond aux questions de chemin et de centralité. Le traitement des événements hors ordre montre ce que le cours
+annonçait : ni l'horloge d'un terminal ni l'heure de réception ne suffisent à ordonner des événements répartis. Une
+horloge logique de Lamport, portée par l'étiquette du colis, donne l'ordre causal sans erreur, et une mise à jour
+conditionnelle (LWT) protège cette étiquette contre deux scans simultanés.</p>

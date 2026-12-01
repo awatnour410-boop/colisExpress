@@ -1,0 +1,27 @@
+<h1 id="p2">1. Introduction</h1>
+<h2>1.1 Contexte</h2>
+<p>Un transporteur interurbain fictif, ColisExpress, relie 50 agences réparties dans les dix régions du Cameroun. Un
+colis déposé dans une agence traverse plusieurs agences de transit (les hubs régionaux et les corridors qui les relient)
+avant d'arriver à l'agence de destination, où il est livré. À chaque étape, un agent scanne le colis avec un terminal.
+Le scan devient un <i>événement</i> : type (dépôt, transit, tri, arrivée, livraison), agence, terminal, heure lue sur
+l'horloge du terminal.</p>
+<p>Deux faits rendent le problème intéressant pour un cours de bases NoSQL. D'une part, le volume : la fiche demande
+500 000 colis et 3 millions d'événements, écrits en continu par de nombreux terminaux. D'autre part, la fiabilité des
+horloges : une horloge de terminal peut dériver, et un terminal hors ligne envoie ses scans plus tard. L'ordre dans
+lequel les événements arrivent au serveur n'est donc pas forcément l'ordre réel.</p>
+<h2>1.2 Problème</h2>
+<p>Il faut pouvoir, à tout moment : donner l'historique fiable d'un colis à un client, savoir ce qui arrive dans une
+agence un jour donné, calculer un itinéraire, détecter les colis bloqués et repérer les agences de transit saturées.
+Le système doit rester disponible quand un serveur tombe en panne et ne doit pas perdre de scan.</p>
+<h2>1.3 Objectifs</h2>
+<ul>
+  <li>Justifier le choix de deux familles NoSQL et les comparer à une solution relationnelle (E1).</li>
+  <li>Déduire le modèle de données d'au moins huit requêtes métier (E2) et le déployer sur un cluster distribué (E3).</li>
+  <li>Mesurer le comportement du cluster pendant une panne selon le niveau de cohérence (E4).</li>
+  <li>Traiter les événements hors ordre (horloges, timeuuid, Lamport) et un conflit de mises à jour concurrentes (E5).</li>
+  <li>Écrire des traitements analytiques et mesurer l'effet des index (E6, E8).</li>
+  <li>Livrer un générateur reproductible, une interface, des tests et une démonstration rejouable en cinq commandes (E7, E9, E10, E12),
+  avec des secrets hors du dépôt (E11).</li>
+</ul>
+<p>Le rapport suit le plan imposé par le sujet : analyse des besoins, choix des bases, modélisation, architecture,
+implémentation, distribution et cohérence, analytique et performances, guide de reproduction, limites.</p>

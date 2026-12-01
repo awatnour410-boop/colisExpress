@@ -28,7 +28,18 @@ from src import bases  # noqa: E402
 SORTIE = RACINE / "docs" / "rapport" / "resultats"
 
 
-def mesurer_cql(s, cql, params, nom, brut):
+def mesurer_cql(s, cql, params, nom, brut, essais=3):
+    """Mesure avec nouvelles tentatives : un réplica surchargé peut renvoyer un échec ponctuel."""
+    for k in range(essais):
+        r = _mesurer_cql(s, cql, params, nom, brut)
+        r["tentative"] = k + 1
+        if r["ok"]:
+            return r
+        time.sleep(5)
+    return r
+
+
+def _mesurer_cql(s, cql, params, nom, brut):
     """Exécute la requête avec traçage, page par page. Renvoie durée, lignes, événements de trace."""
     st = SimpleStatement(cql, fetch_size=5000, consistency_level=ConsistencyLevel.ONE)
     t0 = time.time()
@@ -86,11 +97,11 @@ def main():
 
     print("Mesure 1 — Cassandra (TRACING)")
     for nom in ("colis_statut_livre_sai", "colis_statut_agence_sai"):
-        s.execute(f"DROP INDEX IF EXISTS {nom}")
+        s.execute(f"DROP INDEX IF EXISTS {nom}", timeout=180)
     res_c.append(mesurer_cql(s, requete + " ALLOW FILTERING", [a.agence], "a) sans index (ALLOW FILTERING)", brut))
     print("  ", res_c[-1])
-    s.execute("CREATE INDEX IF NOT EXISTS colis_statut_livre_sai ON colis_statut (livre) USING 'sai'")
-    s.execute("CREATE INDEX IF NOT EXISTS colis_statut_agence_sai ON colis_statut (dernier_agence) USING 'sai'")
+    s.execute("CREATE INDEX IF NOT EXISTS colis_statut_livre_sai ON colis_statut (livre) USING 'sai'", timeout=180)
+    s.execute("CREATE INDEX IF NOT EXISTS colis_statut_agence_sai ON colis_statut (dernier_agence) USING 'sai'", timeout=180)
     for _ in range(120):                       # attendre la construction des index (vue système de SAI)
         try:
             construits = s.execute("SELECT index_name, is_queryable FROM system_views.sai_column_indexes "
@@ -108,7 +119,7 @@ def main():
                              [a.agence], "c) table dédiée colis_non_livres (une partition)", brut))
     print("  ", res_c[-1])
     for nom in ("colis_statut_livre_sai", "colis_statut_agence_sai"):   # le modèle n'en a pas besoin
-        s.execute(f"DROP INDEX IF EXISTS {nom}")
+        s.execute(f"DROP INDEX IF EXISTS {nom}", timeout=180)
     admin.shutdown()
 
     print("Mesure 2 — Neo4j (PROFILE)")
