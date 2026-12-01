@@ -1,0 +1,19 @@
+phase,niveau,operation,total,succes,taux_succes_pct,latence_mediane_ms,latence_p95_ms,erreurs
+1. trois nœuds actifs,ONE,ecriture,204,204,100.0,11.1,26.9,
+1. trois nœuds actifs,ONE,lecture,204,204,100.0,12.2,36.8,
+1. trois nœuds actifs,QUORUM,ecriture,198,198,100.0,11.9,28.5,
+1. trois nœuds actifs,QUORUM,lecture,198,198,100.0,15.9,32.0,
+1. trois nœuds actifs,ALL,ecriture,196,196,100.0,11.9,28.2,
+1. trois nœuds actifs,ALL,lecture,196,196,100.0,17.0,38.1,
+2. un nœud arrêté,ONE,ecriture,474,474,100.0,11.2,40.4,
+2. un nœud arrêté,ONE,lecture,474,474,100.0,13.4,34.7,
+2. un nœud arrêté,QUORUM,ecriture,450,450,100.0,12.9,36.2,
+2. un nœud arrêté,QUORUM,lecture,450,450,100.0,17.9,47.6,
+2. un nœud arrêté,ALL,ecriture,287,12,4.2,18.4,65.2,WriteTimeout × 3; OperationTimedOut × 3; Unavailable × 544
+2. un nœud arrêté,ALL,lecture,287,12,4.2,41.7,85.0,
+3. nœud redémarré,ONE,ecriture,866,866,100.0,17.9,52.2,
+3. nœud redémarré,ONE,lecture,866,866,100.0,20.5,52.7,
+3. nœud redémarré,QUORUM,ecriture,822,822,100.0,19.9,55.2,
+3. nœud redémarré,QUORUM,lecture,822,822,100.0,25.4,62.3,
+3. nœud redémarré,ALL,ecriture,744,0,0.0,,,Unavailable × 1488
+3. nœud redémarré,ALL,lecture,744,0,0.0,,,
