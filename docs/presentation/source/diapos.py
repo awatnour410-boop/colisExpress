@@ -131,3 +131,35 @@ DIAPOS = [
               "trois idées : le modèle découle des requêtes, la cohérence se règle donnée par donnée, et l'ordre de causalité "
               "demande une horloge logique. Merci ; place à la démonstration."),
 ]
+
+# Compléments des notes orales (pour tenir environ 10 minutes à 130 mots par minute)
+COMPLEMENTS = [
+    "Toutes les données sont fictives et générées par un script ; le dépôt est public et se lance en cinq commandes.",
+    "Le système doit donc écrire beaucoup, rester disponible quand un serveur tombe, et savoir reconstituer l'ordre réel "
+    "des événements même quand les horloges mentent.",
+    "Le type d'accès, égalité ou plage, a décidé des clés de chaque table. Une requête qui n'est pas dans cette liste "
+    "demanderait une nouvelle table : c'est le prix du modèle guidé par les requêtes.",
+    "C'est la persistance polyglotte décrite par Sadalage et Fowler : une base adaptée à chaque forme de données, au prix "
+    "d'une cohérence à gérer nous-mêmes entre les deux bases, par le code d'agence.",
+    "Nous avons aussi mesuré qu'une partition agence-jour reste petite, et que chaque requête de la liste ne lit qu'une "
+    "partition, sauf Q4 qui en lit une par agence, en parallèle.",
+    "Neo4j Community ne se distribue pas ; c'est pourquoi l'exigence de trois nœuds porte sur Cassandra, comme le prévoit "
+    "le sujet pour les projets à dominante colonnes.",
+    "Les vérifications de santé testent simplement l'ouverture des ports : nos premières vérifications lançaient une machine "
+    "Java à chaque test et saturaient le portable.",
+    "Les lots non journalisés ne regroupent que des lignes d'une même partition : ils n'ajoutent aucune coordination entre "
+    "nœuds, ce qui rend le chargement plusieurs fois plus rapide.",
+    "Les écritures confirmées pendant la panne ont été gardées par les autres nœuds sous forme de hints, puis rejouées ; "
+    "le repair a ensuite comparé et resynchronisé les trois copies.",
+    "Pour nos données, les scans sont en ONE car on ne doit jamais refuser un scan, et l'étiquette de Lamport passe par une "
+    "transaction légère, car deux scans simultanés sont dangereux.",
+    "Lamport donne l'ordre causal, pas l'heure : pour mesurer des durées, comme le délai par liaison, nous utilisons l'heure "
+    "de réception au serveur et la médiane.",
+    "Sous forte charge, une transaction légère peut répondre que son résultat est inconnu ; nous relisons alors en SERIAL "
+    "pour savoir si notre mise à jour a été retenue avant de la rejouer.",
+    "La centralité est calculée sans GDS, avec APOC, sur les 1 225 paires d'agences. Les hubs les plus centraux sont "
+    "aussi ceux qui saturent le plus souvent.",
+    "Tous les chiffres présentés viennent de sorties conservées dans le dépôt, et le rapport détaille chaque mesure.",
+]
+for _d, _c in zip(DIAPOS, COMPLEMENTS):
+    _d["note"] = _d["note"] + " " + _c

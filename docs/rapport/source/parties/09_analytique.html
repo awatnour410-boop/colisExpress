@@ -1,0 +1,60 @@
+<h1 id="p9">8. Traitements analytiques et performances (E6, E8)</h1>
+<h2>8.1 Quatre traitements analytiques</h2>
+<h3>A1 — Délai par liaison (map-reduce)</h3>
+<p><i>Map</i> : pour chaque colis, les événements sont triés par horloge de Lamport ; chaque paire de scans consécutifs dans deux
+agences différentes donne un tronçon A → B et sa durée, calculée entre les heures de réception au serveur. <i>Reduce</i> :
+les durées sont regroupées par liaison (moyenne et médiane). Mesuré sur {{a1_colis}} colis en {{a1_duree}} s. Les dix liaisons
+les plus empruntées :</p>
+{{TABLE_A1}}
+<p>La médiane vaut à peu près la durée simulée de la liaison, plus l'attente simulée avant le départ (0 à 2 h) : le
+traitement retrouve bien le paramètre du réseau. La moyenne est tirée vers le haut par les scans transmis en retard ; c'est
+pourquoi nous retenons la médiane.</p>
+<h3>A2 — Taux de livraison en moins de 48 heures</h3>
+<p>Parcours complet de <code>colis_statut</code> ({{a2_colis}} colis, {{a2_duree}} s) :
+<b>{{a2_taux_livres}} %</b> des {{a2_livres}} colis livrés l'ont été en moins de 48 h après leur dépôt. Rapporté aux
+{{a2_eligibles}} colis déposés au moins 48 h avant la date de référence, qui ont tous eu le temps d'arriver, le taux est de
+<b>{{a2_taux_global}} %</b>. La différence vient des colis bloqués et des trajets les plus longs.</p>
+{{TABLE_STATUTS}}
+<h3>A3 — Agences les plus centrales (Cypher + APOC)</h3>
+<p>Sans GDS, nous calculons en Cypher une <b>intermédiarité pondérée</b> : pour chacune des 1 225 paires d'agences,
+<code>apoc.algo.dijkstra</code> donne le plus court chemin en durée ; on compte combien de chemins traversent chaque agence
+(extrémités exclues). La <b>proximité</b> est la durée moyenne pour joindre toutes les autres agences. Le calcul prend
+{{a3_duree}} s.</p>
+{{TABLE_A3}}
+{{FIG_A3}}
+<p>Les hubs des régions de jonction concentrent les plus courts chemins : ce sont eux qu'il faut surveiller pour la saturation
+(Q5, A4) et ceux dont la coupure aurait le plus d'effet sur les itinéraires (réacheminement, §10.3).</p>
+<h3>A4 et Q5 — Saturation des hubs</h3>
+<p>Q5 pour le {{q5_jour}} : moyenne de {{q5_moyenne}} scans de transit par hub. Un hub est saturé au-delà de 1,5 fois cette moyenne.</p>
+{{TABLE_Q5}}
+<p>A4 applique la même règle à chacun des {{a4_jours}} jours de la période :</p>
+{{TABLE_A4}}
+<p>Les hubs qui dépassent souvent le seuil sont ceux que A3 classe comme les plus centraux : la saturation vient de la
+position dans le réseau, pas du hasard de la simulation.</p>
+<h3>Q4 — Colis en souffrance</h3>
+<p>{{q4_total}} colis n'ont pas été scannés depuis plus de 72 h à la date de référence (lecture de 50 partitions en
+{{q4_duree}} s). Ce sont les colis bloqués de la simulation (1,5 % des colis s'arrêtent en route).</p>
+
+<h2>8.2 Temps de réponse des requêtes</h2>
+<p>Mesurés par <code>scripts/collecter_resultats.py</code> sur le jeu complet, sans cache applicatif :</p>
+{{TABLE_TEMPS}}
+
+<h2>8.3 Mesures avant et après index (E8)</h2>
+<h3>Cassandra (TRACING)</h3>
+<p>Question : « quels colis non livrés ont eu leur dernier scan à l'agence {{index_agence}} ? ». Sans table dédiée ni index, la seule
+façon de répondre est <code>ALLOW FILTERING</code> sur <code>colis_statut</code> : chaque nœud parcourt toutes ses partitions. Nous la
+comparons à la même requête avec deux index SAI (<i>Storage-Attached Index</i>, Cassandra 5) sur <code>livre</code> et
+<code>dernier_agence</code>, puis à notre table <code>colis_non_livres</code>, qui ne lit qu'une partition. Traces complètes :
+<code>docs/rapport/resultats/index_traces_*.txt</code>.</p>
+{{TABLE_INDEX_C}}
+<h3>Neo4j (PROFILE)</h3>
+<p>Requête : <code>MATCH (a:Agence {code: 'AG-039'})-[:LIAISON]-(b) RETURN b.code</code>. Sans la contrainte d'unicité, Neo4j
+parcourt toutes les agences (<code>NodeByLabelScan</code> puis filtre) ; avec elle, il utilise l'index
+(<code>NodeUniqueIndexSeek</code>).</p>
+{{TABLE_INDEX_N}}
+{{FIG_INDEX}}
+<p>Dans Cassandra, l'index secondaire évite le parcours de toutes les lignes. Il reste toutefois interrogé sur chaque nœud,
+car ses entrées sont rangées avec les partitions qu'elles indexent (Hassana Daouda, 2026b, §4.3.10). La table dédiée, conçue
+pour la requête, ne lit qu'une partition : c'est la démarche guidée par les requêtes du chapitre 3. Les index SAI ont été
+supprimés après la mesure, car le modèle n'en a pas besoin. Dans Neo4j, avec seulement 50 agences, l'écart en temps est faible,
+mais le nombre d'accès (<i>db hits</i>) montre le changement de plan.</p>
