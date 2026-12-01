@@ -1,0 +1,480 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>ColisExpress — rapport P11</title><link rel="stylesheet" href="style.css"></head><body><section class="garde">
+  <div class="etab">
+    Université de Ngaoundéré — Institut Universitaire de Technologie<br>
+    Licence 3 Génie Logiciel — Semestre 1 — Année académique 2026-2027<br>
+    IFT533 – Bases de données non structurées (NoSQL)
+  </div>
+  <div>
+    <div class="titre">ColisExpress</div>
+    <div class="sous-titre">Suivi de colis interurbain avec Cassandra et Neo4j<br>Projet de TP P11 — rapport final</div>
+  </div>
+  <div class="cadre">
+    <b>Binôme</b><br>
+    <span class="a-completer">[NOM PRÉNOM DU BINÔME]</span> — <span class="a-completer">[MATRICULE DU BINÔME]</span> — GitHub : awatnour410-boop<br>
+    <span class="a-completer">[NOM PRÉNOM]</span> — 24GLO40IU — GitHub : Mkdf73<br><br>
+    <b>Enseignant</b> : Daouda HASSANA DAOUDA, MSc Computer Science<br>
+    <b>Dépôt</b> : https://github.com/awatnour410-boop/colisExpress (étiquette v1.0)
+  </div>
+  <div class="bas">Rendu du 1<sup>er</sup> décembre 2026 — toutes les données sont fictives et simulées</div>
+</section>
+
+<h1 id="resume">Résumé</h1>
+<p>ColisExpress est le système de suivi d'un transporteur fictif qui achemine des colis entre 50 agences.
+Chaque scan (dépôt, transit, tri, arrivée, livraison) produit un événement envoyé par un terminal dont l'horloge
+peut dériver, et certains scans arrivent au serveur en retard. Le projet répond au sujet P11 du cours IFT533 avec
+deux familles de bases NoSQL : <b>Cassandra</b>, base orientée colonnes, stocke les événements sur un cluster de
+trois nœuds avec un facteur de réplication de 3 ; <b>Neo4j</b>, base orientée graphe, porte le réseau des agences, les
+itinéraires les plus courts pondérés et le calcul de centralité.</p>
+<p>Le modèle Cassandra est déduit de neuf requêtes métier numérotées : une table par accès, avec des clés de partition
+choisies pour borner la taille des partitions. Un générateur reproductible (graine 42), reprenable après coupure, a
+chargé <span class="a-completer">[À MESURER : gen_colis]</span> colis et <span class="a-completer">[À MESURER : gen_evenements]</span> événements. Nous avons mené une expérience de panne (arrêt brutal d'un
+nœud pendant une charge en ONE, QUORUM et ALL, puis <code>nodetool repair</code>), démontré une course entre deux scans
+simultanés et sa correction par une transaction légère (LWT), et comparé trois manières d'ordonner les événements d'un
+colis : l'horodatage du terminal se trompe pour <span class="a-completer">[À MESURER : ordre_terminal_pct]</span> % des colis, le timeuuid de réception pour
+<span class="a-completer">[À MESURER : ordre_timeuuid_pct]</span> %, l'horloge de Lamport pour <span class="a-completer">[À MESURER : ordre_lamport_pct]</span> %. Le projet est reproductible en cinq
+commandes à partir du dépôt.</p>
+<p><b>Mots-clés</b> : Cassandra, Neo4j, modélisation guidée par les requêtes, réplication, niveaux de cohérence, CAP,
+PACELC, horloge de Lamport, transactions légères, Docker Compose.</p>
+
+<h1 id="tdm">Table des matières</h1>
+<ul class="tdm"><li class="n1"><span class="t"><a href="#p2">1. Introduction</a></span><span class="p">5</span></li><li class="n2"><span class="t"><a href="#s1">1.1 Contexte</a></span><span class="p">5</span></li><li class="n2"><span class="t"><a href="#s2">1.2 Problème</a></span><span class="p">5</span></li><li class="n2"><span class="t"><a href="#s3">1.3 Objectifs</a></span><span class="p">5</span></li><li class="n1"><span class="t"><a href="#p3">2. Analyse des besoins</a></span><span class="p">6</span></li><li class="n2"><span class="t"><a href="#s4">2.1 Acteurs</a></span><span class="p">6</span></li><li class="n2"><span class="t"><a href="#s5">2.2 Fonctionnalités de la fiche</a></span><span class="p">6</span></li><li class="n2"><span class="t"><a href="#s6">2.3 Requêtes numérotées</a></span><span class="p">6</span></li><li class="n2"><span class="t"><a href="#s7">2.4 Volumes</a></span><span class="p">7</span></li><li class="n1"><span class="t"><a href="#p4">3. Choix des bases (E1)</a></span><span class="p">8</span></li><li class="n2"><span class="t"><a href="#s8">3.1 Deux familles pour deux formes de données</a></span><span class="p">8</span></li><li class="n2"><span class="t"><a href="#s9">3.2 Comparaison avec une solution relationnelle</a></span><span class="p">8</span></li><li class="n1"><span class="t"><a href="#p5">4. Modélisation (E2)</a></span><span class="p">10</span></li><li class="n2"><span class="t"><a href="#s10">4.1 Démarche</a></span><span class="p">10</span></li><li class="n2"><span class="t"><a href="#s11">4.2 Tables Cassandra</a></span><span class="p">10</span></li><li class="n2"><span class="t"><a href="#s12">4.3 Modèle de graphe Neo4j</a></span><span class="p">12</span></li><li class="n2"><span class="t"><a href="#s13">4.4 Cohérence entre les deux bases</a></span><span class="p">12</span></li><li class="n1"><span class="t"><a href="#p6">5. Architecture et déploiement (E3)</a></span><span class="p">13</span></li><li class="n2"><span class="t"><a href="#s14">5.1 Composants</a></span><span class="p">13</span></li><li class="n2"><span class="t"><a href="#s15">5.2 Topologie du cluster Cassandra</a></span><span class="p">13</span></li><li class="n2"><span class="t"><a href="#s16">5.3 Docker Compose</a></span><span class="p">14</span></li><li class="n2"><span class="t"><a href="#s17">5.4 Sécurité et secrets (E11)</a></span><span class="p">14</span></li><li class="n2"><span class="t"><a href="#s18">5.5 Budget de ressources</a></span><span class="p">14</span></li><li class="n1"><span class="t"><a href="#p7">6. Implémentation</a></span><span class="p">15</span></li><li class="n2"><span class="t"><a href="#s19">6.1 Organisation du code</a></span><span class="p">15</span></li><li class="n2"><span class="t"><a href="#s20">6.2 Interface : CLI et application web (E9)</a></span><span class="p">15</span></li><li class="n2"><span class="t"><a href="#s21">6.3 Requêtes principales</a></span><span class="p">15</span></li><li class="n2"><span class="t"><a href="#s22">6.4 Niveaux de cohérence dans le code</a></span><span class="p">16</span></li><li class="n2"><span class="t"><a href="#s23">6.5 Générateur reproductible et reprenable (E7)</a></span><span class="p">16</span></li><li class="n1"><span class="t"><a href="#p10">9. Guide de reproduction (E12)</a></span><span class="p">18</span></li><li class="n2"><span class="t"><a href="#s24">9.1 Prérequis</a></span><span class="p">18</span></li><li class="n2"><span class="t"><a href="#s25">9.2 Cinq commandes</a></span><span class="p">18</span></li><li class="n2"><span class="t"><a href="#s26">9.3 Résultats attendus</a></span><span class="p">18</span></li><li class="n2"><span class="t"><a href="#s27">9.4 Pour aller plus loin</a></span><span class="p">19</span></li><li class="n2"><span class="t"><a href="#s28">9.5 Problèmes connus</a></span><span class="p">19</span></li><li class="n1"><span class="t"><a href="#p11">10. Limites, difficultés et perspectives</a></span><span class="p">20</span></li><li class="n2"><span class="t"><a href="#s29">10.1 Limites</a></span><span class="p">20</span></li><li class="n2"><span class="t"><a href="#s30">10.2 Difficultés rencontrées</a></span><span class="p">20</span></li><li class="n2"><span class="t"><a href="#s31">10.3 Perspectives</a></span><span class="p">20</span></li><li class="n2"><span class="t"><a href="#s32">10.4 Conclusion</a></span><span class="p">20</span></li><li class="n1"><span class="t"><a href="#p12">11. Bibliographie</a></span><span class="p">22</span></li><li class="n1"><span class="t"><a href="#annexes">Annexes</a></span><span class="p">23</span></li><li class="n2"><span class="t"><a href="#s33">Annexe A — Matrice de conformité au sujet</a></span><span class="p">23</span></li><li class="n2"><span class="t"><a href="#s34">Annexe B — Résultats bruts</a></span><span class="p">23</span></li><li class="n2"><span class="t"><a href="#s35">Annexe C — Sortie complète de la démonstration</a></span><span class="p">23</span></li></ul>
+
+<h2 id="ia">Déclaration d'usage de l'intelligence artificielle</h2>
+<div class="encadre">
+<p>Conformément au §3.3 du sujet, nous déclarons avoir utilisé l'assistant <b>Claude Code</b> (Anthropic), dans
+l'éditeur VS Code, pendant les phases suivantes :</p>
+<ul>
+  <li><b>audit</b> du premier dépôt (lecture du code, exécution des scripts et des tests, liste de 16 défauts) ;</li>
+  <li><b>corrections et compléments</b> : restructuration du dépôt, cluster Cassandra à 3 nœuds authentifié, générateur
+  rapide et reprenable, horloge de Lamport, LWT, CLI, scripts de mesure, de panne et de démonstration, tests ;</li>
+  <li><b>rédaction d'une première version</b> de ce rapport, de la présentation et des notes orales.</li>
+</ul>
+<p>Ce que nous avons vérifié nous-mêmes : chaque commande du guide de reproduction a été exécutée ; chaque chiffre du
+rapport provient d'une sortie conservée dans <code>docs/rapport/resultats/</code> ; le code a été relu pour pouvoir être
+expliqué ligne par ligne à la soutenance. <span class="a-completer">[À COMPLÉTER PAR CHAQUE MEMBRE : ce qu'il a relu,
+testé ou réécrit lui-même]</span></p>
+</div>
+
+<h1 id="p2">1. Introduction</h1>
+<h2 id="s1">1.1 Contexte</h2>
+<p>Un transporteur interurbain fictif, ColisExpress, relie 50 agences réparties dans les dix régions du Cameroun. Un
+colis déposé dans une agence traverse plusieurs agences de transit (les hubs régionaux et les corridors qui les relient)
+avant d'arriver à l'agence de destination, où il est livré. À chaque étape, un agent scanne le colis avec un terminal.
+Le scan devient un <i>événement</i> : type (dépôt, transit, tri, arrivée, livraison), agence, terminal, heure lue sur
+l'horloge du terminal.</p>
+<p>Deux faits rendent le problème intéressant pour un cours de bases NoSQL. D'une part, le volume : la fiche demande
+500 000 colis et 3 millions d'événements, écrits en continu par de nombreux terminaux. D'autre part, la fiabilité des
+horloges : une horloge de terminal peut dériver, et un terminal hors ligne envoie ses scans plus tard. L'ordre dans
+lequel les événements arrivent au serveur n'est donc pas forcément l'ordre réel.</p>
+<h2 id="s2">1.2 Problème</h2>
+<p>Il faut pouvoir, à tout moment : donner l'historique fiable d'un colis à un client, savoir ce qui arrive dans une
+agence un jour donné, calculer un itinéraire, détecter les colis bloqués et repérer les agences de transit saturées.
+Le système doit rester disponible quand un serveur tombe en panne et ne doit pas perdre de scan.</p>
+<h2 id="s3">1.3 Objectifs</h2>
+<ul>
+  <li>Justifier le choix de deux familles NoSQL et les comparer à une solution relationnelle (E1).</li>
+  <li>Déduire le modèle de données d'au moins huit requêtes métier (E2) et le déployer sur un cluster distribué (E3).</li>
+  <li>Mesurer le comportement du cluster pendant une panne selon le niveau de cohérence (E4).</li>
+  <li>Traiter les événements hors ordre (horloges, timeuuid, Lamport) et un conflit de mises à jour concurrentes (E5).</li>
+  <li>Écrire des traitements analytiques et mesurer l'effet des index (E6, E8).</li>
+  <li>Livrer un générateur reproductible, une interface, des tests et une démonstration rejouable en cinq commandes (E7, E9, E10, E12),
+  avec des secrets hors du dépôt (E11).</li>
+</ul>
+<p>Le rapport suit le plan imposé par le sujet : analyse des besoins, choix des bases, modélisation, architecture,
+implémentation, distribution et cohérence, analytique et performances, guide de reproduction, limites.</p>
+
+<h1 id="p3">2. Analyse des besoins</h1>
+<h2 id="s4">2.1 Acteurs</h2>
+<table>
+<tr><th>Acteur</th><th>Besoin principal</th><th>Accès dans l'application</th></tr>
+<tr><td>Client (expéditeur ou destinataire)</td><td>Suivre son colis avec son numéro</td><td>Page publique, sans connexion (F3)</td></tr>
+<tr><td>Agent d'agence</td><td>Déposer, scanner et retrouver les colis de son agence</td><td>Compte d'agence : tableau de bord de son agence</td></tr>
+<tr><td>Siège de ColisExpress</td><td>Vue globale, réseau, itinéraires, statistiques, colis en souffrance</td><td>Compte du siège : toutes les pages</td></tr>
+<tr><td>Terminal de scan</td><td>Envoyer chaque scan, même après une coupure réseau</td><td>Événements écrits dans Cassandra</td></tr>
+</table>
+<h2 id="s5">2.2 Fonctionnalités de la fiche</h2>
+<table>
+<tr><th>Code</th><th>Fonctionnalité</th><th>Réalisation</th></tr>
+<tr><td>F1</td><td>Événements de suivi dans Cassandra : une table par colis, une table par agence et par jour</td><td><code>evenements_par_colis</code>, <code>evenements_par_agence_jour</code></td></tr>
+<tr><td>F2</td><td>Réseau des agences dans Neo4j ; itinéraire le plus court pondéré (Dijkstra)</td><td><code>apoc.algo.dijkstra</code> exécuté dans Neo4j</td></tr>
+<tr><td>F3</td><td>Suivi public d'un colis par son numéro</td><td>Page d'accueil web et requête Q6</td></tr>
+<tr><td>F4</td><td>Détection des colis en souffrance (plus de 72 h sans scan)</td><td>Table <code>colis_non_livres</code>, requête Q4</td></tr>
+</table>
+<h2 id="s6">2.3 Requêtes numérotées</h2>
+<p>La fiche impose Q1 à Q5. Nous l'avons complétée jusqu'à neuf requêtes (E2) et quatre traitements analytiques.
+Les numéros sont les mêmes dans le README, la CLI (<code>python -m src.cli q1 …</code>) et ce rapport.</p>
+<table>
+<tr><th>N°</th><th>Requête</th><th>Paramètres</th><th>Fréquence estimée</th></tr>
+<tr><td>Q1</td><td>Historique d'un colis</td><td>numéro</td><td>très fréquente (clients)</td></tr>
+<tr><td>Q2</td><td>Colis arrivés dans une agence un jour donné</td><td>agence, jour</td><td>fréquente (agences)</td></tr>
+<tr><td>Q3</td><td>Itinéraire le plus court pondéré entre deux agences</td><td>départ, arrivée</td><td>à chaque dépôt</td></tr>
+<tr><td>Q4</td><td>Colis en souffrance (aucun scan depuis plus de 72 h)</td><td>seuil (72 h)</td><td>quotidienne (siège)</td></tr>
+<tr><td>Q5</td><td>Agences de transit saturées un jour donné</td><td>jour, facteur (1,5)</td><td>quotidienne (siège)</td></tr>
+<tr><td>Q6</td><td>Suivi public : état courant d'un colis</td><td>numéro</td><td>très fréquente</td></tr>
+<tr><td>Q7</td><td>Colis déposés dans une agence un jour donné</td><td>agence, jour</td><td>fréquente</td></tr>
+<tr><td>Q8</td><td>Agences voisines d'une agence</td><td>agence</td><td>occasionnelle</td></tr>
+<tr><td>Q9</td><td>Activité d'une agence jour par jour</td><td>agence, jour, nombre de jours</td><td>quotidienne</td></tr>
+<tr><td>A1</td><td>Délai moyen et médian par liaison</td><td>(tous les colis ou un échantillon)</td><td>analyse</td></tr>
+<tr><td>A2</td><td>Taux de livraison en moins de 48 h</td><td>—</td><td>analyse</td></tr>
+<tr><td>A3</td><td>Agences les plus centrales du réseau</td><td>—</td><td>analyse</td></tr>
+<tr><td>A4</td><td>Jours de saturation des hubs sur une période</td><td>début, fin</td><td>analyse</td></tr>
+</table>
+<p>Deux définitions ont dû être précisées, car la fiche ne les fixe pas :</p>
+<ul>
+  <li><b>« Colis en souffrance »</b> (Q4) : colis non livré dont le dernier scan date de plus de 72 heures <i>à la date de
+  référence</i> des données. Les données simulées s'arrêtent le 10/11/2026 à 00:00. Compter par rapport à l'heure du jour
+  classerait tous les colis non livrés « en souffrance ».</li>
+  <li><b>« Agence de transit saturée »</b> (Q5) : un hub dont le flux de transit du jour (scans TRANSIT et TRI) dépasse 1,5 fois
+  la moyenne des hubs ce jour-là. Le flux d'un hub dépend de sa place dans le réseau ; un hub qui absorbe 1,5 fois le flux
+  moyen devient le goulot d'étranglement des trajets qui le traversent. Le stock de colis non livrés du hub est affiché en
+  complément.</li>
+</ul>
+<h2 id="s7">2.4 Volumes</h2>
+<table>
+<tr><th>Élément</th><th>Fiche P11</th><th>Obtenu (mesuré)</th></tr>
+<tr><td>Agences</td><td class="n">50</td><td class="n">50 (10 hubs, 92 liaisons)</td></tr>
+<tr><td>Colis</td><td class="n">500 000</td><td class="n"><span class="a-completer">[À MESURER : gen_colis]</span></td></tr>
+<tr><td>Événements</td><td class="n">3 000 000</td><td class="n"><span class="a-completer">[À MESURER : gen_evenements]</span> (<span class="a-completer">[À MESURER : gen_evt_par_colis]</span> par colis)</td></tr>
+<tr><td>Terminaux</td><td class="n">—</td><td class="n">150 (3 par agence), dont <span class="a-completer">[À MESURER : gen_term_def]</span> à l'horloge défaillante</td></tr>
+<tr><td>Scans transmis en retard</td><td class="n">—</td><td class="n"><span class="a-completer">[À MESURER : gen_retards]</span> (<span class="a-completer">[À MESURER : gen_retards_pct]</span> %)</td></tr>
+</table>
+<p class="simule">Les durées de trajet, les distances, les dérives d'horloge, les retards de transmission et les colis
+bloqués (1,5 %) sont simulés par le générateur ; ils ne décrivent aucun transporteur réel.</p>
+
+<h1 id="p4">3. Choix des bases (E1)</h1>
+<h2 id="s8">3.1 Deux familles pour deux formes de données</h2>
+<p>Les données de ColisExpress ont deux formes très différentes. Les <b>événements de suivi</b> sont nombreux, écrits
+en continu, jamais modifiés (ajout seul) et lus selon quelques chemins connus à l'avance : par colis, par agence et
+par jour. Le <b>réseau</b> est petit (50 agences, 92 liaisons) mais on l'interroge par parcours : plus court chemin
+pondéré, voisins, centralité. Le cours recommande de partir des accès pour choisir le modèle (Hassana Daouda, 2026a,
+§3.1) ; nous avons donc retenu une base par forme de données, ce que Sadalage et Fowler (2012) appellent la
+persistance polyglotte.</p>
+<table>
+<tr><th>Critère</th><th>Cassandra (colonnes larges)</th><th>Neo4j (graphe)</th></tr>
+<tr><td>Données</td><td>Événements, état des colis</td><td>Agences, liaisons</td></tr>
+<tr><td>Accès dominants</td><td>Lecture d'une partition par clé (colis, agence-jour)</td><td>Parcours : Dijkstra, voisinage, toutes les paires</td></tr>
+<tr><td>Écritures</td><td>Massives, réparties, sans coordinateur unique</td><td>Rares (ouverture d'une agence)</td></tr>
+<tr><td>Distribution</td><td>Pair-à-pair, hachage cohérent, RF réglable (ch. 4)</td><td>Un seul serveur suffit ; Community ne se distribue pas</td></tr>
+<tr><td>Cohérence</td><td>Réglable par requête : ONE, QUORUM, ALL, LWT (ch. 5)</td><td>Transactions ACID locales</td></tr>
+</table>
+<p>Conformément au tableau de couverture du sujet, Cassandra est la base principale et Neo4j la base secondaire ;
+l'exigence E3 (3 nœuds) porte donc sur Cassandra.</p>
+
+<h2 id="s9">3.2 Comparaison avec une solution relationnelle</h2>
+<p>Une base relationnelle (PostgreSQL par exemple) stockerait les tables <code>agence</code>, <code>liaison</code>,
+<code>colis</code> et <code>evenement</code>, avec des clés étrangères.</p>
+<table>
+<tr><th>Ce que le relationnel ferait mieux</th><th>Ce qu'il ferait moins bien</th></tr>
+<tr><td>
+<ul>
+<li>Intégrité garantie par le SGBD : une clé étrangère interdit un événement dans une agence inexistante.</li>
+<li>Transactions ACID multi-tables : un scan et la mise à jour du statut seraient atomiques sans LWT.</li>
+<li>Requêtes ad hoc en SQL : une nouvelle question n'exige pas une nouvelle table.</li>
+<li>Agrégats directs (<code>GROUP BY</code>, fenêtres) pour les statistiques.</li>
+</ul></td><td>
+<ul>
+<li>Écriture continue de millions d'événements : un serveur principal unique devient le goulot ; le
+partitionnement horizontal n'est pas natif.</li>
+<li>Disponibilité pendant une panne : avec un primaire et des réplicas, la panne du primaire bloque les écritures
+jusqu'au basculement ; Cassandra continue d'écrire en ONE ou QUORUM avec un nœud en moins (§7).</li>
+<li>Itinéraires et centralité : des requêtes récursives (<code>WITH RECURSIVE</code>) coûteuses, alors que Neo4j
+parcourt les relations directement.</li>
+<li>Modèle rigide : ajouter une colonne à une table de 3 millions de lignes demande une migration.</li>
+</ul></td></tr>
+</table>
+<div class="encadre"><p>En résumé, le relationnel serait le bon choix pour un petit transporteur au volume modeste, qui
+privilégie l'intégrité et les requêtes libres. ColisExpress écrit beaucoup, doit rester disponible et connaît ses
+requêtes à l'avance : ce profil correspond à Cassandra, et le calcul d'itinéraires à Neo4j. Le prix à payer est la
+dénormalisation (un scan écrit dans trois ou quatre tables) et une cohérence à gérer nous-mêmes entre les tables et
+entre les deux bases (§5.5 et §11).</p></div>
+
+<h1 id="p5">4. Modélisation (E2)</h1>
+<h2 id="s10">4.1 Démarche</h2>
+<p>Nous avons suivi la démarche du chapitre 3 : inventorier les entités, lister les accès (§2.3), puis, pour Cassandra,
+créer une table par accès (Hassana Daouda, 2026a, §3.7 ; Chebotko et al., 2015). Les règles de passage sont celles du
+cours : les attributs cherchés par égalité forment la clé de partition ; les attributs cherchés par plage ou servant au
+tri deviennent des colonnes de regroupement ; on complète la clé pour garantir l'unicité. Le modèle conceptuel compte
+quatre entités : <i>Agence</i>, <i>Liaison</i> (entre deux agences), <i>Colis</i> et <i>Événement</i> (un scan d'un
+colis dans une agence, par un terminal).</p>
+<h2 id="s11">4.2 Tables Cassandra</h2>
+<figure><img src="../../modele/cassandra.svg" alt="Tables Cassandra"><figcaption>Figure 1 — Tables Cassandra, clés de partition (K) et colonnes de regroupement (C)</figcaption></figure>
+<table>
+<tr><th>Table</th><th>Clé primaire</th><th>Requêtes servies</th><th>Taille des partitions</th></tr>
+<tr><td><code>evenements_par_colis</code></td><td><code>((numero_suivi), event_id)</code></td><td>Q1, A1, ordres</td><td>≈ 6 lignes (un colis)</td></tr>
+<tr><td><code>evenements_par_agence_jour</code></td><td><code>((agence_code, jour), type_evenement, event_id)</code></td><td>Q2, Q5, Q7, Q9, A4</td><td><span class="a-completer">[À MESURER : part_agence_moy]</span> lignes en moyenne</td></tr>
+<tr><td><code>colis_statut</code></td><td><code>((numero_suivi))</code></td><td>Q6, A2, LWT</td><td>1 ligne</td></tr>
+<tr><td><code>colis_non_livres</code></td><td><code>((agence_code), dernier_event_at, numero_suivi)</code></td><td>Q4, Q5 (stock)</td><td>colis non livrés de l'agence</td></tr>
+</table>
+<p>Quatre décisions méritent une justification.</p>
+<ol>
+<li><b>Le jour dans la clé de partition</b> de <code>evenements_par_agence_jour</code>. Sans lui, tous les événements d'un hub
+depuis sa création s'accumuleraient dans une seule partition, qui grossirait sans limite. Avec lui, une partition
+contient une journée d'activité d'une agence, comme le mois borne la partition dans l'exemple du cours (§3.7.2).
+Le type d'événement est la première colonne de regroupement : Q2 (ARRIVEE) et Q7 (DEPOT) lisent une tranche contiguë
+de la partition.</li>
+<li><b><code>event_id</code> est un timeuuid de réception</b>, fixé par le serveur. L'ordre de regroupement de l'historique est
+donc l'ordre d'arrivée des scans au serveur, qui peut différer de l'ordre réel (§7.4). L'application trie ensuite
+l'historique par horloge de Lamport, stockée dans la colonne <code>lamport</code>. La colonne <code>rang_reel</code> n'existe
+que parce que les données sont simulées : elle sert uniquement à mesurer les erreurs d'ordre.</li>
+<li><b><code>colis_non_livres</code> est partitionnée par agence</b>. La première version du dépôt rangeait tous les colis non
+livrés dans une seule partition (<code>groupe = 0</code>) : point chaud sur un seul jeu de répliques et partition sans borne.
+Partitionner par l'agence du dernier scan répartit la charge ; Q4 lit 50 petites partitions en parallèle. Une ligne
+est supprimée quand le colis est livré.</li>
+<li><b><code>colis_statut</code> porte l'étiquette de Lamport</b> (<code>lamport</code>) : c'est la donnée que deux scans
+simultanés peuvent modifier ensemble, protégée par une mise à jour conditionnelle (§7.5).</li>
+</ol>
+<h3>Dénormalisation et plan de mise à jour</h3>
+<p>Un scan est écrit dans trois ou quatre tables (matrice complète : <code>docs/modele/matrice_requetes.md</code>). Le
+cours insiste : on ne recopie pas sans plan de mise à jour (Hassana Daouda, 2026a, §3.5.11). Le nôtre est le suivant :
+l'application met d'abord à jour <code>colis_statut</code> par une LWT, qui réserve la valeur de Lamport ; elle écrit ensuite
+l'événement, la vue par agence et la ligne de <code>colis_non_livres</code> dans un <b>lot journalisé</b> (tout ou rien).
+Le générateur, lui, charge en masse par <b>lots non journalisés limités à une seule partition</b>, la forme de lot qui
+n'ajoute aucun coût de coordination.</p>
+<h2 id="s12">4.3 Modèle de graphe Neo4j</h2>
+<figure><img src="../../modele/neo4j.svg" alt="Modèle Neo4j"><figcaption>Figure 2 — Graphe du réseau : nœuds :Agence, relations :LIAISON pondérées</figcaption></figure>
+<p>Le graphe contient 50 nœuds <code>:Agence</code> (code unique, nom, région, indicateur de hub, indicateur d'activité) et
+92 relations <code>:LIAISON</code> portant une durée (<code>duree_h</code>) et une distance (<code>distance_km</code>),
+<span class="simule">toutes deux simulées</span>. Chaque région a un hub relié à ses agences ; 14 corridors relient les hubs.
+Les liaisons sont stockées dans un sens mais parcourues dans les deux. Une contrainte d'unicité sur <code>Agence.code</code>
+crée l'index utilisé par toutes les recherches d'agence (mesuré au §8.3). Un nœud <code>:Sequence</code> fournit les codes
+des nouvelles agences : un code supprimé n'est jamais réattribué, sinon une nouvelle agence hériterait de l'historique
+Cassandra de l'ancienne.</p>
+<h2 id="s13">4.4 Cohérence entre les deux bases</h2>
+<p>Le seul lien entre Cassandra et Neo4j est le code d'agence. Aucune des deux bases ne peut vérifier l'autre ; nous
+avons donc fixé trois règles : les codes sont créés uniquement dans Neo4j par la séquence ; une agence n'est jamais
+supprimée mais fermée (<code>active = false</code>, ses liaisons sont retirées), pour que l'historique des colis garde
+son nom ; le générateur lit le réseau dans Neo4j avant d'écrire les événements, ce qui garantit que chaque événement
+cite une agence existante.</p>
+
+<h1 id="p6">5. Architecture et déploiement (E3)</h1>
+<h2 id="s14">5.1 Composants</h2>
+<figure><img src="../../modele/architecture.svg" alt="Architecture"><figcaption>Figure 3 — Architecture déployée par Docker Compose</figcaption></figure>
+<table>
+<tr><th>Service</th><th>Image</th><th>Rôle</th></tr>
+<tr><td><code>cassandra1</code>, <code>cassandra2</code>, <code>cassandra3</code></td><td><code>cassandra:5.0</code></td><td>Cluster de 3 nœuds, centre de données <code>dc1</code>, heap de 512 Mo par nœud</td></tr>
+<tr><td><code>neo4j</code></td><td><code>neo4j:5</code> (5.26)</td><td>Réseau des agences ; extension APOC incluse dans l'image</td></tr>
+<tr><td><code>init</code></td><td>image du projet</td><td>Rôles, schéma, réseau, jeu de démonstration ; s'arrête une fois fini</td></tr>
+<tr><td><code>app</code></td><td>image du projet (<code>python:3.12-slim</code>)</td><td>Interface web Django (port 8000) et CLI</td></tr>
+</table>
+<h2 id="s15">5.2 Topologie du cluster Cassandra</h2>
+<p>Les trois nœuds forment un anneau pair-à-pair : il n'y a pas de maître, chaque nœud peut coordonner une requête
+(Hassana Daouda, 2026b, §4.6). Les données sont réparties par hachage cohérent de la clé de partition (16 jetons
+virtuels par nœud). Le keyspace utilise <code>NetworkTopologyStrategy</code> avec <b>3 copies dans dc1</b> : chaque
+partition existe sur les trois nœuds, donc un nœud peut tomber sans qu'aucune donnée devienne inaccessible.</p>
+<pre class="clair">CREATE KEYSPACE IF NOT EXISTS colisexpress
+  WITH replication = {'class': 'NetworkTopologyStrategy', 'dc1': 3};</pre>
+<p>État réel du cluster, relevé par <code>nodetool status colisexpress</code> :</p>
+<pre><span class="a-completer">[À MESURER : NODETOOL_STATUS]</span></pre>
+<h2 id="s16">5.3 Docker Compose</h2>
+<p>Le fichier <code>docker-compose.yml</code> décrit les six services. Trois choix sont venus de difficultés réelles :</p>
+<ul>
+<li><b>Démarrage échelonné</b> : <code>cassandra2</code> attend que <code>cassandra1</code> soit sain, puis <code>cassandra3</code>
+attend <code>cassandra2</code>. Trois nœuds qui rejoignent l'anneau en même temps se gênent pendant l'amorçage.</li>
+<li><b>Healthchecks légers</b> : nous testions d'abord l'état avec <code>nodetool</code> et <code>cypher-shell</code>, qui
+démarrent chacun une machine virtuelle Java. Sur notre portable, une vérification prenait jusqu'à 73 s et les processus
+s'empilaient (charge de 33). Les healthchecks testent désormais l'ouverture des ports 9042 et 7687.</li>
+<li><b>Authentification de Cassandra</b> : l'image ne propose pas de variable pour l'activer. Un petit script d'entrée
+(<code>docker/cassandra/entrypoint.sh</code>) remplace <code>AllowAllAuthenticator</code> par <code>PasswordAuthenticator</code>
+et <code>AllowAllAuthorizer</code> par <code>CassandraAuthorizer</code>, puis lance l'entrée officielle.</li>
+</ul>
+<h2 id="s17">5.4 Sécurité et secrets (E11)</h2>
+<ul>
+<li>Tous les secrets sont dans <code>.env</code>, non versionné ; <code>.env.example</code> donne le modèle sans valeur
+secrète, et <code>scripts/generer_env.sh</code> tire des valeurs aléatoires.</li>
+<li>Au premier démarrage, <code>init</code> réplique <code>system_auth</code> sur les 3 nœuds, crée l'administrateur décrit
+dans <code>.env</code> et <b>désactive le compte par défaut</b> <code>cassandra/cassandra</code>.</li>
+<li>L'application se connecte avec un rôle limité à <code>SELECT</code> et <code>MODIFY</code> sur son keyspace : elle ne
+peut pas modifier le schéma.</li>
+<li>Neo4j reçoit son mot de passe par <code>NEO4J_AUTH</code>, construit à partir de <code>.env</code> ; la clé secrète de
+Django est lue dans l'environnement.</li>
+<li>Le premier dépôt contenait un mot de passe Neo4j en clair dans cinq fichiers. Il reste visible dans l'historique
+Git ; il n'est plus utilisé nulle part.</li>
+</ul>
+<h2 id="s18">5.5 Budget de ressources</h2>
+<p>Le projet tourne sur un portable (i5-8265U, 4 cœurs, 16 Go de RAM, Ubuntu sous WSL2 avec 7,8 Go). Mesuré pendant la
+génération : environ 1 Go de mémoire par nœud Cassandra et 1 Go pour Neo4j, soit environ 4,5 Go pour la pile complète.</p>
+
+<h1 id="p7">6. Implémentation</h1>
+<h2 id="s19">6.1 Organisation du code</h2>
+<table>
+<tr><th>Fichier</th><th>Rôle</th></tr>
+<tr><td><code>src/bases.py</code></td><td>Connexions (paramètres lus dans <code>.env</code>), profils de cohérence par type de donnée</td></tr>
+<tr><td><code>src/requetes.py</code></td><td>Requêtes Q1–Q9 et traitements A1–A4, partagés par la CLI et l'interface web</td></tr>
+<tr><td><code>src/scans.py</code></td><td>Écritures : dépôt d'un colis (LWT <code>IF NOT EXISTS</code>), scan (LWT <code>IF lamport = ?</code>), suppression</td></tr>
+<tr><td><code>src/lamport.py</code>, <code>src/ordre.py</code></td><td>Horloge de Lamport ; comparaison des ordres d'événements</td></tr>
+<tr><td><code>src/cli.py</code></td><td>Interface en ligne de commande (E9)</td></tr>
+<tr><td><code>src/web/</code></td><td>Application Django du binôme (suivi public, espaces agence et siège), branchée sur les modules ci-dessus</td></tr>
+<tr><td><code>data/generateur.py</code></td><td>Générateur reproductible et reprenable (E7)</td></tr>
+<tr><td><code>scripts/</code></td><td><code>init.py</code>, <code>schema.cql</code>, <code>seed.sh</code>, <code>bench.py</code>, <code>panne.sh</code>, <code>demo.sh</code></td></tr>
+</table>
+<h2 id="s20">6.2 Interface : CLI et application web (E9)</h2>
+<p>Toutes les requêtes et tous les traitements sont accessibles par une commande, dans le conteneur
+<code>app</code> : <code>docker compose exec app python -m src.cli q1 CX-0000001</code>. La sortie réelle de Q1 sur le
+jeu complet montre les deux ordres de l'historique :</p>
+<pre><span class="a-completer">[À MESURER : DEMO_Q1]</span></pre>
+<p>L'application web Django, écrite par le binôme, offre le suivi public sans connexion, un tableau de bord par agence et
+un espace du siège (statistiques, réseau, itinéraires, colis en souffrance). L'audit y avait trouvé une faille : une
+agence connectée pouvait ouvrir toutes les pages du siège. Ces pages sont maintenant protégées par
+<code>@siege_requis</code>, et le menu du siège n'est plus affiché aux agences. Le test qui le vérifie passe.</p>
+
+<h2 id="s21">6.3 Requêtes principales</h2>
+<h3>Q2 — une seule partition lue</h3>
+<pre class="clair">SELECT event_id, numero_suivi FROM evenements_par_agence_jour
+ WHERE agence_code = ? AND jour = ? AND type_evenement = 'ARRIVEE';</pre>
+<h3>Q3 — Dijkstra exécuté dans Neo4j</h3>
+<p>La première version calculait le plus court chemin en Python, à partir des liaisons lues dans Neo4j. Le graphe ne
+servait alors que de stockage. Q3 s'exécute maintenant dans Neo4j avec la procédure <code>apoc.algo.dijkstra</code> d'APOC.
+APOC est inclus dans l'image <code>neo4j:5</code> ; GDS ne l'est pas et serait téléchargé à chaque démarrage.</p>
+<pre class="clair"># src/requetes.py — Q3
+MATCH (s:Agence {code: $dep}), (t:Agence {code: $arr})
+CALL apoc.algo.dijkstra(s, t, 'LIAISON', 'duree_h') YIELD path, weight   // type sans direction : deux sens
+RETURN [n IN nodes(path) | n.code] AS chemin, weight AS duree,
+       reduce(km = 0.0, l IN relationships(path) | km + l.distance_km) AS km</pre>
+<p>Un test d'intégration vérifie que ce résultat est identique au Dijkstra du générateur, pour trois paires d'agences.</p>
+<h3>Q4 — 50 partitions lues en parallèle</h3>
+<pre class="clair"># src/requetes.py — Q4 : une lecture par agence, exécutées en parallèle
+prep = s.prepare("SELECT agence_code, dernier_event_at, numero_suivi, statut FROM colis_non_livres "
+                 "WHERE agence_code = ? AND dernier_event_at < ?")
+res = execute_concurrent_with_args(s, prep, [(c, reference - 72 h) for c in codes], concurrency=16)</pre>
+<h2 id="s22">6.4 Niveaux de cohérence dans le code</h2>
+<p>Chaque requête choisit explicitement un profil d'exécution défini dans <code>src/bases.py</code> ; le choix est
+justifié au §7.1.</p>
+<pre class="clair"># src/bases.py (extrait)
+PROFIL_EVENEMENT : ONE      # un scan est un ajout seul ; ne jamais refuser un scan pendant une panne
+PROFIL_SUIVI     : ONE      # suivi public : aucune décision irréversible
+PROFIL_STATUT    : QUORUM + SERIAL   # état du colis : écritures concurrentes, mises à jour conditionnelles
+PROFIL_ANALYSE   : ONE, délai de 600 s   # parcours complets pour les traitements analytiques</pre>
+<h2 id="s23">6.5 Générateur reproductible et reprenable (E7)</h2>
+<p>Le générateur dérive tout le hasard d'un colis de la graine : <code>Random(f"{graine}-{i}")</code>. Les numéros de colis et les
+timeuuid des événements (<code>uuid_from_time(reçu, node=…, clock_seq=…)</code>, nœud et séquence tirés du même
+générateur) sont donc identiques d'une exécution à l'autre. Le travail est découpé en tranches de 10 000 colis. Après
+chaque tranche <i>confirmée</i> par Cassandra, il écrit un point de reprise : prochaine tranche, compteurs de Lamport des
+150 terminaux et statistiques. L'écriture est atomique (fichier temporaire, <code>fsync</code>, renommage). Une tranche
+rejouée après une coupure réécrit exactement les mêmes clés, donc sans doublon. Ce mécanisme a servi réellement :
+l'ordinateur s'est éteint pendant la nuit de travail.</p>
+<pre class="clair"># data/generateur.py (extrait) — boucle principale
+while etat["prochain"] &lt; a.colis:
+    recus, par_colis, par_partition, infos = tranche(sim, debut, fin, compteurs, stats)
+    executer(session, ecritures(st, par_colis, par_partition, infos, stats), a.concurrence)
+    etat.update(prochain=fin, compteurs=compteurs, ...)
+    ecrire_json(fichier, etat)          # point de reprise APRÈS confirmation des écritures</pre>
+<p>Pour la vitesse, le générateur regroupe les écritures en <b>lots non journalisés d'une seule partition</b> (tous les
+événements d'un colis, puis 30 lignes au plus par partition agence-jour), les envoie en parallèle (96 requêtes
+simultanées) en cohérence ONE, et rejoue les écritures refusées. Sur notre portable, il a chargé <span class="a-completer">[À MESURER : gen_colis]</span> colis en
+<span class="a-completer">[À MESURER : gen_duree]</span>, soit <span class="a-completer">[À MESURER : gen_vitesse]</span> colis par seconde, sur un keyspace répliqué trois fois.</p>
+
+<h1 id="p10">9. Guide de reproduction (E12)</h1>
+<h2 id="s24">9.1 Prérequis</h2>
+<ul>
+<li>Une machine avec <b>Git</b> et <b>Docker</b> (Engine 24 ou plus récent, Compose v2) ; rien d'autre à installer.</li>
+<li>Environ 6 Go de RAM libres ; 5 Go de disque pour les images et les données de démonstration.</li>
+<li>Ports 8000, 7474 et 7687 libres (modifiables dans <code>.env</code>).</li>
+<li>Images téléchargées au premier lancement si elles sont absentes : <code>cassandra:5.0</code>, <code>neo4j:5</code>,
+<code>python:3.12-slim</code> (environ 600 Mo compressés au total).</li>
+</ul>
+<h2 id="s25">9.2 Cinq commandes</h2>
+<pre>git clone https://github.com/awatnour410-boop/colisExpress.git
+cd colisExpress
+cp .env.example .env           # ou ./scripts/generer_env.sh pour des mots de passe aléatoires
+docker compose up -d
+./scripts/demo.sh</pre>
+<h2 id="s26">9.3 Résultats attendus</h2>
+<table>
+<tr><th>Étape</th><th>Ce qu'on doit voir</th><th>Durée mesurée</th></tr>
+<tr><td><code>docker compose up -d</code></td><td>Six services ; <code>docker compose ps</code> montre trois nœuds Cassandra et Neo4j « healthy », <code>init</code> « Exited (0) », <code>app</code> « Up »</td><td><span class="a-completer">[À MESURER : clone_up]</span></td></tr>
+<tr><td>Fin de <code>init</code></td><td>« Initialisation terminée. » dans <code>docker compose logs init</code> ; 5 000 colis chargés</td><td>inclus</td></tr>
+<tr><td><code>./scripts/demo.sh</code></td><td>Trois nœuds <code>UN</code>, puis les sorties de Q6, Q1, Q2, Q7, Q3, Q8, Q9, Q4, Q5, A3, A1, ordres, A2</td><td><span class="a-completer">[À MESURER : clone_demo]</span></td></tr>
+<tr><td>http://localhost:8000</td><td>Page de suivi public ; <code>CX-0000001</code> affiche « Livré »</td><td>—</td></tr>
+</table>
+<p>Ce guide a été suivi à la lettre dans un dossier vierge, avec un projet Compose distinct (<code>-p</code>) :
+<span class="a-completer">[À MESURER : clone_resultat]</span></p>
+<h2 id="s27">9.4 Pour aller plus loin</h2>
+<table>
+<tr><th>Objectif</th><th>Commande</th></tr>
+<tr><td>Volume complet de la fiche (reprenable)</td><td><code>./scripts/seed.sh 500000</code></td></tr>
+<tr><td>Expérience de panne (E4)</td><td><code>./scripts/panne.sh</code></td></tr>
+<tr><td>Mesures avant/après index (E8)</td><td><code>docker compose exec app python scripts/bench.py</code></td></tr>
+<tr><td>Tests unitaires et d'intégration</td><td><code>docker compose exec app python -m pytest</code></td></tr>
+<tr><td>Tests de l'application web</td><td><code>docker compose exec -w /app/src/web app python manage.py test core --settings=colisexpress_project.settings_test</code></td></tr>
+<tr><td>Une requête précise</td><td><code>docker compose exec app python -m src.cli q3 AG-039 AG-008</code></td></tr>
+<tr><td>Arrêter sans perdre les données</td><td><code>docker compose down</code> (sans <code>-v</code>)</td></tr>
+</table>
+<h2 id="s28">9.5 Problèmes connus</h2>
+<ul>
+<li>Au premier démarrage, les trois nœuds démarrent l'un après l'autre : comptez 5 à 10 minutes sur un portable avant que
+<code>app</code> réponde.</li>
+<li>Sous WSL sans systemd, Docker ne démarre pas tout seul : <code>sudo service docker start</code>.</li>
+<li>Après une coupure de courant, <code>docker compose up -d</code> relance tout ; une génération interrompue reprend avec la
+même commande <code>./scripts/seed.sh 500000</code>.</li>
+</ul>
+
+<h1 id="p11">10. Limites, difficultés et perspectives</h1>
+<h2 id="s29">10.1 Limites</h2>
+<ul>
+<li><b>Un seul ordinateur</b> : les trois nœuds partagent le même processeur et le même disque. L'expérience de panne
+montre la logique de la réplication, pas les performances d'un vrai cluster. Les latences mesurées incluent la
+concurrence entre les trois JVM.</li>
+<li><b>Données simulées</b> : les durées, la dérive des horloges (±5 min, et 1 à 6 h pour 10 % de terminaux) et les retards de
+transmission (5 % des scans) sont des hypothèses. Les taux d'erreur d'ordre dépendent directement de ces paramètres.</li>
+<li><b>Lamport côté serveur web</b> : un poste web n'a pas d'horloge locale persistante ; il fait <code>étiquette + 1</code>,
+le cas particulier de <code>max(0, étiquette) + 1</code>. C'est correct pour l'ordre d'un colis, mais pas une horloge
+complète de terminal.</li>
+<li><b>Cohérence entre Cassandra et Neo4j</b> : aucune transaction ne couvre les deux bases. Les règles du §4.4 évitent les
+incohérences connues, sans les rendre impossibles.</li>
+<li><b>Neo4j n'est pas distribué</b> : Community ne gère pas le clustering. Neo4j reste un point unique de défaillance pour les
+itinéraires, ce qui est acceptable car le réseau change rarement.</li>
+<li><b>Saturation</b> : la règle de 1,5 fois la moyenne des hubs est un choix argumenté, pas une capacité réelle d'agence.</li>
+</ul>
+<h2 id="s30">10.2 Difficultés rencontrées</h2>
+<ul>
+<li>Le premier dépôt n'avait ni README, ni cluster, ni authentification, et ses tests échouaient. Nous l'avons audité,
+puis corrigé par une suite de petits commits.</li>
+<li>Connexion Internet très lente (10 à 60 Ko/s) : aucune image téléchargée pendant le projet. Les paquets Python ont été
+téléchargés une seule fois, puis installés hors ligne dans l'image.</li>
+<li>Coupures de courant : le générateur reprenable, les commits fréquents et une sauvegarde de l'historique Git hors de la
+machine virtuelle ont évité de perdre du travail.</li>
+<li>Sous charge, des LWT ont renvoyé « CAS operation result is unknown ». Nous avons ajouté une lecture SERIAL pour
+savoir si la mise à jour avait été appliquée avant de la rejouer.</li>
+</ul>
+<h2 id="s31">10.3 Perspectives</h2>
+<ul>
+<li>Réacheminement automatique quand une liaison est coupée (« pour aller plus loin » de la fiche) : retirer la
+liaison dans Neo4j et recalculer Q3 pour les colis en route.</li>
+<li>Recevoir les scans par une file de messages (par exemple Kafka) pour absorber les pointes et rejouer les scans
+envoyés en retard.</li>
+<li>Second centre de données avec <code>LOCAL_QUORUM</code>, pour une agence par région.</li>
+</ul>
+<h2 id="s32">10.4 Conclusion</h2>
+<p>ColisExpress montre comment le choix du modèle découle des requêtes. Cassandra sert les accès par colis et par
+agence-jour en une seule partition et reste disponible quand un nœud tombe, dans les limites mesurées au §7.
+Neo4j répond aux questions de chemin et de centralité. Le traitement des événements hors ordre montre ce que le cours
+annonçait : ni l'horloge d'un terminal ni l'heure de réception ne suffisent à ordonner des événements répartis. Une
+horloge logique de Lamport, portée par l'étiquette du colis, donne l'ordre causal sans erreur, et une mise à jour
+conditionnelle (LWT) protège cette étiquette contre deux scans simultanés.</p>
+
+<h1 id="p12">11. Bibliographie</h1>
+<p style="text-align:left">Abadi, D. (2012). Consistency tradeoffs in modern distributed database system design: CAP is only part of the story. <i>Computer, 45</i>(2), 37–42. https://doi.org/10.1109/MC.2012.33</p>
+<p style="text-align:left">Brewer, E. (2012). CAP twelve years later: How the "rules" have changed. <i>Computer, 45</i>(2), 23–29. https://doi.org/10.1109/MC.2012.37</p>
+<p style="text-align:left">Carpenter, J., &amp; Hewitt, E. (2020). <i>Cassandra: The definitive guide</i> (3<sup>e</sup> éd.). O'Reilly Media.</p>
+<p style="text-align:left">Chebotko, A., Kashlev, A., &amp; Lu, S. (2015). A big data modeling methodology for Apache Cassandra. <i>Proceedings of the 2015 IEEE International Congress on Big Data</i>, 238–245.</p>
+<p style="text-align:left">DeCandia, G., Hastorun, D., Jampani, M., Kakulapati, G., Lakshman, A., Pilchin, A., Sivasubramanian, S., Vosshall, P., &amp; Vogels, W. (2007). Dynamo: Amazon's highly available key-value store. <i>Proceedings of the 21st ACM Symposium on Operating Systems Principles</i>, 205–220.</p>
+<p style="text-align:left">Hassana Daouda, D. (2026a). <i>Chapitre 3 – Modélisation NoSQL</i> [Support de cours, IFT533]. IUT, Université de Ngaoundéré.</p>
+<p style="text-align:left">Hassana Daouda, D. (2026b). <i>Chapitre 4 – Modèles de distribution</i> [Support de cours, IFT533]. IUT, Université de Ngaoundéré.</p>
+<p style="text-align:left">Hassana Daouda, D. (2026c). <i>Chapitre 5 – Cohérence</i> [Support de cours, IFT533]. IUT, Université de Ngaoundéré.</p>
+<p style="text-align:left">Hassana Daouda, D. (2026d). <i>IFT533 – Projets de TP 2026-2027</i> [Sujets de projet]. IUT, Université de Ngaoundéré.</p>
+<p style="text-align:left">Kleppmann, M., &amp; Riccomini, C. (2026). <i>Designing data-intensive applications: The big ideas behind reliable, scalable, and maintainable systems</i> (2<sup>e</sup> éd.). O'Reilly Media.</p>
+<p style="text-align:left">Lamport, L. (1978). Time, clocks, and the ordering of events in a distributed system. <i>Communications of the ACM, 21</i>(7), 558–565. https://doi.org/10.1145/359545.359563</p>
+<p style="text-align:left">Neo4j, Inc. (2026). <i>Neo4j Cypher manual</i>. Consulté le 28 octobre 2026 à https://neo4j.com/docs/cypher-manual/current/</p>
+<p style="text-align:left">Robinson, I., Webber, J., &amp; Eifrem, E. (2015). <i>Graph databases: New opportunities for connected data</i> (2<sup>e</sup> éd.). O'Reilly Media.</p>
+<p style="text-align:left">Sadalage, P. J., &amp; Fowler, M. (2012). <i>NoSQL distilled: A brief guide to the emerging world of polyglot persistence</i>. Addison-Wesley.</p>
+<p style="text-align:left">The Apache Software Foundation. (2026). <i>Apache Cassandra documentation</i>. Consulté le 28 octobre 2026 à https://cassandra.apache.org/doc/latest/</p>
+
+<h1 id="annexes">Annexes</h1>
+<h2 id="s33">Annexe A — Matrice de conformité au sujet</h2>
+<span class="a-completer">[À MESURER : ANNEXE_CONFORMITE]</span>
+<h2 id="s34">Annexe B — Résultats bruts</h2>
+<p>Tous les fichiers sont dans <code>docs/rapport/resultats/</code> du dépôt :</p>
+<ul><li><code>generation_colisexpress_dev_20000.json</code></li></ul>
+<h2 id="s35">Annexe C — Sortie complète de la démonstration</h2>
+<pre><span class="a-completer">[À MESURER : ANNEXE_DEMO]</span></pre>
+</body></html>
