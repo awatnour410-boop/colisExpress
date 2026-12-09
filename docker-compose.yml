@@ -1,65 +1,121 @@
-version: '3.8'
+# ColisExpress (P11) : cluster Cassandra à 3 nœuds (RF = 3), Neo4j, initialisation et application.
+# Démarrage : docker compose up -d   (les secrets sont lus dans .env, voir .env.example)
+
+name: colisexpress
+
+x-cassandra: &cassandra
+  image: cassandra:5.0
+  entrypoint: ["/usr/local/bin/entrypoint-auth.sh"]
+  command: ["cassandra", "-f"]
+  restart: unless-stopped
+  environment:
+    CASSANDRA_CLUSTER_NAME: ColisExpress
+    CASSANDRA_SEEDS: cassandra1
+    CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
+    CASSANDRA_DC: dc1
+    CASSANDRA_RACK: rack1
+    MAX_HEAP_SIZE: 512M          # budget mémoire : 3 nœuds sur un portable
+    HEAP_NEWSIZE: 128M
+    JVM_EXTRA_OPTS: "-Dcassandra.skip_wait_for_gossip_to_settle=0 -Dcassandra.ring_delay_ms=10000"
+  healthcheck:
+    # sain = le nœud accepte des clients CQL (port 9042 ouvert ; plus léger que nodetool)
+    test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/9042' 2>/dev/null"]
+    interval: 15s
+    timeout: 10s
+    retries: 40
+    start_period: 60s
 
 services:
   cassandra1:
-    image: cassandra:4.1
-    container_name: colisexpress_cassandra1
-    ports:
-      - "127.0.0.1:9042:9042"
-    environment:
-      - CASSANDRA_CLUSTER_NAME=ColisExpressCluster
-      - CASSANDRA_SEEDS=cassandra1
-      - CASSANDRA_BROADCAST_RPC_ADDRESS=127.0.0.1
-      - MAX_HEAP_SIZE=512M
-      - HEAP_NEWSIZE=128M
+    <<: *cassandra
+    hostname: cassandra1
     volumes:
-      - cass1:/var/lib/cassandra
-    restart: always
+      - cassandra1:/var/lib/cassandra
+      - ./docker/cassandra/entrypoint.sh:/usr/local/bin/entrypoint-auth.sh:ro
 
   cassandra2:
-    image: cassandra:4.1
-    container_name: colisexpress_cassandra2
-    ports:
-      - "127.0.0.2:9042:9042"
-    environment:
-      - CASSANDRA_CLUSTER_NAME=ColisExpressCluster
-      - CASSANDRA_SEEDS=cassandra1
-      - CASSANDRA_BROADCAST_RPC_ADDRESS=127.0.0.2
-      - MAX_HEAP_SIZE=512M
-      - HEAP_NEWSIZE=128M
+    <<: *cassandra
+    hostname: cassandra2
     volumes:
-      - cass2:/var/lib/cassandra
-    restart: always
+      - cassandra2:/var/lib/cassandra
+      - ./docker/cassandra/entrypoint.sh:/usr/local/bin/entrypoint-auth.sh:ro
+    depends_on:
+      cassandra1: { condition: service_healthy }   # démarrage échelonné
 
   cassandra3:
-    image: cassandra:4.1
-    container_name: colisexpress_cassandra3
-    ports:
-      - "127.0.0.3:9042:9042"
-    environment:
-      - CASSANDRA_CLUSTER_NAME=ColisExpressCluster
-      - CASSANDRA_SEEDS=cassandra1
-      - CASSANDRA_BROADCAST_RPC_ADDRESS=127.0.0.3
-      - MAX_HEAP_SIZE=512M
-      - HEAP_NEWSIZE=128M
+    <<: *cassandra
+    hostname: cassandra3
     volumes:
-      - cass3:/var/lib/cassandra
-    restart: always
+      - cassandra3:/var/lib/cassandra
+      - ./docker/cassandra/entrypoint.sh:/usr/local/bin/entrypoint-auth.sh:ro
+    depends_on:
+      cassandra2: { condition: service_healthy }
 
   neo4j:
-    image: neo4j:5-community
-    container_name: colisexpress_neo4j
-    ports:
-      - "7474:7474"
-      - "7687:7687"
+    image: neo4j:5
+    restart: unless-stopped
     environment:
-      - NEO4J_AUTH=neo4j/password123
-      - NEO4J_PLUGINS=["graph-data-science"]
-      - NEO4J_dbms_memory_heap_initial__size=256m
-      - NEO4J_dbms_memory_heap_max__size=512m
-    restart: always
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?NEO4J_PASSWORD manquant dans .env}
+      NEO4J_PLUGINS: '["apoc"]'            # APOC est inclus dans l'image : aucun téléchargement
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 256m
+      NEO4J_dbms_usage__report_enabled: "false"
+    ports:
+      - "${NEO4J_HTTP_PORT:-7474}:7474"
+      - "${NEO4J_BOLT_PORT:-7687}:7687"
+    volumes:
+      - neo4j:/data
+    healthcheck:
+      # port Bolt ouvert (test léger : cypher-shell lancerait une JVM à chaque vérification)
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/7687' 2>/dev/null"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 30s
+
+  # Initialisation idempotente : rôles Cassandra, schéma, réseau Neo4j, index, jeu de démonstration.
+  init:
+    build: .
+    image: colisexpress-app:1.0
+    env_file: .env
+    environment:
+      CASSANDRA_HOSTS: cassandra1,cassandra2,cassandra3
+      NEO4J_URI: bolt://neo4j:7687
+    command: ["python", "scripts/init.py"]
+    user: "${UID_HOTE:-1000}:${GID_HOTE:-1000}"    # écrit dans data/reprise/ : même utilisateur que l'hôte
+    volumes:
+      - ./data/reprise:/app/data/reprise
+      - ./docs/rapport/resultats:/app/docs/rapport/resultats
+    depends_on:
+      cassandra1: { condition: service_healthy }
+      cassandra2: { condition: service_healthy }
+      cassandra3: { condition: service_healthy }
+      neo4j: { condition: service_healthy }
+    restart: "no"
+
+  # Application : interface web Django (port 8000) et CLI (docker compose exec app python -m src.cli …)
+  app:
+    image: colisexpress-app:1.0
+    build: .
+    env_file: .env
+    environment:
+      CASSANDRA_HOSTS: cassandra1,cassandra2,cassandra3
+      NEO4J_URI: bolt://neo4j:7687
+      DJANGO_DB_PATH: /app/data/reprise/comptes.sqlite3
+    volumes:
+      - ./data/reprise:/app/data/reprise
+      - ./docs/rapport/resultats:/app/docs/rapport/resultats
+    command: ["sh", "scripts/demarrer_app.sh"]
+    user: "${UID_HOTE:-1000}:${GID_HOTE:-1000}"
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    depends_on:
+      init: { condition: service_completed_successfully }
+    restart: unless-stopped
 
 volumes:
-  cass1:
-  cass2:
-  cass3:
+  cassandra1:
+  cassandra2:
+  cassandra3:
+  neo4j:

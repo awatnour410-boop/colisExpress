@@ -1,0 +1,5 @@
+{
+ "clone_up": "9 min 27 s (567 s)",
+ "clone_demo": "2 min 15 s (135 s)",
+ "clone_resultat": "le 01/12/2026, clone vierge de la branche dans un dossier temporaire, projet Compose « colistest2 », .env copié depuis .env.example, image de l'application déjà construite (connexion lente). « docker compose up -d » s'est terminé sans erreur (3 nœuds UN, init terminé) ; « ./scripts/demo.sh » a affiché toutes les sections (code de sortie 0) ; la page http://localhost:8000/?numero=CX-0000001 répond 200 « Livré ». Un premier essai (projet « colistest ») avait révélé un défaut corrigé depuis : data/reprise/ créé par Docker en root dans un clone vierge, d'où un échec d'écriture du point de reprise ; le dossier est maintenant versionné. L'interface web n'était disponible qu'après la création des 52 comptes (hachage PBKDF2) ; ils sont désormais créés en arrière-plan."
+}

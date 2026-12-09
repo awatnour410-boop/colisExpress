@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" width="520" height="260" font-family="Segoe UI, Arial, sans-serif" font-size="12"><rect width="100%" height="100%" fill="#fff"/>
+<text x="260.0" y="22" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2937">Neo4j : db hits (PROFILE)</text>
+<line x1="60" y1="205.0" x2="500" y2="205.0" stroke="#e5e7eb"/><text x="54" y="209.0" text-anchor="end" fill="#555">0</text>
+<line x1="60" y1="163.8" x2="500" y2="163.8" stroke="#e5e7eb"/><text x="54" y="167.8" text-anchor="end" fill="#555">34</text>
+<line x1="60" y1="122.5" x2="500" y2="122.5" stroke="#e5e7eb"/><text x="54" y="126.5" text-anchor="end" fill="#555">67</text>
+<line x1="60" y1="81.2" x2="500" y2="81.2" stroke="#e5e7eb"/><text x="54" y="85.2" text-anchor="end" fill="#555">101</text>
+<line x1="60" y1="40.0" x2="500" y2="40.0" stroke="#e5e7eb"/><text x="54" y="44.0" text-anchor="end" fill="#555">134</text>
+<rect x="93.0" y="57.7" width="152.0" height="147.3" fill="#db2777"/>
+<text x="169.0" y="53.7" text-anchor="middle" font-size="10" fill="#111">120</text>
+<text x="170.0" y="221" text-anchor="middle" fill="#111">sans index</text>
+<rect x="313.0" y="179.2" width="152.0" height="25.8" fill="#db2777"/>
+<text x="389.0" y="175.2" text-anchor="middle" font-size="10" fill="#111">21</text>
+<text x="390.0" y="221" text-anchor="middle" fill="#111">avec index</text>
+<rect x="60" y="242" width="12" height="12" fill="#db2777"/><text x="76" y="252" fill="#111">db hits</text>
+<text x="14" y="122.5" transform="rotate(-90 14 122.5)" text-anchor="middle" fill="#555">db hits</text>
+</svg>

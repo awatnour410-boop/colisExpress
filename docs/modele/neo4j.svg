@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <rect width="900" height="430" fill="#ffffff"/>
+  <text x="450" y="28" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f2937">Modèle Neo4j : réseau des agences (durées et distances SIMULÉES)</text>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+  <!-- schéma -->
+  <circle cx="150" cy="150" r="62" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+  <text x="150" y="130" text-anchor="middle" font-weight="bold" fill="#831843">:Agence</text>
+  <text x="150" y="150" text-anchor="middle" font-size="12">code (unique)</text>
+  <text x="150" y="166" text-anchor="middle" font-size="12">nom, region</text>
+  <text x="150" y="182" text-anchor="middle" font-size="12">hub, active</text>
+  <circle cx="430" cy="150" r="62" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+  <text x="430" y="146" text-anchor="middle" font-weight="bold" fill="#831843">:Agence</text>
+  <line x1="212" y1="150" x2="366" y2="150" stroke="#6b7280" stroke-width="2" marker-end="url(#f)"/>
+  <text x="289" y="138" text-anchor="middle" font-weight="bold">:LIAISON</text>
+  <text x="289" y="176" text-anchor="middle" font-size="12">duree_h, distance_km</text>
+  <text x="289" y="192" text-anchor="middle" font-size="12">type : region | corridor</text>
+  <rect x="80" y="250" width="420" height="150" rx="8" fill="#f9fafb" stroke="#9ca3af"/>
+  <text x="95" y="274" font-weight="bold">Contenu</text>
+  <text x="95" y="296">50 agences dans 10 régions, 1 hub par région</text>
+  <text x="95" y="318">92 liaisons : 78 régionales + 14 corridors entre hubs</text>
+  <text x="95" y="340">Liaisons parcourues dans les deux sens (Dijkstra non orienté)</text>
+  <text x="95" y="362">:Sequence {nom: 'agence'} : codes d'agence jamais réattribués</text>
+  <text x="95" y="384">Contrainte d'unicité sur Agence.code (index)</text>
+  <!-- mini réseau des hubs -->
+  <text x="700" y="60" text-anchor="middle" font-weight="bold">Corridors entre hubs (durée en h)</text>
+  <g font-size="11">
+    <line x1="700" y1="95" x2="700" y2="150" stroke="#db2777"/><text x="706" y="126">3,5</text>
+    <line x1="700" y1="150" x2="690" y2="215" stroke="#db2777"/><text x="700" y="185">5</text>
+    <line x1="690" y1="215" x2="590" y2="245" stroke="#db2777"/><text x="625" y="222">9</text>
+    <line x1="690" y1="215" x2="800" y2="290" stroke="#db2777"/><text x="752" y="245">8</text>
+    <line x1="690" y1="215" x2="700" y2="300" stroke="#db2777"/><text x="700" y="262">10</text>
+    <line x1="590" y1="245" x2="560" y2="200" stroke="#db2777"/><text x="560" y="228">2,5</text>
+    <line x1="590" y1="245" x2="620" y2="320" stroke="#db2777"/><text x="592" y="290">4</text>
+    <line x1="590" y1="245" x2="700" y2="300" stroke="#db2777"/><text x="650" y="265">5</text>
+    <line x1="560" y1="200" x2="540" y2="300" stroke="#db2777"/><text x="534" y="255">5</text>
+    <line x1="540" y1="300" x2="620" y2="320" stroke="#db2777"/><text x="572" y="322">2,5</text>
+    <line x1="620" y1="320" x2="700" y2="300" stroke="#db2777"/><text x="660" y="322">4</text>
+    <line x1="620" y1="320" x2="700" y2="370" stroke="#db2777"/><text x="650" y="355">4</text>
+    <line x1="700" y1="300" x2="700" y2="370" stroke="#db2777"/><text x="705" y="340">3</text>
+    <line x1="700" y1="300" x2="800" y2="290" stroke="#db2777"/><text x="748" y="290">7</text>
+  </g>
+  <g font-size="11" text-anchor="middle">
+    <circle cx="700" cy="95" r="7" fill="#db2777"/><text x="700" y="82">Extrême-Nord</text>
+    <circle cx="700" cy="150" r="7" fill="#db2777"/><text x="740" y="153">Nord</text>
+    <circle cx="690" cy="215" r="7" fill="#db2777"/><text x="745" y="212">Adamaoua</text>
+    <circle cx="590" cy="245" r="7" fill="#db2777"/><text x="583" y="240">Ouest</text>
+    <circle cx="560" cy="200" r="7" fill="#db2777"/><text x="545" y="190">Nord-Ouest</text>
+    <circle cx="540" cy="300" r="7" fill="#db2777"/><text x="510" y="305">Sud-Ouest</text>
+    <circle cx="620" cy="320" r="7" fill="#db2777"/><text x="612" y="340">Littoral</text>
+    <circle cx="700" cy="300" r="7" fill="#db2777"/><text x="730" y="315">Centre</text>
+    <circle cx="800" cy="290" r="7" fill="#db2777"/><text x="830" y="294">Est</text>
+    <circle cx="700" cy="370" r="7" fill="#db2777"/><text x="700" y="390">Sud</text>
+  </g>
+</svg>

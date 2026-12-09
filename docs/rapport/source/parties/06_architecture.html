@@ -1,0 +1,47 @@
+<h1 id="p6">5. Architecture et déploiement (E3)</h1>
+<h2>5.1 Composants</h2>
+<figure><img src="../../modele/architecture.svg" alt="Architecture"><figcaption>Figure 3 — Architecture déployée par Docker Compose</figcaption></figure>
+<table>
+<tr><th>Service</th><th>Image</th><th>Rôle</th></tr>
+<tr><td><code>cassandra1</code>, <code>cassandra2</code>, <code>cassandra3</code></td><td><code>cassandra:5.0</code></td><td>Cluster de 3 nœuds, centre de données <code>dc1</code>, heap de 512 Mo par nœud</td></tr>
+<tr><td><code>neo4j</code></td><td><code>neo4j:5</code> (5.26)</td><td>Réseau des agences ; extension APOC incluse dans l'image</td></tr>
+<tr><td><code>init</code></td><td>image du projet</td><td>Rôles, schéma, réseau, jeu de démonstration ; s'arrête une fois fini</td></tr>
+<tr><td><code>app</code></td><td>image du projet (<code>python:3.12-slim</code>)</td><td>Interface web Django (port 8000) et CLI</td></tr>
+</table>
+<h2>5.2 Topologie du cluster Cassandra</h2>
+<p>Les trois nœuds forment un anneau pair-à-pair : il n'y a pas de maître, chaque nœud peut coordonner une requête
+(Hassana Daouda, 2026b, §4.6). Les données sont réparties par hachage cohérent de la clé de partition (16 jetons
+virtuels par nœud). Le keyspace utilise <code>NetworkTopologyStrategy</code> avec <b>3 copies dans dc1</b> : chaque
+partition existe sur les trois nœuds, donc un nœud peut tomber sans qu'aucune donnée devienne inaccessible.</p>
+<pre class="clair">CREATE KEYSPACE IF NOT EXISTS colisexpress
+  WITH replication = {'class': 'NetworkTopologyStrategy', 'dc1': 3};</pre>
+<p>État réel du cluster, relevé par <code>nodetool status colisexpress</code> :</p>
+<pre>{{NODETOOL_STATUS}}</pre>
+<h2>5.3 Docker Compose</h2>
+<p>Le fichier <code>docker-compose.yml</code> décrit les six services. Trois choix sont venus de difficultés réelles :</p>
+<ul>
+<li><b>Démarrage échelonné</b> : <code>cassandra2</code> attend que <code>cassandra1</code> soit sain, puis <code>cassandra3</code>
+attend <code>cassandra2</code>. Trois nœuds qui rejoignent l'anneau en même temps se gênent pendant l'amorçage.</li>
+<li><b>Healthchecks légers</b> : nous testions d'abord l'état avec <code>nodetool</code> et <code>cypher-shell</code>, qui
+démarrent chacun une machine virtuelle Java. Sur notre portable, une vérification prenait jusqu'à 73 s et les processus
+s'empilaient (charge de 33). Les healthchecks testent désormais l'ouverture des ports 9042 et 7687.</li>
+<li><b>Authentification de Cassandra</b> : l'image ne propose pas de variable pour l'activer. Un petit script d'entrée
+(<code>docker/cassandra/entrypoint.sh</code>) remplace <code>AllowAllAuthenticator</code> par <code>PasswordAuthenticator</code>
+et <code>AllowAllAuthorizer</code> par <code>CassandraAuthorizer</code>, puis lance l'entrée officielle.</li>
+</ul>
+<h2>5.4 Sécurité et secrets (E11)</h2>
+<ul>
+<li>Tous les secrets sont dans <code>.env</code>, non versionné ; <code>.env.example</code> donne le modèle sans valeur
+secrète, et <code>scripts/generer_env.sh</code> tire des valeurs aléatoires.</li>
+<li>Au premier démarrage, <code>init</code> réplique <code>system_auth</code> sur les 3 nœuds, crée l'administrateur décrit
+dans <code>.env</code> et <b>désactive le compte par défaut</b> <code>cassandra/cassandra</code>.</li>
+<li>L'application se connecte avec un rôle limité à <code>SELECT</code> et <code>MODIFY</code> sur son keyspace : elle ne
+peut pas modifier le schéma.</li>
+<li>Neo4j reçoit son mot de passe par <code>NEO4J_AUTH</code>, construit à partir de <code>.env</code> ; la clé secrète de
+Django est lue dans l'environnement.</li>
+<li>Le premier dépôt contenait un mot de passe Neo4j en clair dans cinq fichiers. Il reste visible dans l'historique
+Git ; il n'est plus utilisé nulle part.</li>
+</ul>
+<h2>5.5 Budget de ressources</h2>
+<p>Le projet tourne sur un portable (i5-8265U, 4 cœurs, 16 Go de RAM, Ubuntu sous WSL2 avec 7,8 Go). Mesuré pendant la
+génération : environ 1 Go de mémoire par nœud Cassandra et 1 Go pour Neo4j, soit environ 4,5 Go pour la pile complète.</p>

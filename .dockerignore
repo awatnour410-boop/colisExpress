@@ -1,0 +1,9 @@
+.git
+.env
+**/__pycache__
+**/*.pyc
+**/db.sqlite3
+**/stats_cache.json
+data/reprise
+docs/rapport/rapport.pdf
+docs/presentation

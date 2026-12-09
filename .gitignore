@@ -1,9 +1,26 @@
+# Python
 venv/
+.venv/
 __pycache__/
 *.pyc
-db.sqlite3
-.env
 .pytest_cache/
+
+# Secrets : seul .env.example est versionné
+.env
+
+# Données et fichiers générés (le générateur les recrée)
+db.sqlite3
+stats_cache.json
 comptes_a_distribuer.csv
 mes_mots_de_passe.csv
-stats_cache.json
+data/reprise/*
+!data/reprise/.gitkeep
+*.log
+
+# Cache local de wheels (connexion lente) : facultatif, jamais versionné
+docker/wheels/*.whl
+docker/wheels/*.tar.gz
+
+# Éditeurs
+.vscode/
+.idea/

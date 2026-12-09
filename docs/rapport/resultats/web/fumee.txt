@@ -1,0 +1,16 @@
+200   14.08 s  siège=False  /?numero=CX-0000001
+200   87.01 s  siège=True  /tableau-de-bord/
+200    0.17 s  siège=True  /colis/CX-0000001/
+200    0.11 s  siège=True  /itineraires/?depart=AG-039&arrivee=AG-008
+200    0.07 s  siège=True  /statistiques/
+200    0.73 s  siège=True  /colis/
+200    1.55 s  siège=True  /colis/?filtre=souffrance
+200    5.96 s  siège=True  /colis/?filtre=TRI
+200    0.15 s  siège=True  /agences/
+200    8.66 s  siège=True  /agences/AG-001/
+200    0.11 s  siège=True  /reseau/
+302    0.01 s  siège=True  /connexion/
+302  agence AG-001 -> /tableau-de-bord/ redirigée vers /agence/tableau-de-bord/
+302  agence AG-001 -> /statistiques/ redirigée vers /agence/tableau-de-bord/
+302  agence AG-001 -> /reseau/ redirigée vers /agence/tableau-de-bord/
+200  agence AG-001 -> son propre tableau de bord

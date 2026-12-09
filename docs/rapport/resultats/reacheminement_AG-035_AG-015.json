@@ -1,0 +1,4463 @@
+{
+ "liaison": "AG-015|AG-035",
+ "coupee_le": "2026-12-01 10:19:20",
+ "colis_en_route": 13856,
+ "couples_examines": 1746,
+ "couples_touches": 445,
+ "colis_reachemines": 3464,
+ "colis_sans_chemin": 0,
+ "surcout_moyen_h": 3.91,
+ "couples": [
+  {
+   "courante": "AG-015",
+   "destination": "AG-036",
+   "colis": 76,
+   "ancien": "AG-015 → AG-035 → AG-036",
+   "ancienne_duree_h": 10.5,
+   "nouveau": "AG-015 → AG-001 → AG-035 → AG-036",
+   "nouvelle_duree_h": 16.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-015",
+   "destination": "AG-037",
+   "colis": 68,
+   "ancien": "AG-015 → AG-035 → AG-037",
+   "ancienne_duree_h": 11.0,
+   "nouveau": "AG-015 → AG-001 → AG-035 → AG-037",
+   "nouvelle_duree_h": 17.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-015",
+   "destination": "AG-044",
+   "colis": 63,
+   "ancien": "AG-015 → AG-035 → AG-039 → AG-044",
+   "ancienne_duree_h": 17.5,
+   "nouveau": "AG-015 → AG-001 → AG-035 → AG-039 → AG-044",
+   "nouvelle_duree_h": 23.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-015",
+   "destination": "AG-046",
+   "colis": 62,
+   "ancien": "AG-015 → AG-035 → AG-039 → AG-044 → AG-046",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-046",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-015",
+   "destination": "AG-035",
+   "colis": 61,
+   "ancien": "AG-015 → AG-035",
+   "ancienne_duree_h": 9.0,
+   "nouveau": "AG-015 → AG-001 → AG-035",
+   "nouvelle_duree_h": 15.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-015",
+   "destination": "AG-042",
+   "colis": 60,
+   "ancien": "AG-015 → AG-035 → AG-039 → AG-042",
+   "ancienne_duree_h": 15.0,
+   "nouveau": "AG-015 → AG-001 → AG-035 → AG-039 → AG-042",
+   "nouvelle_duree_h": 21.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-015",
+   "destination": "AG-043",
+   "colis": 60,
+   "ancien": "AG-015 → AG-035 → AG-039 → AG-043",
+   "ancienne_duree_h": 15.5,
+   "nouveau": "AG-015 → AG-001 → AG-035 → AG-039 → AG-043",
+   "nouvelle_duree_h": 21.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-015",
+   "destination": "AG-040",
+   "colis": 58,
+   "ancien": "AG-015 → AG-035 → AG-039 → AG-040",
+   "ancienne_duree_h": 15.5,
+   "nouveau": "AG-015 → AG-001 → AG-035 → AG-039 → AG-040",
+   "nouvelle_duree_h": 21.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-015",
+   "destination": "AG-048",
+   "colis": 58,
+   "ancien": "AG-015 → AG-035 → AG-039 → AG-044 → AG-048",
+   "ancienne_duree_h": 19.0,
+   "nouveau": "AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-048",
+   "nouvelle_duree_h": 25.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-015",
+   "destination": "AG-041",
+   "colis": 56,
+   "ancien": "AG-015 → AG-035 → AG-039 → AG-041",
+   "ancienne_duree_h": 16.0,
+   "nouveau": "AG-015 → AG-001 → AG-035 → AG-039 → AG-041",
+   "nouvelle_duree_h": 22.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-015",
+   "destination": "AG-047",
+   "colis": 56,
+   "ancien": "AG-015 → AG-035 → AG-039 → AG-044 → AG-047",
+   "ancienne_duree_h": 18.5,
+   "nouveau": "AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-047",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-015",
+   "destination": "AG-049",
+   "colis": 56,
+   "ancien": "AG-015 → AG-035 → AG-039 → AG-044 → AG-049",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-049",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-015",
+   "destination": "AG-050",
+   "colis": 55,
+   "ancien": "AG-015 → AG-035 → AG-039 → AG-044 → AG-050",
+   "ancienne_duree_h": 18.5,
+   "nouveau": "AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-050",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-035",
+   "destination": "AG-013",
+   "colis": 55,
+   "ancien": "AG-035 → AG-015 → AG-008 → AG-013",
+   "ancienne_duree_h": 15.0,
+   "nouveau": "AG-035 → AG-001 → AG-008 → AG-013",
+   "nouvelle_duree_h": 16.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-015",
+   "destination": "AG-038",
+   "colis": 54,
+   "ancien": "AG-015 → AG-035 → AG-038",
+   "ancienne_duree_h": 10.0,
+   "nouveau": "AG-015 → AG-001 → AG-035 → AG-038",
+   "nouvelle_duree_h": 16.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-035",
+   "destination": "AG-011",
+   "colis": 54,
+   "ancien": "AG-035 → AG-015 → AG-008 → AG-011",
+   "ancienne_duree_h": 14.0,
+   "nouveau": "AG-035 → AG-001 → AG-008 → AG-011",
+   "nouvelle_duree_h": 15.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-035",
+   "destination": "AG-015",
+   "colis": 54,
+   "ancien": "AG-035 → AG-015",
+   "ancienne_duree_h": 9.0,
+   "nouveau": "AG-035 → AG-001 → AG-015",
+   "nouvelle_duree_h": 15.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-035",
+   "destination": "AG-020",
+   "colis": 54,
+   "ancien": "AG-035 → AG-015 → AG-020",
+   "ancienne_duree_h": 11.5,
+   "nouveau": "AG-035 → AG-001 → AG-015 → AG-020",
+   "nouvelle_duree_h": 17.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-035",
+   "destination": "AG-028",
+   "colis": 53,
+   "ancien": "AG-035 → AG-015 → AG-008 → AG-025 → AG-028",
+   "ancienne_duree_h": 16.5,
+   "nouveau": "AG-035 → AG-001 → AG-008 → AG-025 → AG-028",
+   "nouvelle_duree_h": 17.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-035",
+   "destination": "AG-019",
+   "colis": 52,
+   "ancien": "AG-035 → AG-015 → AG-019",
+   "ancienne_duree_h": 10.5,
+   "nouveau": "AG-035 → AG-001 → AG-015 → AG-019",
+   "nouvelle_duree_h": 16.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-015",
+   "destination": "AG-039",
+   "colis": 51,
+   "ancien": "AG-015 → AG-035 → AG-039",
+   "ancienne_duree_h": 14.0,
+   "nouveau": "AG-015 → AG-001 → AG-035 → AG-039",
+   "nouvelle_duree_h": 20.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-035",
+   "destination": "AG-016",
+   "colis": 49,
+   "ancien": "AG-035 → AG-015 → AG-016",
+   "ancienne_duree_h": 10.5,
+   "nouveau": "AG-035 → AG-001 → AG-015 → AG-016",
+   "nouvelle_duree_h": 16.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-015",
+   "destination": "AG-045",
+   "colis": 47,
+   "ancien": "AG-015 → AG-035 → AG-039 → AG-044 → AG-045",
+   "ancienne_duree_h": 19.0,
+   "nouveau": "AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-045",
+   "nouvelle_duree_h": 25.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-035",
+   "destination": "AG-024",
+   "colis": 47,
+   "ancien": "AG-035 → AG-015 → AG-020 → AG-024",
+   "ancienne_duree_h": 13.0,
+   "nouveau": "AG-035 → AG-001 → AG-015 → AG-020 → AG-024",
+   "nouvelle_duree_h": 19.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-035",
+   "destination": "AG-026",
+   "colis": 47,
+   "ancien": "AG-035 → AG-015 → AG-008 → AG-025 → AG-026",
+   "ancienne_duree_h": 17.0,
+   "nouveau": "AG-035 → AG-001 → AG-008 → AG-025 → AG-026",
+   "nouvelle_duree_h": 18.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-035",
+   "destination": "AG-017",
+   "colis": 46,
+   "ancien": "AG-035 → AG-015 → AG-017",
+   "ancienne_duree_h": 11.0,
+   "nouveau": "AG-035 → AG-001 → AG-015 → AG-017",
+   "nouvelle_duree_h": 17.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-035",
+   "destination": "AG-018",
+   "colis": 46,
+   "ancien": "AG-035 → AG-015 → AG-018",
+   "ancienne_duree_h": 10.0,
+   "nouveau": "AG-035 → AG-001 → AG-015 → AG-018",
+   "nouvelle_duree_h": 16.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-035",
+   "destination": "AG-022",
+   "colis": 44,
+   "ancien": "AG-035 → AG-015 → AG-020 → AG-022",
+   "ancienne_duree_h": 13.5,
+   "nouveau": "AG-035 → AG-001 → AG-015 → AG-020 → AG-022",
+   "nouvelle_duree_h": 19.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-035",
+   "destination": "AG-008",
+   "colis": 43,
+   "ancien": "AG-035 → AG-015 → AG-008",
+   "ancienne_duree_h": 13.0,
+   "nouveau": "AG-035 → AG-001 → AG-008",
+   "nouvelle_duree_h": 14.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-035",
+   "destination": "AG-014",
+   "colis": 43,
+   "ancien": "AG-035 → AG-015 → AG-008 → AG-014",
+   "ancienne_duree_h": 14.0,
+   "nouveau": "AG-035 → AG-001 → AG-008 → AG-014",
+   "nouvelle_duree_h": 15.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-035",
+   "destination": "AG-023",
+   "colis": 43,
+   "ancien": "AG-035 → AG-015 → AG-020 → AG-023",
+   "ancienne_duree_h": 12.5,
+   "nouveau": "AG-035 → AG-001 → AG-015 → AG-020 → AG-023",
+   "nouvelle_duree_h": 18.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-035",
+   "destination": "AG-010",
+   "colis": 42,
+   "ancien": "AG-035 → AG-015 → AG-008 → AG-010",
+   "ancienne_duree_h": 15.0,
+   "nouveau": "AG-035 → AG-001 → AG-008 → AG-010",
+   "nouvelle_duree_h": 16.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-035",
+   "destination": "AG-021",
+   "colis": 41,
+   "ancien": "AG-035 → AG-015 → AG-020 → AG-021",
+   "ancienne_duree_h": 13.0,
+   "nouveau": "AG-035 → AG-001 → AG-015 → AG-020 → AG-021",
+   "nouvelle_duree_h": 19.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-035",
+   "destination": "AG-025",
+   "colis": 40,
+   "ancien": "AG-035 → AG-015 → AG-008 → AG-025",
+   "ancienne_duree_h": 15.5,
+   "nouveau": "AG-035 → AG-001 → AG-008 → AG-025",
+   "nouvelle_duree_h": 16.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-035",
+   "destination": "AG-012",
+   "colis": 38,
+   "ancien": "AG-035 → AG-015 → AG-008 → AG-012",
+   "ancienne_duree_h": 14.5,
+   "nouveau": "AG-035 → AG-001 → AG-008 → AG-012",
+   "nouvelle_duree_h": 15.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-035",
+   "destination": "AG-027",
+   "colis": 37,
+   "ancien": "AG-035 → AG-015 → AG-008 → AG-025 → AG-027",
+   "ancienne_duree_h": 17.5,
+   "nouveau": "AG-035 → AG-001 → AG-008 → AG-025 → AG-027",
+   "nouvelle_duree_h": 18.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-039",
+   "destination": "AG-008",
+   "colis": 33,
+   "ancien": "AG-039 → AG-035 → AG-015 → AG-008",
+   "ancienne_duree_h": 18.0,
+   "nouveau": "AG-039 → AG-035 → AG-001 → AG-008",
+   "nouvelle_duree_h": 19.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-035",
+   "destination": "AG-009",
+   "colis": 31,
+   "ancien": "AG-035 → AG-015 → AG-008 → AG-009",
+   "ancienne_duree_h": 14.5,
+   "nouveau": "AG-035 → AG-001 → AG-008 → AG-009",
+   "nouvelle_duree_h": 15.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-039",
+   "destination": "AG-023",
+   "colis": 31,
+   "ancien": "AG-039 → AG-035 → AG-015 → AG-020 → AG-023",
+   "ancienne_duree_h": 17.5,
+   "nouveau": "AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-023",
+   "nouvelle_duree_h": 23.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-039",
+   "destination": "AG-013",
+   "colis": 27,
+   "ancien": "AG-039 → AG-035 → AG-015 → AG-008 → AG-013",
+   "ancienne_duree_h": 20.0,
+   "nouveau": "AG-039 → AG-035 → AG-001 → AG-008 → AG-013",
+   "nouvelle_duree_h": 21.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-039",
+   "destination": "AG-014",
+   "colis": 26,
+   "ancien": "AG-039 → AG-035 → AG-015 → AG-008 → AG-014",
+   "ancienne_duree_h": 19.0,
+   "nouveau": "AG-039 → AG-035 → AG-001 → AG-008 → AG-014",
+   "nouvelle_duree_h": 20.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-039",
+   "destination": "AG-028",
+   "colis": 26,
+   "ancien": "AG-039 → AG-035 → AG-015 → AG-008 → AG-025 → AG-028",
+   "ancienne_duree_h": 21.5,
+   "nouveau": "AG-039 → AG-035 → AG-001 → AG-008 → AG-025 → AG-028",
+   "nouvelle_duree_h": 22.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-008",
+   "destination": "AG-042",
+   "colis": 25,
+   "ancien": "AG-008 → AG-015 → AG-035 → AG-039 → AG-042",
+   "ancienne_duree_h": 19.0,
+   "nouveau": "AG-008 → AG-001 → AG-035 → AG-039 → AG-042",
+   "nouvelle_duree_h": 20.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-039",
+   "destination": "AG-019",
+   "colis": 25,
+   "ancien": "AG-039 → AG-035 → AG-015 → AG-019",
+   "ancienne_duree_h": 15.5,
+   "nouveau": "AG-039 → AG-035 → AG-001 → AG-015 → AG-019",
+   "nouvelle_duree_h": 21.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-008",
+   "destination": "AG-045",
+   "colis": 24,
+   "ancien": "AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-045",
+   "ancienne_duree_h": 23.0,
+   "nouveau": "AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-045",
+   "nouvelle_duree_h": 24.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-008",
+   "destination": "AG-048",
+   "colis": 23,
+   "ancien": "AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-048",
+   "ancienne_duree_h": 23.0,
+   "nouveau": "AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-048",
+   "nouvelle_duree_h": 24.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-039",
+   "destination": "AG-009",
+   "colis": 23,
+   "ancien": "AG-039 → AG-035 → AG-015 → AG-008 → AG-009",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-039 → AG-035 → AG-001 → AG-008 → AG-009",
+   "nouvelle_duree_h": 20.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-039",
+   "destination": "AG-015",
+   "colis": 23,
+   "ancien": "AG-039 → AG-035 → AG-015",
+   "ancienne_duree_h": 14.0,
+   "nouveau": "AG-039 → AG-035 → AG-001 → AG-015",
+   "nouvelle_duree_h": 20.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-039",
+   "destination": "AG-011",
+   "colis": 22,
+   "ancien": "AG-039 → AG-035 → AG-015 → AG-008 → AG-011",
+   "ancienne_duree_h": 19.0,
+   "nouveau": "AG-039 → AG-035 → AG-001 → AG-008 → AG-011",
+   "nouvelle_duree_h": 20.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-039",
+   "destination": "AG-022",
+   "colis": 22,
+   "ancien": "AG-039 → AG-035 → AG-015 → AG-020 → AG-022",
+   "ancienne_duree_h": 18.5,
+   "nouveau": "AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-022",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-008",
+   "destination": "AG-036",
+   "colis": 21,
+   "ancien": "AG-008 → AG-015 → AG-035 → AG-036",
+   "ancienne_duree_h": 14.5,
+   "nouveau": "AG-008 → AG-001 → AG-035 → AG-036",
+   "nouvelle_duree_h": 15.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-008",
+   "destination": "AG-038",
+   "colis": 21,
+   "ancien": "AG-008 → AG-015 → AG-035 → AG-038",
+   "ancienne_duree_h": 14.0,
+   "nouveau": "AG-008 → AG-001 → AG-035 → AG-038",
+   "nouvelle_duree_h": 15.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-008",
+   "destination": "AG-044",
+   "colis": 21,
+   "ancien": "AG-008 → AG-015 → AG-035 → AG-039 → AG-044",
+   "ancienne_duree_h": 21.5,
+   "nouveau": "AG-008 → AG-001 → AG-035 → AG-039 → AG-044",
+   "nouvelle_duree_h": 22.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-008",
+   "destination": "AG-046",
+   "colis": 21,
+   "ancien": "AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-046",
+   "ancienne_duree_h": 23.5,
+   "nouveau": "AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-046",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-039",
+   "destination": "AG-010",
+   "colis": 20,
+   "ancien": "AG-039 → AG-035 → AG-015 → AG-008 → AG-010",
+   "ancienne_duree_h": 20.0,
+   "nouveau": "AG-039 → AG-035 → AG-001 → AG-008 → AG-010",
+   "nouvelle_duree_h": 21.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-039",
+   "destination": "AG-020",
+   "colis": 20,
+   "ancien": "AG-039 → AG-035 → AG-015 → AG-020",
+   "ancienne_duree_h": 16.5,
+   "nouveau": "AG-039 → AG-035 → AG-001 → AG-015 → AG-020",
+   "nouvelle_duree_h": 22.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-039",
+   "destination": "AG-026",
+   "colis": 20,
+   "ancien": "AG-039 → AG-035 → AG-015 → AG-008 → AG-025 → AG-026",
+   "ancienne_duree_h": 22.0,
+   "nouveau": "AG-039 → AG-035 → AG-001 → AG-008 → AG-025 → AG-026",
+   "nouvelle_duree_h": 23.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-008",
+   "destination": "AG-041",
+   "colis": 19,
+   "ancien": "AG-008 → AG-015 → AG-035 → AG-039 → AG-041",
+   "ancienne_duree_h": 20.0,
+   "nouveau": "AG-008 → AG-001 → AG-035 → AG-039 → AG-041",
+   "nouvelle_duree_h": 21.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-039",
+   "destination": "AG-024",
+   "colis": 19,
+   "ancien": "AG-039 → AG-035 → AG-015 → AG-020 → AG-024",
+   "ancienne_duree_h": 18.0,
+   "nouveau": "AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-024",
+   "nouvelle_duree_h": 24.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-039",
+   "destination": "AG-025",
+   "colis": 19,
+   "ancien": "AG-039 → AG-035 → AG-015 → AG-008 → AG-025",
+   "ancienne_duree_h": 20.5,
+   "nouveau": "AG-039 → AG-035 → AG-001 → AG-008 → AG-025",
+   "nouvelle_duree_h": 21.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-039",
+   "destination": "AG-016",
+   "colis": 18,
+   "ancien": "AG-039 → AG-035 → AG-015 → AG-016",
+   "ancienne_duree_h": 15.5,
+   "nouveau": "AG-039 → AG-035 → AG-001 → AG-015 → AG-016",
+   "nouvelle_duree_h": 21.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-039",
+   "destination": "AG-017",
+   "colis": 18,
+   "ancien": "AG-039 → AG-035 → AG-015 → AG-017",
+   "ancienne_duree_h": 16.0,
+   "nouveau": "AG-039 → AG-035 → AG-001 → AG-015 → AG-017",
+   "nouvelle_duree_h": 22.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-008",
+   "destination": "AG-037",
+   "colis": 17,
+   "ancien": "AG-008 → AG-015 → AG-035 → AG-037",
+   "ancienne_duree_h": 15.0,
+   "nouveau": "AG-008 → AG-001 → AG-035 → AG-037",
+   "nouvelle_duree_h": 16.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-008",
+   "destination": "AG-039",
+   "colis": 16,
+   "ancien": "AG-008 → AG-015 → AG-035 → AG-039",
+   "ancienne_duree_h": 18.0,
+   "nouveau": "AG-008 → AG-001 → AG-035 → AG-039",
+   "nouvelle_duree_h": 19.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-039",
+   "destination": "AG-027",
+   "colis": 16,
+   "ancien": "AG-039 → AG-035 → AG-015 → AG-008 → AG-025 → AG-027",
+   "ancienne_duree_h": 22.5,
+   "nouveau": "AG-039 → AG-035 → AG-001 → AG-008 → AG-025 → AG-027",
+   "nouvelle_duree_h": 23.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-008",
+   "destination": "AG-035",
+   "colis": 15,
+   "ancien": "AG-008 → AG-015 → AG-035",
+   "ancienne_duree_h": 13.0,
+   "nouveau": "AG-008 → AG-001 → AG-035",
+   "nouvelle_duree_h": 14.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-039",
+   "destination": "AG-018",
+   "colis": 15,
+   "ancien": "AG-039 → AG-035 → AG-015 → AG-018",
+   "ancienne_duree_h": 15.0,
+   "nouveau": "AG-039 → AG-035 → AG-001 → AG-015 → AG-018",
+   "nouvelle_duree_h": 21.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-039",
+   "destination": "AG-021",
+   "colis": 15,
+   "ancien": "AG-039 → AG-035 → AG-015 → AG-020 → AG-021",
+   "ancienne_duree_h": 18.0,
+   "nouveau": "AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-021",
+   "nouvelle_duree_h": 24.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-044",
+   "destination": "AG-012",
+   "colis": 15,
+   "ancien": "AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-012",
+   "ancienne_duree_h": 23.0,
+   "nouveau": "AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-012",
+   "nouvelle_duree_h": 24.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-044",
+   "destination": "AG-015",
+   "colis": 15,
+   "ancien": "AG-044 → AG-039 → AG-035 → AG-015",
+   "ancienne_duree_h": 17.5,
+   "nouveau": "AG-044 → AG-039 → AG-035 → AG-001 → AG-015",
+   "nouvelle_duree_h": 23.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-008",
+   "destination": "AG-040",
+   "colis": 14,
+   "ancien": "AG-008 → AG-015 → AG-035 → AG-039 → AG-040",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-008 → AG-001 → AG-035 → AG-039 → AG-040",
+   "nouvelle_duree_h": 20.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-008",
+   "destination": "AG-047",
+   "colis": 13,
+   "ancien": "AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-047",
+   "ancienne_duree_h": 22.5,
+   "nouveau": "AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-047",
+   "nouvelle_duree_h": 23.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-008",
+   "destination": "AG-050",
+   "colis": 13,
+   "ancien": "AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-050",
+   "ancienne_duree_h": 22.5,
+   "nouveau": "AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-050",
+   "nouvelle_duree_h": 23.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-008",
+   "destination": "AG-049",
+   "colis": 11,
+   "ancien": "AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-049",
+   "ancienne_duree_h": 23.5,
+   "nouveau": "AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-049",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-020",
+   "destination": "AG-048",
+   "colis": 11,
+   "ancien": "AG-020 → AG-015 → AG-035 → AG-039 → AG-044 → AG-048",
+   "ancienne_duree_h": 21.5,
+   "nouveau": "AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-048",
+   "nouvelle_duree_h": 27.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-044",
+   "destination": "AG-008",
+   "colis": 11,
+   "ancien": "AG-044 → AG-039 → AG-035 → AG-015 → AG-008",
+   "ancienne_duree_h": 21.5,
+   "nouveau": "AG-044 → AG-039 → AG-035 → AG-001 → AG-008",
+   "nouvelle_duree_h": 22.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-044",
+   "destination": "AG-013",
+   "colis": 11,
+   "ancien": "AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-013",
+   "ancienne_duree_h": 23.5,
+   "nouveau": "AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-013",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-044",
+   "destination": "AG-014",
+   "colis": 11,
+   "ancien": "AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-014",
+   "ancienne_duree_h": 22.5,
+   "nouveau": "AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-014",
+   "nouvelle_duree_h": 23.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-044",
+   "destination": "AG-022",
+   "colis": 11,
+   "ancien": "AG-044 → AG-039 → AG-035 → AG-015 → AG-020 → AG-022",
+   "ancienne_duree_h": 22.0,
+   "nouveau": "AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-022",
+   "nouvelle_duree_h": 28.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-008",
+   "destination": "AG-043",
+   "colis": 10,
+   "ancien": "AG-008 → AG-015 → AG-035 → AG-039 → AG-043",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-008 → AG-001 → AG-035 → AG-039 → AG-043",
+   "nouvelle_duree_h": 20.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-039",
+   "destination": "AG-012",
+   "colis": 10,
+   "ancien": "AG-039 → AG-035 → AG-015 → AG-008 → AG-012",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-039 → AG-035 → AG-001 → AG-008 → AG-012",
+   "nouvelle_duree_h": 20.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-044",
+   "destination": "AG-010",
+   "colis": 10,
+   "ancien": "AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-010",
+   "ancienne_duree_h": 23.5,
+   "nouveau": "AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-010",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-044",
+   "destination": "AG-011",
+   "colis": 10,
+   "ancien": "AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-011",
+   "ancienne_duree_h": 22.5,
+   "nouveau": "AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-011",
+   "nouvelle_duree_h": 23.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-044",
+   "destination": "AG-021",
+   "colis": 10,
+   "ancien": "AG-044 → AG-039 → AG-035 → AG-015 → AG-020 → AG-021",
+   "ancienne_duree_h": 21.5,
+   "nouveau": "AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-021",
+   "nouvelle_duree_h": 27.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-020",
+   "destination": "AG-042",
+   "colis": 9,
+   "ancien": "AG-020 → AG-015 → AG-035 → AG-039 → AG-042",
+   "ancienne_duree_h": 17.5,
+   "nouveau": "AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-042",
+   "nouvelle_duree_h": 23.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-020",
+   "destination": "AG-043",
+   "colis": 9,
+   "ancien": "AG-020 → AG-015 → AG-035 → AG-039 → AG-043",
+   "ancienne_duree_h": 18.0,
+   "nouveau": "AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-043",
+   "nouvelle_duree_h": 24.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-020",
+   "destination": "AG-049",
+   "colis": 9,
+   "ancien": "AG-020 → AG-015 → AG-035 → AG-039 → AG-044 → AG-049",
+   "ancienne_duree_h": 22.0,
+   "nouveau": "AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-049",
+   "nouvelle_duree_h": 28.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-025",
+   "destination": "AG-040",
+   "colis": 9,
+   "ancien": "AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-040",
+   "ancienne_duree_h": 22.0,
+   "nouveau": "AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-040",
+   "nouvelle_duree_h": 23.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-044",
+   "destination": "AG-018",
+   "colis": 9,
+   "ancien": "AG-044 → AG-039 → AG-035 → AG-015 → AG-018",
+   "ancienne_duree_h": 18.5,
+   "nouveau": "AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-018",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-044",
+   "destination": "AG-023",
+   "colis": 9,
+   "ancien": "AG-044 → AG-039 → AG-035 → AG-015 → AG-020 → AG-023",
+   "ancienne_duree_h": 21.0,
+   "nouveau": "AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-023",
+   "nouvelle_duree_h": 27.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-020",
+   "destination": "AG-044",
+   "colis": 8,
+   "ancien": "AG-020 → AG-015 → AG-035 → AG-039 → AG-044",
+   "ancienne_duree_h": 20.0,
+   "nouveau": "AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-025",
+   "destination": "AG-044",
+   "colis": 8,
+   "ancien": "AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044",
+   "ancienne_duree_h": 24.0,
+   "nouveau": "AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044",
+   "nouvelle_duree_h": 25.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-025",
+   "destination": "AG-047",
+   "colis": 8,
+   "ancien": "AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-047",
+   "ancienne_duree_h": 25.0,
+   "nouveau": "AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-047",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-044",
+   "destination": "AG-020",
+   "colis": 8,
+   "ancien": "AG-044 → AG-039 → AG-035 → AG-015 → AG-020",
+   "ancienne_duree_h": 20.0,
+   "nouveau": "AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-044",
+   "destination": "AG-026",
+   "colis": 8,
+   "ancien": "AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-025 → AG-026",
+   "ancienne_duree_h": 25.5,
+   "nouveau": "AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-025 → AG-026",
+   "nouvelle_duree_h": 26.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-020",
+   "destination": "AG-036",
+   "colis": 7,
+   "ancien": "AG-020 → AG-015 → AG-035 → AG-036",
+   "ancienne_duree_h": 13.0,
+   "nouveau": "AG-020 → AG-015 → AG-001 → AG-035 → AG-036",
+   "nouvelle_duree_h": 19.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-025",
+   "destination": "AG-036",
+   "colis": 7,
+   "ancien": "AG-025 → AG-008 → AG-015 → AG-035 → AG-036",
+   "ancienne_duree_h": 17.0,
+   "nouveau": "AG-025 → AG-008 → AG-001 → AG-035 → AG-036",
+   "nouvelle_duree_h": 18.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-044",
+   "destination": "AG-024",
+   "colis": 7,
+   "ancien": "AG-044 → AG-039 → AG-035 → AG-015 → AG-020 → AG-024",
+   "ancienne_duree_h": 21.5,
+   "nouveau": "AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-024",
+   "nouvelle_duree_h": 27.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-044",
+   "destination": "AG-027",
+   "colis": 7,
+   "ancien": "AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-025 → AG-027",
+   "ancienne_duree_h": 26.0,
+   "nouveau": "AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-025 → AG-027",
+   "nouvelle_duree_h": 27.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-044",
+   "destination": "AG-028",
+   "colis": 7,
+   "ancien": "AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-025 → AG-028",
+   "ancienne_duree_h": 25.0,
+   "nouveau": "AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-025 → AG-028",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-020",
+   "destination": "AG-047",
+   "colis": 6,
+   "ancien": "AG-020 → AG-015 → AG-035 → AG-039 → AG-044 → AG-047",
+   "ancienne_duree_h": 21.0,
+   "nouveau": "AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-047",
+   "nouvelle_duree_h": 27.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-020",
+   "destination": "AG-050",
+   "colis": 6,
+   "ancien": "AG-020 → AG-015 → AG-035 → AG-039 → AG-044 → AG-050",
+   "ancienne_duree_h": 21.0,
+   "nouveau": "AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-050",
+   "nouvelle_duree_h": 27.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-025",
+   "destination": "AG-043",
+   "colis": 6,
+   "ancien": "AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-043",
+   "ancienne_duree_h": 22.0,
+   "nouveau": "AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-043",
+   "nouvelle_duree_h": 23.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-025",
+   "destination": "AG-046",
+   "colis": 6,
+   "ancien": "AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-046",
+   "ancienne_duree_h": 26.0,
+   "nouveau": "AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-046",
+   "nouvelle_duree_h": 27.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-044",
+   "destination": "AG-009",
+   "colis": 6,
+   "ancien": "AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-009",
+   "ancienne_duree_h": 23.0,
+   "nouveau": "AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-009",
+   "nouvelle_duree_h": 24.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-044",
+   "destination": "AG-025",
+   "colis": 6,
+   "ancien": "AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-025",
+   "ancienne_duree_h": 24.0,
+   "nouveau": "AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-025",
+   "nouvelle_duree_h": 25.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-020",
+   "destination": "AG-035",
+   "colis": 5,
+   "ancien": "AG-020 → AG-015 → AG-035",
+   "ancienne_duree_h": 11.5,
+   "nouveau": "AG-020 → AG-015 → AG-001 → AG-035",
+   "nouvelle_duree_h": 17.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-020",
+   "destination": "AG-037",
+   "colis": 5,
+   "ancien": "AG-020 → AG-015 → AG-035 → AG-037",
+   "ancienne_duree_h": 13.5,
+   "nouveau": "AG-020 → AG-015 → AG-001 → AG-035 → AG-037",
+   "nouvelle_duree_h": 19.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-020",
+   "destination": "AG-040",
+   "colis": 5,
+   "ancien": "AG-020 → AG-015 → AG-035 → AG-039 → AG-040",
+   "ancienne_duree_h": 18.0,
+   "nouveau": "AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-040",
+   "nouvelle_duree_h": 24.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-020",
+   "destination": "AG-045",
+   "colis": 5,
+   "ancien": "AG-020 → AG-015 → AG-035 → AG-039 → AG-044 → AG-045",
+   "ancienne_duree_h": 21.5,
+   "nouveau": "AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-045",
+   "nouvelle_duree_h": 27.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-025",
+   "destination": "AG-037",
+   "colis": 5,
+   "ancien": "AG-025 → AG-008 → AG-015 → AG-035 → AG-037",
+   "ancienne_duree_h": 17.5,
+   "nouveau": "AG-025 → AG-008 → AG-001 → AG-035 → AG-037",
+   "nouvelle_duree_h": 18.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-025",
+   "destination": "AG-042",
+   "colis": 5,
+   "ancien": "AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-042",
+   "ancienne_duree_h": 21.5,
+   "nouveau": "AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-042",
+   "nouvelle_duree_h": 22.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-025",
+   "destination": "AG-049",
+   "colis": 5,
+   "ancien": "AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-049",
+   "ancienne_duree_h": 26.0,
+   "nouveau": "AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-049",
+   "nouvelle_duree_h": 27.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-044",
+   "destination": "AG-016",
+   "colis": 5,
+   "ancien": "AG-044 → AG-039 → AG-035 → AG-015 → AG-016",
+   "ancienne_duree_h": 19.0,
+   "nouveau": "AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-016",
+   "nouvelle_duree_h": 25.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-017",
+   "destination": "AG-043",
+   "colis": 4,
+   "ancien": "AG-017 → AG-015 → AG-035 → AG-039 → AG-043",
+   "ancienne_duree_h": 17.5,
+   "nouveau": "AG-017 → AG-015 → AG-001 → AG-035 → AG-039 → AG-043",
+   "nouvelle_duree_h": 23.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-020",
+   "destination": "AG-039",
+   "colis": 4,
+   "ancien": "AG-020 → AG-015 → AG-035 → AG-039",
+   "ancienne_duree_h": 16.5,
+   "nouveau": "AG-020 → AG-015 → AG-001 → AG-035 → AG-039",
+   "nouvelle_duree_h": 22.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-020",
+   "destination": "AG-046",
+   "colis": 4,
+   "ancien": "AG-020 → AG-015 → AG-035 → AG-039 → AG-044 → AG-046",
+   "ancienne_duree_h": 22.0,
+   "nouveau": "AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-046",
+   "nouvelle_duree_h": 28.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-023",
+   "destination": "AG-046",
+   "colis": 4,
+   "ancien": "AG-023 → AG-020 → AG-015 → AG-035 → AG-039 → AG-044 → AG-046",
+   "ancienne_duree_h": 23.0,
+   "nouveau": "AG-023 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-046",
+   "nouvelle_duree_h": 29.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-025",
+   "destination": "AG-045",
+   "colis": 4,
+   "ancien": "AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-045",
+   "ancienne_duree_h": 25.5,
+   "nouveau": "AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-045",
+   "nouvelle_duree_h": 26.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-038",
+   "destination": "AG-016",
+   "colis": 4,
+   "ancien": "AG-038 → AG-035 → AG-015 → AG-016",
+   "ancienne_duree_h": 11.5,
+   "nouveau": "AG-038 → AG-035 → AG-001 → AG-015 → AG-016",
+   "nouvelle_duree_h": 17.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-044",
+   "destination": "AG-017",
+   "colis": 4,
+   "ancien": "AG-044 → AG-039 → AG-035 → AG-015 → AG-017",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-017",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-044",
+   "destination": "AG-019",
+   "colis": 4,
+   "ancien": "AG-044 → AG-039 → AG-035 → AG-015 → AG-019",
+   "ancienne_duree_h": 19.0,
+   "nouveau": "AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-019",
+   "nouvelle_duree_h": 25.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-049",
+   "destination": "AG-025",
+   "colis": 4,
+   "ancien": "AG-049 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-025",
+   "ancienne_duree_h": 26.0,
+   "nouveau": "AG-049 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-025",
+   "nouvelle_duree_h": 27.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-010",
+   "destination": "AG-039",
+   "colis": 3,
+   "ancien": "AG-010 → AG-008 → AG-015 → AG-035 → AG-039",
+   "ancienne_duree_h": 20.0,
+   "nouveau": "AG-010 → AG-008 → AG-001 → AG-035 → AG-039",
+   "nouvelle_duree_h": 21.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-012",
+   "destination": "AG-043",
+   "colis": 3,
+   "ancien": "AG-012 → AG-008 → AG-015 → AG-035 → AG-039 → AG-043",
+   "ancienne_duree_h": 21.0,
+   "nouveau": "AG-012 → AG-008 → AG-001 → AG-035 → AG-039 → AG-043",
+   "nouvelle_duree_h": 22.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-013",
+   "destination": "AG-036",
+   "colis": 3,
+   "ancien": "AG-013 → AG-008 → AG-015 → AG-035 → AG-036",
+   "ancienne_duree_h": 16.5,
+   "nouveau": "AG-013 → AG-008 → AG-001 → AG-035 → AG-036",
+   "nouvelle_duree_h": 17.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-013",
+   "destination": "AG-038",
+   "colis": 3,
+   "ancien": "AG-013 → AG-008 → AG-015 → AG-035 → AG-038",
+   "ancienne_duree_h": 16.0,
+   "nouveau": "AG-013 → AG-008 → AG-001 → AG-035 → AG-038",
+   "nouvelle_duree_h": 17.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-013",
+   "destination": "AG-041",
+   "colis": 3,
+   "ancien": "AG-013 → AG-008 → AG-015 → AG-035 → AG-039 → AG-041",
+   "ancienne_duree_h": 22.0,
+   "nouveau": "AG-013 → AG-008 → AG-001 → AG-035 → AG-039 → AG-041",
+   "nouvelle_duree_h": 23.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-014",
+   "destination": "AG-036",
+   "colis": 3,
+   "ancien": "AG-014 → AG-008 → AG-015 → AG-035 → AG-036",
+   "ancienne_duree_h": 15.5,
+   "nouveau": "AG-014 → AG-008 → AG-001 → AG-035 → AG-036",
+   "nouvelle_duree_h": 16.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-014",
+   "destination": "AG-050",
+   "colis": 3,
+   "ancien": "AG-014 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-050",
+   "ancienne_duree_h": 23.5,
+   "nouveau": "AG-014 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-050",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-017",
+   "destination": "AG-037",
+   "colis": 3,
+   "ancien": "AG-017 → AG-015 → AG-035 → AG-037",
+   "ancienne_duree_h": 13.0,
+   "nouveau": "AG-017 → AG-015 → AG-001 → AG-035 → AG-037",
+   "nouvelle_duree_h": 19.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-017",
+   "destination": "AG-049",
+   "colis": 3,
+   "ancien": "AG-017 → AG-015 → AG-035 → AG-039 → AG-044 → AG-049",
+   "ancienne_duree_h": 21.5,
+   "nouveau": "AG-017 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-049",
+   "nouvelle_duree_h": 27.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-018",
+   "destination": "AG-046",
+   "colis": 3,
+   "ancien": "AG-018 → AG-015 → AG-035 → AG-039 → AG-044 → AG-046",
+   "ancienne_duree_h": 20.5,
+   "nouveau": "AG-018 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-046",
+   "nouvelle_duree_h": 26.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-021",
+   "destination": "AG-042",
+   "colis": 3,
+   "ancien": "AG-021 → AG-020 → AG-015 → AG-035 → AG-039 → AG-042",
+   "ancienne_duree_h": 19.0,
+   "nouveau": "AG-021 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-042",
+   "nouvelle_duree_h": 25.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-021",
+   "destination": "AG-046",
+   "colis": 3,
+   "ancien": "AG-021 → AG-020 → AG-015 → AG-035 → AG-039 → AG-044 → AG-046",
+   "ancienne_duree_h": 23.5,
+   "nouveau": "AG-021 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-046",
+   "nouvelle_duree_h": 29.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-024",
+   "destination": "AG-039",
+   "colis": 3,
+   "ancien": "AG-024 → AG-020 → AG-015 → AG-035 → AG-039",
+   "ancienne_duree_h": 18.0,
+   "nouveau": "AG-024 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039",
+   "nouvelle_duree_h": 24.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-025",
+   "destination": "AG-035",
+   "colis": 3,
+   "ancien": "AG-025 → AG-008 → AG-015 → AG-035",
+   "ancienne_duree_h": 15.5,
+   "nouveau": "AG-025 → AG-008 → AG-001 → AG-035",
+   "nouvelle_duree_h": 16.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-025",
+   "destination": "AG-038",
+   "colis": 3,
+   "ancien": "AG-025 → AG-008 → AG-015 → AG-035 → AG-038",
+   "ancienne_duree_h": 16.5,
+   "nouveau": "AG-025 → AG-008 → AG-001 → AG-035 → AG-038",
+   "nouvelle_duree_h": 17.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-025",
+   "destination": "AG-039",
+   "colis": 3,
+   "ancien": "AG-025 → AG-008 → AG-015 → AG-035 → AG-039",
+   "ancienne_duree_h": 20.5,
+   "nouveau": "AG-025 → AG-008 → AG-001 → AG-035 → AG-039",
+   "nouvelle_duree_h": 21.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-025",
+   "destination": "AG-041",
+   "colis": 3,
+   "ancien": "AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-041",
+   "ancienne_duree_h": 22.5,
+   "nouveau": "AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-041",
+   "nouvelle_duree_h": 23.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-026",
+   "destination": "AG-039",
+   "colis": 3,
+   "ancien": "AG-026 → AG-025 → AG-008 → AG-015 → AG-035 → AG-039",
+   "ancienne_duree_h": 22.0,
+   "nouveau": "AG-026 → AG-025 → AG-008 → AG-001 → AG-035 → AG-039",
+   "nouvelle_duree_h": 23.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-026",
+   "destination": "AG-042",
+   "colis": 3,
+   "ancien": "AG-026 → AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-042",
+   "ancienne_duree_h": 23.0,
+   "nouveau": "AG-026 → AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-042",
+   "nouvelle_duree_h": 24.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-037",
+   "destination": "AG-011",
+   "colis": 3,
+   "ancien": "AG-037 → AG-035 → AG-015 → AG-008 → AG-011",
+   "ancienne_duree_h": 16.0,
+   "nouveau": "AG-037 → AG-035 → AG-001 → AG-008 → AG-011",
+   "nouvelle_duree_h": 17.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-037",
+   "destination": "AG-016",
+   "colis": 3,
+   "ancien": "AG-037 → AG-035 → AG-015 → AG-016",
+   "ancienne_duree_h": 12.5,
+   "nouveau": "AG-037 → AG-035 → AG-001 → AG-015 → AG-016",
+   "nouvelle_duree_h": 18.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-037",
+   "destination": "AG-018",
+   "colis": 3,
+   "ancien": "AG-037 → AG-035 → AG-015 → AG-018",
+   "ancienne_duree_h": 12.0,
+   "nouveau": "AG-037 → AG-035 → AG-001 → AG-015 → AG-018",
+   "nouvelle_duree_h": 18.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-038",
+   "destination": "AG-027",
+   "colis": 3,
+   "ancien": "AG-038 → AG-035 → AG-015 → AG-008 → AG-025 → AG-027",
+   "ancienne_duree_h": 18.5,
+   "nouveau": "AG-038 → AG-035 → AG-001 → AG-008 → AG-025 → AG-027",
+   "nouvelle_duree_h": 19.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-040",
+   "destination": "AG-011",
+   "colis": 3,
+   "ancien": "AG-040 → AG-039 → AG-035 → AG-015 → AG-008 → AG-011",
+   "ancienne_duree_h": 20.5,
+   "nouveau": "AG-040 → AG-039 → AG-035 → AG-001 → AG-008 → AG-011",
+   "nouvelle_duree_h": 21.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-040",
+   "destination": "AG-015",
+   "colis": 3,
+   "ancien": "AG-040 → AG-039 → AG-035 → AG-015",
+   "ancienne_duree_h": 15.5,
+   "nouveau": "AG-040 → AG-039 → AG-035 → AG-001 → AG-015",
+   "nouvelle_duree_h": 21.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-042",
+   "destination": "AG-011",
+   "colis": 3,
+   "ancien": "AG-042 → AG-039 → AG-035 → AG-015 → AG-008 → AG-011",
+   "ancienne_duree_h": 20.0,
+   "nouveau": "AG-042 → AG-039 → AG-035 → AG-001 → AG-008 → AG-011",
+   "nouvelle_duree_h": 21.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-042",
+   "destination": "AG-014",
+   "colis": 3,
+   "ancien": "AG-042 → AG-039 → AG-035 → AG-015 → AG-008 → AG-014",
+   "ancienne_duree_h": 20.0,
+   "nouveau": "AG-042 → AG-039 → AG-035 → AG-001 → AG-008 → AG-014",
+   "nouvelle_duree_h": 21.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-042",
+   "destination": "AG-023",
+   "colis": 3,
+   "ancien": "AG-042 → AG-039 → AG-035 → AG-015 → AG-020 → AG-023",
+   "ancienne_duree_h": 18.5,
+   "nouveau": "AG-042 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-023",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-043",
+   "destination": "AG-011",
+   "colis": 3,
+   "ancien": "AG-043 → AG-039 → AG-035 → AG-015 → AG-008 → AG-011",
+   "ancienne_duree_h": 20.5,
+   "nouveau": "AG-043 → AG-039 → AG-035 → AG-001 → AG-008 → AG-011",
+   "nouvelle_duree_h": 21.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-045",
+   "destination": "AG-020",
+   "colis": 3,
+   "ancien": "AG-045 → AG-044 → AG-039 → AG-035 → AG-015 → AG-020",
+   "ancienne_duree_h": 21.5,
+   "nouveau": "AG-045 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020",
+   "nouvelle_duree_h": 27.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-046",
+   "destination": "AG-008",
+   "colis": 3,
+   "ancien": "AG-046 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008",
+   "ancienne_duree_h": 23.5,
+   "nouveau": "AG-046 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-046",
+   "destination": "AG-009",
+   "colis": 3,
+   "ancien": "AG-046 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-009",
+   "ancienne_duree_h": 25.0,
+   "nouveau": "AG-046 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-009",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-046",
+   "destination": "AG-012",
+   "colis": 3,
+   "ancien": "AG-046 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-012",
+   "ancienne_duree_h": 25.0,
+   "nouveau": "AG-046 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-012",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-046",
+   "destination": "AG-013",
+   "colis": 3,
+   "ancien": "AG-046 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-013",
+   "ancienne_duree_h": 25.5,
+   "nouveau": "AG-046 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-013",
+   "nouvelle_duree_h": 26.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-050",
+   "destination": "AG-013",
+   "colis": 3,
+   "ancien": "AG-050 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-013",
+   "ancienne_duree_h": 24.5,
+   "nouveau": "AG-050 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-013",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-050",
+   "destination": "AG-017",
+   "colis": 3,
+   "ancien": "AG-050 → AG-044 → AG-039 → AG-035 → AG-015 → AG-017",
+   "ancienne_duree_h": 20.5,
+   "nouveau": "AG-050 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-017",
+   "nouvelle_duree_h": 26.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-009",
+   "destination": "AG-037",
+   "colis": 2,
+   "ancien": "AG-009 → AG-008 → AG-015 → AG-035 → AG-037",
+   "ancienne_duree_h": 16.5,
+   "nouveau": "AG-009 → AG-008 → AG-001 → AG-035 → AG-037",
+   "nouvelle_duree_h": 17.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-009",
+   "destination": "AG-041",
+   "colis": 2,
+   "ancien": "AG-009 → AG-008 → AG-015 → AG-035 → AG-039 → AG-041",
+   "ancienne_duree_h": 21.5,
+   "nouveau": "AG-009 → AG-008 → AG-001 → AG-035 → AG-039 → AG-041",
+   "nouvelle_duree_h": 22.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-009",
+   "destination": "AG-045",
+   "colis": 2,
+   "ancien": "AG-009 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-045",
+   "ancienne_duree_h": 24.5,
+   "nouveau": "AG-009 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-045",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-010",
+   "destination": "AG-041",
+   "colis": 2,
+   "ancien": "AG-010 → AG-008 → AG-015 → AG-035 → AG-039 → AG-041",
+   "ancienne_duree_h": 22.0,
+   "nouveau": "AG-010 → AG-008 → AG-001 → AG-035 → AG-039 → AG-041",
+   "nouvelle_duree_h": 23.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-010",
+   "destination": "AG-044",
+   "colis": 2,
+   "ancien": "AG-010 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044",
+   "ancienne_duree_h": 23.5,
+   "nouveau": "AG-010 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-010",
+   "destination": "AG-045",
+   "colis": 2,
+   "ancien": "AG-010 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-045",
+   "ancienne_duree_h": 25.0,
+   "nouveau": "AG-010 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-045",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-010",
+   "destination": "AG-047",
+   "colis": 2,
+   "ancien": "AG-010 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-047",
+   "ancienne_duree_h": 24.5,
+   "nouveau": "AG-010 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-047",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-011",
+   "destination": "AG-035",
+   "colis": 2,
+   "ancien": "AG-011 → AG-008 → AG-015 → AG-035",
+   "ancienne_duree_h": 14.0,
+   "nouveau": "AG-011 → AG-008 → AG-001 → AG-035",
+   "nouvelle_duree_h": 15.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-011",
+   "destination": "AG-036",
+   "colis": 2,
+   "ancien": "AG-011 → AG-008 → AG-015 → AG-035 → AG-036",
+   "ancienne_duree_h": 15.5,
+   "nouveau": "AG-011 → AG-008 → AG-001 → AG-035 → AG-036",
+   "nouvelle_duree_h": 16.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-012",
+   "destination": "AG-038",
+   "colis": 2,
+   "ancien": "AG-012 → AG-008 → AG-015 → AG-035 → AG-038",
+   "ancienne_duree_h": 15.5,
+   "nouveau": "AG-012 → AG-008 → AG-001 → AG-035 → AG-038",
+   "nouvelle_duree_h": 16.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-013",
+   "destination": "AG-044",
+   "colis": 2,
+   "ancien": "AG-013 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044",
+   "ancienne_duree_h": 23.5,
+   "nouveau": "AG-013 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-013",
+   "destination": "AG-047",
+   "colis": 2,
+   "ancien": "AG-013 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-047",
+   "ancienne_duree_h": 24.5,
+   "nouveau": "AG-013 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-047",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-014",
+   "destination": "AG-035",
+   "colis": 2,
+   "ancien": "AG-014 → AG-008 → AG-015 → AG-035",
+   "ancienne_duree_h": 14.0,
+   "nouveau": "AG-014 → AG-008 → AG-001 → AG-035",
+   "nouvelle_duree_h": 15.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-014",
+   "destination": "AG-037",
+   "colis": 2,
+   "ancien": "AG-014 → AG-008 → AG-015 → AG-035 → AG-037",
+   "ancienne_duree_h": 16.0,
+   "nouveau": "AG-014 → AG-008 → AG-001 → AG-035 → AG-037",
+   "nouvelle_duree_h": 17.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-014",
+   "destination": "AG-038",
+   "colis": 2,
+   "ancien": "AG-014 → AG-008 → AG-015 → AG-035 → AG-038",
+   "ancienne_duree_h": 15.0,
+   "nouveau": "AG-014 → AG-008 → AG-001 → AG-035 → AG-038",
+   "nouvelle_duree_h": 16.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-014",
+   "destination": "AG-039",
+   "colis": 2,
+   "ancien": "AG-014 → AG-008 → AG-015 → AG-035 → AG-039",
+   "ancienne_duree_h": 19.0,
+   "nouveau": "AG-014 → AG-008 → AG-001 → AG-035 → AG-039",
+   "nouvelle_duree_h": 20.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-016",
+   "destination": "AG-044",
+   "colis": 2,
+   "ancien": "AG-016 → AG-015 → AG-035 → AG-039 → AG-044",
+   "ancienne_duree_h": 19.0,
+   "nouveau": "AG-016 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044",
+   "nouvelle_duree_h": 25.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-017",
+   "destination": "AG-035",
+   "colis": 2,
+   "ancien": "AG-017 → AG-015 → AG-035",
+   "ancienne_duree_h": 11.0,
+   "nouveau": "AG-017 → AG-015 → AG-001 → AG-035",
+   "nouvelle_duree_h": 17.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-017",
+   "destination": "AG-036",
+   "colis": 2,
+   "ancien": "AG-017 → AG-015 → AG-035 → AG-036",
+   "ancienne_duree_h": 12.5,
+   "nouveau": "AG-017 → AG-015 → AG-001 → AG-035 → AG-036",
+   "nouvelle_duree_h": 18.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-017",
+   "destination": "AG-039",
+   "colis": 2,
+   "ancien": "AG-017 → AG-015 → AG-035 → AG-039",
+   "ancienne_duree_h": 16.0,
+   "nouveau": "AG-017 → AG-015 → AG-001 → AG-035 → AG-039",
+   "nouvelle_duree_h": 22.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-017",
+   "destination": "AG-044",
+   "colis": 2,
+   "ancien": "AG-017 → AG-015 → AG-035 → AG-039 → AG-044",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-017 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-017",
+   "destination": "AG-047",
+   "colis": 2,
+   "ancien": "AG-017 → AG-015 → AG-035 → AG-039 → AG-044 → AG-047",
+   "ancienne_duree_h": 20.5,
+   "nouveau": "AG-017 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-047",
+   "nouvelle_duree_h": 26.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-018",
+   "destination": "AG-035",
+   "colis": 2,
+   "ancien": "AG-018 → AG-015 → AG-035",
+   "ancienne_duree_h": 10.0,
+   "nouveau": "AG-018 → AG-015 → AG-001 → AG-035",
+   "nouvelle_duree_h": 16.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-018",
+   "destination": "AG-047",
+   "colis": 2,
+   "ancien": "AG-018 → AG-015 → AG-035 → AG-039 → AG-044 → AG-047",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-018 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-047",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-018",
+   "destination": "AG-048",
+   "colis": 2,
+   "ancien": "AG-018 → AG-015 → AG-035 → AG-039 → AG-044 → AG-048",
+   "ancienne_duree_h": 20.0,
+   "nouveau": "AG-018 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-048",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-019",
+   "destination": "AG-035",
+   "colis": 2,
+   "ancien": "AG-019 → AG-015 → AG-035",
+   "ancienne_duree_h": 10.5,
+   "nouveau": "AG-019 → AG-015 → AG-001 → AG-035",
+   "nouvelle_duree_h": 16.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-019",
+   "destination": "AG-037",
+   "colis": 2,
+   "ancien": "AG-019 → AG-015 → AG-035 → AG-037",
+   "ancienne_duree_h": 12.5,
+   "nouveau": "AG-019 → AG-015 → AG-001 → AG-035 → AG-037",
+   "nouvelle_duree_h": 18.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-020",
+   "destination": "AG-038",
+   "colis": 2,
+   "ancien": "AG-020 → AG-015 → AG-035 → AG-038",
+   "ancienne_duree_h": 12.5,
+   "nouveau": "AG-020 → AG-015 → AG-001 → AG-035 → AG-038",
+   "nouvelle_duree_h": 18.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-020",
+   "destination": "AG-041",
+   "colis": 2,
+   "ancien": "AG-020 → AG-015 → AG-035 → AG-039 → AG-041",
+   "ancienne_duree_h": 18.5,
+   "nouveau": "AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-041",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-022",
+   "destination": "AG-039",
+   "colis": 2,
+   "ancien": "AG-022 → AG-020 → AG-015 → AG-035 → AG-039",
+   "ancienne_duree_h": 18.5,
+   "nouveau": "AG-022 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-022",
+   "destination": "AG-040",
+   "colis": 2,
+   "ancien": "AG-022 → AG-020 → AG-015 → AG-035 → AG-039 → AG-040",
+   "ancienne_duree_h": 20.0,
+   "nouveau": "AG-022 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-040",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-022",
+   "destination": "AG-041",
+   "colis": 2,
+   "ancien": "AG-022 → AG-020 → AG-015 → AG-035 → AG-039 → AG-041",
+   "ancienne_duree_h": 20.5,
+   "nouveau": "AG-022 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-041",
+   "nouvelle_duree_h": 26.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-022",
+   "destination": "AG-042",
+   "colis": 2,
+   "ancien": "AG-022 → AG-020 → AG-015 → AG-035 → AG-039 → AG-042",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-022 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-042",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-022",
+   "destination": "AG-044",
+   "colis": 2,
+   "ancien": "AG-022 → AG-020 → AG-015 → AG-035 → AG-039 → AG-044",
+   "ancienne_duree_h": 22.0,
+   "nouveau": "AG-022 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044",
+   "nouvelle_duree_h": 28.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-023",
+   "destination": "AG-036",
+   "colis": 2,
+   "ancien": "AG-023 → AG-020 → AG-015 → AG-035 → AG-036",
+   "ancienne_duree_h": 14.0,
+   "nouveau": "AG-023 → AG-020 → AG-015 → AG-001 → AG-035 → AG-036",
+   "nouvelle_duree_h": 20.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-023",
+   "destination": "AG-041",
+   "colis": 2,
+   "ancien": "AG-023 → AG-020 → AG-015 → AG-035 → AG-039 → AG-041",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-023 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-041",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-025",
+   "destination": "AG-048",
+   "colis": 2,
+   "ancien": "AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-048",
+   "ancienne_duree_h": 25.5,
+   "nouveau": "AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-048",
+   "nouvelle_duree_h": 26.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-025",
+   "destination": "AG-050",
+   "colis": 2,
+   "ancien": "AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-050",
+   "ancienne_duree_h": 25.0,
+   "nouveau": "AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-050",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-027",
+   "destination": "AG-049",
+   "colis": 2,
+   "ancien": "AG-027 → AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-049",
+   "ancienne_duree_h": 28.0,
+   "nouveau": "AG-027 → AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-049",
+   "nouvelle_duree_h": 29.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-027",
+   "destination": "AG-050",
+   "colis": 2,
+   "ancien": "AG-027 → AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-050",
+   "ancienne_duree_h": 27.0,
+   "nouveau": "AG-027 → AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-050",
+   "nouvelle_duree_h": 28.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-028",
+   "destination": "AG-037",
+   "colis": 2,
+   "ancien": "AG-028 → AG-025 → AG-008 → AG-015 → AG-035 → AG-037",
+   "ancienne_duree_h": 18.5,
+   "nouveau": "AG-028 → AG-025 → AG-008 → AG-001 → AG-035 → AG-037",
+   "nouvelle_duree_h": 19.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-028",
+   "destination": "AG-048",
+   "colis": 2,
+   "ancien": "AG-028 → AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-048",
+   "ancienne_duree_h": 26.5,
+   "nouveau": "AG-028 → AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-048",
+   "nouvelle_duree_h": 27.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-036",
+   "destination": "AG-008",
+   "colis": 2,
+   "ancien": "AG-036 → AG-035 → AG-015 → AG-008",
+   "ancienne_duree_h": 14.5,
+   "nouveau": "AG-036 → AG-035 → AG-001 → AG-008",
+   "nouvelle_duree_h": 15.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-036",
+   "destination": "AG-009",
+   "colis": 2,
+   "ancien": "AG-036 → AG-035 → AG-015 → AG-008 → AG-009",
+   "ancienne_duree_h": 16.0,
+   "nouveau": "AG-036 → AG-035 → AG-001 → AG-008 → AG-009",
+   "nouvelle_duree_h": 17.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-036",
+   "destination": "AG-011",
+   "colis": 2,
+   "ancien": "AG-036 → AG-035 → AG-015 → AG-008 → AG-011",
+   "ancienne_duree_h": 15.5,
+   "nouveau": "AG-036 → AG-035 → AG-001 → AG-008 → AG-011",
+   "nouvelle_duree_h": 16.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-036",
+   "destination": "AG-019",
+   "colis": 2,
+   "ancien": "AG-036 → AG-035 → AG-015 → AG-019",
+   "ancienne_duree_h": 12.0,
+   "nouveau": "AG-036 → AG-035 → AG-001 → AG-015 → AG-019",
+   "nouvelle_duree_h": 18.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-036",
+   "destination": "AG-024",
+   "colis": 2,
+   "ancien": "AG-036 → AG-035 → AG-015 → AG-020 → AG-024",
+   "ancienne_duree_h": 14.5,
+   "nouveau": "AG-036 → AG-035 → AG-001 → AG-015 → AG-020 → AG-024",
+   "nouvelle_duree_h": 20.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-037",
+   "destination": "AG-010",
+   "colis": 2,
+   "ancien": "AG-037 → AG-035 → AG-015 → AG-008 → AG-010",
+   "ancienne_duree_h": 17.0,
+   "nouveau": "AG-037 → AG-035 → AG-001 → AG-008 → AG-010",
+   "nouvelle_duree_h": 18.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-037",
+   "destination": "AG-017",
+   "colis": 2,
+   "ancien": "AG-037 → AG-035 → AG-015 → AG-017",
+   "ancienne_duree_h": 13.0,
+   "nouveau": "AG-037 → AG-035 → AG-001 → AG-015 → AG-017",
+   "nouvelle_duree_h": 19.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-037",
+   "destination": "AG-019",
+   "colis": 2,
+   "ancien": "AG-037 → AG-035 → AG-015 → AG-019",
+   "ancienne_duree_h": 12.5,
+   "nouveau": "AG-037 → AG-035 → AG-001 → AG-015 → AG-019",
+   "nouvelle_duree_h": 18.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-038",
+   "destination": "AG-017",
+   "colis": 2,
+   "ancien": "AG-038 → AG-035 → AG-015 → AG-017",
+   "ancienne_duree_h": 12.0,
+   "nouveau": "AG-038 → AG-035 → AG-001 → AG-015 → AG-017",
+   "nouvelle_duree_h": 18.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-038",
+   "destination": "AG-026",
+   "colis": 2,
+   "ancien": "AG-038 → AG-035 → AG-015 → AG-008 → AG-025 → AG-026",
+   "ancienne_duree_h": 18.0,
+   "nouveau": "AG-038 → AG-035 → AG-001 → AG-008 → AG-025 → AG-026",
+   "nouvelle_duree_h": 19.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-040",
+   "destination": "AG-008",
+   "colis": 2,
+   "ancien": "AG-040 → AG-039 → AG-035 → AG-015 → AG-008",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-040 → AG-039 → AG-035 → AG-001 → AG-008",
+   "nouvelle_duree_h": 20.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-040",
+   "destination": "AG-010",
+   "colis": 2,
+   "ancien": "AG-040 → AG-039 → AG-035 → AG-015 → AG-008 → AG-010",
+   "ancienne_duree_h": 21.5,
+   "nouveau": "AG-040 → AG-039 → AG-035 → AG-001 → AG-008 → AG-010",
+   "nouvelle_duree_h": 22.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-040",
+   "destination": "AG-012",
+   "colis": 2,
+   "ancien": "AG-040 → AG-039 → AG-035 → AG-015 → AG-008 → AG-012",
+   "ancienne_duree_h": 21.0,
+   "nouveau": "AG-040 → AG-039 → AG-035 → AG-001 → AG-008 → AG-012",
+   "nouvelle_duree_h": 22.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-040",
+   "destination": "AG-017",
+   "colis": 2,
+   "ancien": "AG-040 → AG-039 → AG-035 → AG-015 → AG-017",
+   "ancienne_duree_h": 17.5,
+   "nouveau": "AG-040 → AG-039 → AG-035 → AG-001 → AG-015 → AG-017",
+   "nouvelle_duree_h": 23.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-040",
+   "destination": "AG-023",
+   "colis": 2,
+   "ancien": "AG-040 → AG-039 → AG-035 → AG-015 → AG-020 → AG-023",
+   "ancienne_duree_h": 19.0,
+   "nouveau": "AG-040 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-023",
+   "nouvelle_duree_h": 25.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-041",
+   "destination": "AG-014",
+   "colis": 2,
+   "ancien": "AG-041 → AG-039 → AG-035 → AG-015 → AG-008 → AG-014",
+   "ancienne_duree_h": 21.0,
+   "nouveau": "AG-041 → AG-039 → AG-035 → AG-001 → AG-008 → AG-014",
+   "nouvelle_duree_h": 22.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-041",
+   "destination": "AG-016",
+   "colis": 2,
+   "ancien": "AG-041 → AG-039 → AG-035 → AG-015 → AG-016",
+   "ancienne_duree_h": 17.5,
+   "nouveau": "AG-041 → AG-039 → AG-035 → AG-001 → AG-015 → AG-016",
+   "nouvelle_duree_h": 23.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-042",
+   "destination": "AG-010",
+   "colis": 2,
+   "ancien": "AG-042 → AG-039 → AG-035 → AG-015 → AG-008 → AG-010",
+   "ancienne_duree_h": 21.0,
+   "nouveau": "AG-042 → AG-039 → AG-035 → AG-001 → AG-008 → AG-010",
+   "nouvelle_duree_h": 22.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-042",
+   "destination": "AG-013",
+   "colis": 2,
+   "ancien": "AG-042 → AG-039 → AG-035 → AG-015 → AG-008 → AG-013",
+   "ancienne_duree_h": 21.0,
+   "nouveau": "AG-042 → AG-039 → AG-035 → AG-001 → AG-008 → AG-013",
+   "nouvelle_duree_h": 22.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-042",
+   "destination": "AG-024",
+   "colis": 2,
+   "ancien": "AG-042 → AG-039 → AG-035 → AG-015 → AG-020 → AG-024",
+   "ancienne_duree_h": 19.0,
+   "nouveau": "AG-042 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-024",
+   "nouvelle_duree_h": 25.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-043",
+   "destination": "AG-009",
+   "colis": 2,
+   "ancien": "AG-043 → AG-039 → AG-035 → AG-015 → AG-008 → AG-009",
+   "ancienne_duree_h": 21.0,
+   "nouveau": "AG-043 → AG-039 → AG-035 → AG-001 → AG-008 → AG-009",
+   "nouvelle_duree_h": 22.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-043",
+   "destination": "AG-010",
+   "colis": 2,
+   "ancien": "AG-043 → AG-039 → AG-035 → AG-015 → AG-008 → AG-010",
+   "ancienne_duree_h": 21.5,
+   "nouveau": "AG-043 → AG-039 → AG-035 → AG-001 → AG-008 → AG-010",
+   "nouvelle_duree_h": 22.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-043",
+   "destination": "AG-012",
+   "colis": 2,
+   "ancien": "AG-043 → AG-039 → AG-035 → AG-015 → AG-008 → AG-012",
+   "ancienne_duree_h": 21.0,
+   "nouveau": "AG-043 → AG-039 → AG-035 → AG-001 → AG-008 → AG-012",
+   "nouvelle_duree_h": 22.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-043",
+   "destination": "AG-019",
+   "colis": 2,
+   "ancien": "AG-043 → AG-039 → AG-035 → AG-015 → AG-019",
+   "ancienne_duree_h": 17.0,
+   "nouveau": "AG-043 → AG-039 → AG-035 → AG-001 → AG-015 → AG-019",
+   "nouvelle_duree_h": 23.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-043",
+   "destination": "AG-023",
+   "colis": 2,
+   "ancien": "AG-043 → AG-039 → AG-035 → AG-015 → AG-020 → AG-023",
+   "ancienne_duree_h": 19.0,
+   "nouveau": "AG-043 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-023",
+   "nouvelle_duree_h": 25.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-043",
+   "destination": "AG-024",
+   "colis": 2,
+   "ancien": "AG-043 → AG-039 → AG-035 → AG-015 → AG-020 → AG-024",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-043 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-024",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-043",
+   "destination": "AG-025",
+   "colis": 2,
+   "ancien": "AG-043 → AG-039 → AG-035 → AG-015 → AG-008 → AG-025",
+   "ancienne_duree_h": 22.0,
+   "nouveau": "AG-043 → AG-039 → AG-035 → AG-001 → AG-008 → AG-025",
+   "nouvelle_duree_h": 23.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-043",
+   "destination": "AG-028",
+   "colis": 2,
+   "ancien": "AG-043 → AG-039 → AG-035 → AG-015 → AG-008 → AG-025 → AG-028",
+   "ancienne_duree_h": 23.0,
+   "nouveau": "AG-043 → AG-039 → AG-035 → AG-001 → AG-008 → AG-025 → AG-028",
+   "nouvelle_duree_h": 24.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-045",
+   "destination": "AG-018",
+   "colis": 2,
+   "ancien": "AG-045 → AG-044 → AG-039 → AG-035 → AG-015 → AG-018",
+   "ancienne_duree_h": 20.0,
+   "nouveau": "AG-045 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-018",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-046",
+   "destination": "AG-014",
+   "colis": 2,
+   "ancien": "AG-046 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-014",
+   "ancienne_duree_h": 24.5,
+   "nouveau": "AG-046 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-014",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-046",
+   "destination": "AG-016",
+   "colis": 2,
+   "ancien": "AG-046 → AG-044 → AG-039 → AG-035 → AG-015 → AG-016",
+   "ancienne_duree_h": 21.0,
+   "nouveau": "AG-046 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-016",
+   "nouvelle_duree_h": 27.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-046",
+   "destination": "AG-025",
+   "colis": 2,
+   "ancien": "AG-046 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-025",
+   "ancienne_duree_h": 26.0,
+   "nouveau": "AG-046 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-025",
+   "nouvelle_duree_h": 27.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-047",
+   "destination": "AG-010",
+   "colis": 2,
+   "ancien": "AG-047 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-010",
+   "ancienne_duree_h": 24.5,
+   "nouveau": "AG-047 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-010",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-047",
+   "destination": "AG-012",
+   "colis": 2,
+   "ancien": "AG-047 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-012",
+   "ancienne_duree_h": 24.0,
+   "nouveau": "AG-047 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-012",
+   "nouvelle_duree_h": 25.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-047",
+   "destination": "AG-015",
+   "colis": 2,
+   "ancien": "AG-047 → AG-044 → AG-039 → AG-035 → AG-015",
+   "ancienne_duree_h": 18.5,
+   "nouveau": "AG-047 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-047",
+   "destination": "AG-017",
+   "colis": 2,
+   "ancien": "AG-047 → AG-044 → AG-039 → AG-035 → AG-015 → AG-017",
+   "ancienne_duree_h": 20.5,
+   "nouveau": "AG-047 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-017",
+   "nouvelle_duree_h": 26.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-049",
+   "destination": "AG-028",
+   "colis": 2,
+   "ancien": "AG-049 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-025 → AG-028",
+   "ancienne_duree_h": 27.0,
+   "nouveau": "AG-049 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-025 → AG-028",
+   "nouvelle_duree_h": 28.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-050",
+   "destination": "AG-014",
+   "colis": 2,
+   "ancien": "AG-050 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-014",
+   "ancienne_duree_h": 23.5,
+   "nouveau": "AG-050 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-014",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-050",
+   "destination": "AG-015",
+   "colis": 2,
+   "ancien": "AG-050 → AG-044 → AG-039 → AG-035 → AG-015",
+   "ancienne_duree_h": 18.5,
+   "nouveau": "AG-050 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-050",
+   "destination": "AG-024",
+   "colis": 2,
+   "ancien": "AG-050 → AG-044 → AG-039 → AG-035 → AG-015 → AG-020 → AG-024",
+   "ancienne_duree_h": 22.5,
+   "nouveau": "AG-050 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-024",
+   "nouvelle_duree_h": 28.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-009",
+   "destination": "AG-035",
+   "colis": 1,
+   "ancien": "AG-009 → AG-008 → AG-015 → AG-035",
+   "ancienne_duree_h": 14.5,
+   "nouveau": "AG-009 → AG-008 → AG-001 → AG-035",
+   "nouvelle_duree_h": 15.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-009",
+   "destination": "AG-036",
+   "colis": 1,
+   "ancien": "AG-009 → AG-008 → AG-015 → AG-035 → AG-036",
+   "ancienne_duree_h": 16.0,
+   "nouveau": "AG-009 → AG-008 → AG-001 → AG-035 → AG-036",
+   "nouvelle_duree_h": 17.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-009",
+   "destination": "AG-039",
+   "colis": 1,
+   "ancien": "AG-009 → AG-008 → AG-015 → AG-035 → AG-039",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-009 → AG-008 → AG-001 → AG-035 → AG-039",
+   "nouvelle_duree_h": 20.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-009",
+   "destination": "AG-044",
+   "colis": 1,
+   "ancien": "AG-009 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044",
+   "ancienne_duree_h": 23.0,
+   "nouveau": "AG-009 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044",
+   "nouvelle_duree_h": 24.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-009",
+   "destination": "AG-046",
+   "colis": 1,
+   "ancien": "AG-009 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-046",
+   "ancienne_duree_h": 25.0,
+   "nouveau": "AG-009 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-046",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-009",
+   "destination": "AG-048",
+   "colis": 1,
+   "ancien": "AG-009 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-048",
+   "ancienne_duree_h": 24.5,
+   "nouveau": "AG-009 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-048",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-009",
+   "destination": "AG-049",
+   "colis": 1,
+   "ancien": "AG-009 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-049",
+   "ancienne_duree_h": 25.0,
+   "nouveau": "AG-009 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-049",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-009",
+   "destination": "AG-050",
+   "colis": 1,
+   "ancien": "AG-009 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-050",
+   "ancienne_duree_h": 24.0,
+   "nouveau": "AG-009 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-050",
+   "nouvelle_duree_h": 25.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-010",
+   "destination": "AG-035",
+   "colis": 1,
+   "ancien": "AG-010 → AG-008 → AG-015 → AG-035",
+   "ancienne_duree_h": 15.0,
+   "nouveau": "AG-010 → AG-008 → AG-001 → AG-035",
+   "nouvelle_duree_h": 16.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-010",
+   "destination": "AG-037",
+   "colis": 1,
+   "ancien": "AG-010 → AG-008 → AG-015 → AG-035 → AG-037",
+   "ancienne_duree_h": 17.0,
+   "nouveau": "AG-010 → AG-008 → AG-001 → AG-035 → AG-037",
+   "nouvelle_duree_h": 18.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-010",
+   "destination": "AG-042",
+   "colis": 1,
+   "ancien": "AG-010 → AG-008 → AG-015 → AG-035 → AG-039 → AG-042",
+   "ancienne_duree_h": 21.0,
+   "nouveau": "AG-010 → AG-008 → AG-001 → AG-035 → AG-039 → AG-042",
+   "nouvelle_duree_h": 22.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-011",
+   "destination": "AG-037",
+   "colis": 1,
+   "ancien": "AG-011 → AG-008 → AG-015 → AG-035 → AG-037",
+   "ancienne_duree_h": 16.0,
+   "nouveau": "AG-011 → AG-008 → AG-001 → AG-035 → AG-037",
+   "nouvelle_duree_h": 17.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-011",
+   "destination": "AG-039",
+   "colis": 1,
+   "ancien": "AG-011 → AG-008 → AG-015 → AG-035 → AG-039",
+   "ancienne_duree_h": 19.0,
+   "nouveau": "AG-011 → AG-008 → AG-001 → AG-035 → AG-039",
+   "nouvelle_duree_h": 20.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-011",
+   "destination": "AG-041",
+   "colis": 1,
+   "ancien": "AG-011 → AG-008 → AG-015 → AG-035 → AG-039 → AG-041",
+   "ancienne_duree_h": 21.0,
+   "nouveau": "AG-011 → AG-008 → AG-001 → AG-035 → AG-039 → AG-041",
+   "nouvelle_duree_h": 22.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-011",
+   "destination": "AG-044",
+   "colis": 1,
+   "ancien": "AG-011 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044",
+   "ancienne_duree_h": 22.5,
+   "nouveau": "AG-011 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044",
+   "nouvelle_duree_h": 23.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-011",
+   "destination": "AG-049",
+   "colis": 1,
+   "ancien": "AG-011 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-049",
+   "ancienne_duree_h": 24.5,
+   "nouveau": "AG-011 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-049",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-011",
+   "destination": "AG-050",
+   "colis": 1,
+   "ancien": "AG-011 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-050",
+   "ancienne_duree_h": 23.5,
+   "nouveau": "AG-011 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-050",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-012",
+   "destination": "AG-035",
+   "colis": 1,
+   "ancien": "AG-012 → AG-008 → AG-015 → AG-035",
+   "ancienne_duree_h": 14.5,
+   "nouveau": "AG-012 → AG-008 → AG-001 → AG-035",
+   "nouvelle_duree_h": 15.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-012",
+   "destination": "AG-036",
+   "colis": 1,
+   "ancien": "AG-012 → AG-008 → AG-015 → AG-035 → AG-036",
+   "ancienne_duree_h": 16.0,
+   "nouveau": "AG-012 → AG-008 → AG-001 → AG-035 → AG-036",
+   "nouvelle_duree_h": 17.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-012",
+   "destination": "AG-040",
+   "colis": 1,
+   "ancien": "AG-012 → AG-008 → AG-015 → AG-035 → AG-039 → AG-040",
+   "ancienne_duree_h": 21.0,
+   "nouveau": "AG-012 → AG-008 → AG-001 → AG-035 → AG-039 → AG-040",
+   "nouvelle_duree_h": 22.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-012",
+   "destination": "AG-042",
+   "colis": 1,
+   "ancien": "AG-012 → AG-008 → AG-015 → AG-035 → AG-039 → AG-042",
+   "ancienne_duree_h": 20.5,
+   "nouveau": "AG-012 → AG-008 → AG-001 → AG-035 → AG-039 → AG-042",
+   "nouvelle_duree_h": 21.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-013",
+   "destination": "AG-035",
+   "colis": 1,
+   "ancien": "AG-013 → AG-008 → AG-015 → AG-035",
+   "ancienne_duree_h": 15.0,
+   "nouveau": "AG-013 → AG-008 → AG-001 → AG-035",
+   "nouvelle_duree_h": 16.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-013",
+   "destination": "AG-040",
+   "colis": 1,
+   "ancien": "AG-013 → AG-008 → AG-015 → AG-035 → AG-039 → AG-040",
+   "ancienne_duree_h": 21.5,
+   "nouveau": "AG-013 → AG-008 → AG-001 → AG-035 → AG-039 → AG-040",
+   "nouvelle_duree_h": 22.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-013",
+   "destination": "AG-043",
+   "colis": 1,
+   "ancien": "AG-013 → AG-008 → AG-015 → AG-035 → AG-039 → AG-043",
+   "ancienne_duree_h": 21.5,
+   "nouveau": "AG-013 → AG-008 → AG-001 → AG-035 → AG-039 → AG-043",
+   "nouvelle_duree_h": 22.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-013",
+   "destination": "AG-046",
+   "colis": 1,
+   "ancien": "AG-013 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-046",
+   "ancienne_duree_h": 25.5,
+   "nouveau": "AG-013 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-046",
+   "nouvelle_duree_h": 26.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-013",
+   "destination": "AG-048",
+   "colis": 1,
+   "ancien": "AG-013 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-048",
+   "ancienne_duree_h": 25.0,
+   "nouveau": "AG-013 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-048",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-014",
+   "destination": "AG-040",
+   "colis": 1,
+   "ancien": "AG-014 → AG-008 → AG-015 → AG-035 → AG-039 → AG-040",
+   "ancienne_duree_h": 20.5,
+   "nouveau": "AG-014 → AG-008 → AG-001 → AG-035 → AG-039 → AG-040",
+   "nouvelle_duree_h": 21.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-014",
+   "destination": "AG-042",
+   "colis": 1,
+   "ancien": "AG-014 → AG-008 → AG-015 → AG-035 → AG-039 → AG-042",
+   "ancienne_duree_h": 20.0,
+   "nouveau": "AG-014 → AG-008 → AG-001 → AG-035 → AG-039 → AG-042",
+   "nouvelle_duree_h": 21.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-014",
+   "destination": "AG-045",
+   "colis": 1,
+   "ancien": "AG-014 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-045",
+   "ancienne_duree_h": 24.0,
+   "nouveau": "AG-014 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-045",
+   "nouvelle_duree_h": 25.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-014",
+   "destination": "AG-046",
+   "colis": 1,
+   "ancien": "AG-014 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-046",
+   "ancienne_duree_h": 24.5,
+   "nouveau": "AG-014 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-046",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-016",
+   "destination": "AG-035",
+   "colis": 1,
+   "ancien": "AG-016 → AG-015 → AG-035",
+   "ancienne_duree_h": 10.5,
+   "nouveau": "AG-016 → AG-015 → AG-001 → AG-035",
+   "nouvelle_duree_h": 16.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-016",
+   "destination": "AG-037",
+   "colis": 1,
+   "ancien": "AG-016 → AG-015 → AG-035 → AG-037",
+   "ancienne_duree_h": 12.5,
+   "nouveau": "AG-016 → AG-015 → AG-001 → AG-035 → AG-037",
+   "nouvelle_duree_h": 18.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-016",
+   "destination": "AG-038",
+   "colis": 1,
+   "ancien": "AG-016 → AG-015 → AG-035 → AG-038",
+   "ancienne_duree_h": 11.5,
+   "nouveau": "AG-016 → AG-015 → AG-001 → AG-035 → AG-038",
+   "nouvelle_duree_h": 17.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-016",
+   "destination": "AG-039",
+   "colis": 1,
+   "ancien": "AG-016 → AG-015 → AG-035 → AG-039",
+   "ancienne_duree_h": 15.5,
+   "nouveau": "AG-016 → AG-015 → AG-001 → AG-035 → AG-039",
+   "nouvelle_duree_h": 21.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-016",
+   "destination": "AG-041",
+   "colis": 1,
+   "ancien": "AG-016 → AG-015 → AG-035 → AG-039 → AG-041",
+   "ancienne_duree_h": 17.5,
+   "nouveau": "AG-016 → AG-015 → AG-001 → AG-035 → AG-039 → AG-041",
+   "nouvelle_duree_h": 23.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-016",
+   "destination": "AG-043",
+   "colis": 1,
+   "ancien": "AG-016 → AG-015 → AG-035 → AG-039 → AG-043",
+   "ancienne_duree_h": 17.0,
+   "nouveau": "AG-016 → AG-015 → AG-001 → AG-035 → AG-039 → AG-043",
+   "nouvelle_duree_h": 23.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-016",
+   "destination": "AG-045",
+   "colis": 1,
+   "ancien": "AG-016 → AG-015 → AG-035 → AG-039 → AG-044 → AG-045",
+   "ancienne_duree_h": 20.5,
+   "nouveau": "AG-016 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-045",
+   "nouvelle_duree_h": 26.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-017",
+   "destination": "AG-038",
+   "colis": 1,
+   "ancien": "AG-017 → AG-015 → AG-035 → AG-038",
+   "ancienne_duree_h": 12.0,
+   "nouveau": "AG-017 → AG-015 → AG-001 → AG-035 → AG-038",
+   "nouvelle_duree_h": 18.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-017",
+   "destination": "AG-041",
+   "colis": 1,
+   "ancien": "AG-017 → AG-015 → AG-035 → AG-039 → AG-041",
+   "ancienne_duree_h": 18.0,
+   "nouveau": "AG-017 → AG-015 → AG-001 → AG-035 → AG-039 → AG-041",
+   "nouvelle_duree_h": 24.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-017",
+   "destination": "AG-045",
+   "colis": 1,
+   "ancien": "AG-017 → AG-015 → AG-035 → AG-039 → AG-044 → AG-045",
+   "ancienne_duree_h": 21.0,
+   "nouveau": "AG-017 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-045",
+   "nouvelle_duree_h": 27.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-017",
+   "destination": "AG-046",
+   "colis": 1,
+   "ancien": "AG-017 → AG-015 → AG-035 → AG-039 → AG-044 → AG-046",
+   "ancienne_duree_h": 21.5,
+   "nouveau": "AG-017 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-046",
+   "nouvelle_duree_h": 27.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-017",
+   "destination": "AG-050",
+   "colis": 1,
+   "ancien": "AG-017 → AG-015 → AG-035 → AG-039 → AG-044 → AG-050",
+   "ancienne_duree_h": 20.5,
+   "nouveau": "AG-017 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-050",
+   "nouvelle_duree_h": 26.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-018",
+   "destination": "AG-036",
+   "colis": 1,
+   "ancien": "AG-018 → AG-015 → AG-035 → AG-036",
+   "ancienne_duree_h": 11.5,
+   "nouveau": "AG-018 → AG-015 → AG-001 → AG-035 → AG-036",
+   "nouvelle_duree_h": 17.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-018",
+   "destination": "AG-041",
+   "colis": 1,
+   "ancien": "AG-018 → AG-015 → AG-035 → AG-039 → AG-041",
+   "ancienne_duree_h": 17.0,
+   "nouveau": "AG-018 → AG-015 → AG-001 → AG-035 → AG-039 → AG-041",
+   "nouvelle_duree_h": 23.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-018",
+   "destination": "AG-042",
+   "colis": 1,
+   "ancien": "AG-018 → AG-015 → AG-035 → AG-039 → AG-042",
+   "ancienne_duree_h": 16.0,
+   "nouveau": "AG-018 → AG-015 → AG-001 → AG-035 → AG-039 → AG-042",
+   "nouvelle_duree_h": 22.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-018",
+   "destination": "AG-043",
+   "colis": 1,
+   "ancien": "AG-018 → AG-015 → AG-035 → AG-039 → AG-043",
+   "ancienne_duree_h": 16.5,
+   "nouveau": "AG-018 → AG-015 → AG-001 → AG-035 → AG-039 → AG-043",
+   "nouvelle_duree_h": 22.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-018",
+   "destination": "AG-045",
+   "colis": 1,
+   "ancien": "AG-018 → AG-015 → AG-035 → AG-039 → AG-044 → AG-045",
+   "ancienne_duree_h": 20.0,
+   "nouveau": "AG-018 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-045",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-018",
+   "destination": "AG-049",
+   "colis": 1,
+   "ancien": "AG-018 → AG-015 → AG-035 → AG-039 → AG-044 → AG-049",
+   "ancienne_duree_h": 20.5,
+   "nouveau": "AG-018 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-049",
+   "nouvelle_duree_h": 26.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-019",
+   "destination": "AG-039",
+   "colis": 1,
+   "ancien": "AG-019 → AG-015 → AG-035 → AG-039",
+   "ancienne_duree_h": 15.5,
+   "nouveau": "AG-019 → AG-015 → AG-001 → AG-035 → AG-039",
+   "nouvelle_duree_h": 21.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-019",
+   "destination": "AG-041",
+   "colis": 1,
+   "ancien": "AG-019 → AG-015 → AG-035 → AG-039 → AG-041",
+   "ancienne_duree_h": 17.5,
+   "nouveau": "AG-019 → AG-015 → AG-001 → AG-035 → AG-039 → AG-041",
+   "nouvelle_duree_h": 23.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-019",
+   "destination": "AG-045",
+   "colis": 1,
+   "ancien": "AG-019 → AG-015 → AG-035 → AG-039 → AG-044 → AG-045",
+   "ancienne_duree_h": 20.5,
+   "nouveau": "AG-019 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-045",
+   "nouvelle_duree_h": 26.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-019",
+   "destination": "AG-046",
+   "colis": 1,
+   "ancien": "AG-019 → AG-015 → AG-035 → AG-039 → AG-044 → AG-046",
+   "ancienne_duree_h": 21.0,
+   "nouveau": "AG-019 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-046",
+   "nouvelle_duree_h": 27.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-019",
+   "destination": "AG-050",
+   "colis": 1,
+   "ancien": "AG-019 → AG-015 → AG-035 → AG-039 → AG-044 → AG-050",
+   "ancienne_duree_h": 20.0,
+   "nouveau": "AG-019 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-050",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-021",
+   "destination": "AG-035",
+   "colis": 1,
+   "ancien": "AG-021 → AG-020 → AG-015 → AG-035",
+   "ancienne_duree_h": 13.0,
+   "nouveau": "AG-021 → AG-020 → AG-015 → AG-001 → AG-035",
+   "nouvelle_duree_h": 19.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-021",
+   "destination": "AG-036",
+   "colis": 1,
+   "ancien": "AG-021 → AG-020 → AG-015 → AG-035 → AG-036",
+   "ancienne_duree_h": 14.5,
+   "nouveau": "AG-021 → AG-020 → AG-015 → AG-001 → AG-035 → AG-036",
+   "nouvelle_duree_h": 20.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-021",
+   "destination": "AG-037",
+   "colis": 1,
+   "ancien": "AG-021 → AG-020 → AG-015 → AG-035 → AG-037",
+   "ancienne_duree_h": 15.0,
+   "nouveau": "AG-021 → AG-020 → AG-015 → AG-001 → AG-035 → AG-037",
+   "nouvelle_duree_h": 21.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-021",
+   "destination": "AG-039",
+   "colis": 1,
+   "ancien": "AG-021 → AG-020 → AG-015 → AG-035 → AG-039",
+   "ancienne_duree_h": 18.0,
+   "nouveau": "AG-021 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039",
+   "nouvelle_duree_h": 24.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-021",
+   "destination": "AG-040",
+   "colis": 1,
+   "ancien": "AG-021 → AG-020 → AG-015 → AG-035 → AG-039 → AG-040",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-021 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-040",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-021",
+   "destination": "AG-041",
+   "colis": 1,
+   "ancien": "AG-021 → AG-020 → AG-015 → AG-035 → AG-039 → AG-041",
+   "ancienne_duree_h": 20.0,
+   "nouveau": "AG-021 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-041",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-021",
+   "destination": "AG-043",
+   "colis": 1,
+   "ancien": "AG-021 → AG-020 → AG-015 → AG-035 → AG-039 → AG-043",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-021 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-043",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-021",
+   "destination": "AG-050",
+   "colis": 1,
+   "ancien": "AG-021 → AG-020 → AG-015 → AG-035 → AG-039 → AG-044 → AG-050",
+   "ancienne_duree_h": 22.5,
+   "nouveau": "AG-021 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-050",
+   "nouvelle_duree_h": 28.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-022",
+   "destination": "AG-037",
+   "colis": 1,
+   "ancien": "AG-022 → AG-020 → AG-015 → AG-035 → AG-037",
+   "ancienne_duree_h": 15.5,
+   "nouveau": "AG-022 → AG-020 → AG-015 → AG-001 → AG-035 → AG-037",
+   "nouvelle_duree_h": 21.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-022",
+   "destination": "AG-045",
+   "colis": 1,
+   "ancien": "AG-022 → AG-020 → AG-015 → AG-035 → AG-039 → AG-044 → AG-045",
+   "ancienne_duree_h": 23.5,
+   "nouveau": "AG-022 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-045",
+   "nouvelle_duree_h": 29.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-022",
+   "destination": "AG-048",
+   "colis": 1,
+   "ancien": "AG-022 → AG-020 → AG-015 → AG-035 → AG-039 → AG-044 → AG-048",
+   "ancienne_duree_h": 23.5,
+   "nouveau": "AG-022 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-048",
+   "nouvelle_duree_h": 29.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-022",
+   "destination": "AG-049",
+   "colis": 1,
+   "ancien": "AG-022 → AG-020 → AG-015 → AG-035 → AG-039 → AG-044 → AG-049",
+   "ancienne_duree_h": 24.0,
+   "nouveau": "AG-022 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-049",
+   "nouvelle_duree_h": 30.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-023",
+   "destination": "AG-042",
+   "colis": 1,
+   "ancien": "AG-023 → AG-020 → AG-015 → AG-035 → AG-039 → AG-042",
+   "ancienne_duree_h": 18.5,
+   "nouveau": "AG-023 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-042",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-023",
+   "destination": "AG-047",
+   "colis": 1,
+   "ancien": "AG-023 → AG-020 → AG-015 → AG-035 → AG-039 → AG-044 → AG-047",
+   "ancienne_duree_h": 22.0,
+   "nouveau": "AG-023 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-047",
+   "nouvelle_duree_h": 28.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-023",
+   "destination": "AG-049",
+   "colis": 1,
+   "ancien": "AG-023 → AG-020 → AG-015 → AG-035 → AG-039 → AG-044 → AG-049",
+   "ancienne_duree_h": 23.0,
+   "nouveau": "AG-023 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-049",
+   "nouvelle_duree_h": 29.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-024",
+   "destination": "AG-035",
+   "colis": 1,
+   "ancien": "AG-024 → AG-020 → AG-015 → AG-035",
+   "ancienne_duree_h": 13.0,
+   "nouveau": "AG-024 → AG-020 → AG-015 → AG-001 → AG-035",
+   "nouvelle_duree_h": 19.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-024",
+   "destination": "AG-036",
+   "colis": 1,
+   "ancien": "AG-024 → AG-020 → AG-015 → AG-035 → AG-036",
+   "ancienne_duree_h": 14.5,
+   "nouveau": "AG-024 → AG-020 → AG-015 → AG-001 → AG-035 → AG-036",
+   "nouvelle_duree_h": 20.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-024",
+   "destination": "AG-042",
+   "colis": 1,
+   "ancien": "AG-024 → AG-020 → AG-015 → AG-035 → AG-039 → AG-042",
+   "ancienne_duree_h": 19.0,
+   "nouveau": "AG-024 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-042",
+   "nouvelle_duree_h": 25.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-024",
+   "destination": "AG-043",
+   "colis": 1,
+   "ancien": "AG-024 → AG-020 → AG-015 → AG-035 → AG-039 → AG-043",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-024 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-043",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-024",
+   "destination": "AG-044",
+   "colis": 1,
+   "ancien": "AG-024 → AG-020 → AG-015 → AG-035 → AG-039 → AG-044",
+   "ancienne_duree_h": 21.5,
+   "nouveau": "AG-024 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044",
+   "nouvelle_duree_h": 27.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-024",
+   "destination": "AG-047",
+   "colis": 1,
+   "ancien": "AG-024 → AG-020 → AG-015 → AG-035 → AG-039 → AG-044 → AG-047",
+   "ancienne_duree_h": 22.5,
+   "nouveau": "AG-024 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-047",
+   "nouvelle_duree_h": 28.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-024",
+   "destination": "AG-048",
+   "colis": 1,
+   "ancien": "AG-024 → AG-020 → AG-015 → AG-035 → AG-039 → AG-044 → AG-048",
+   "ancienne_duree_h": 23.0,
+   "nouveau": "AG-024 → AG-020 → AG-015 → AG-001 → AG-035 → AG-039 → AG-044 → AG-048",
+   "nouvelle_duree_h": 29.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-026",
+   "destination": "AG-035",
+   "colis": 1,
+   "ancien": "AG-026 → AG-025 → AG-008 → AG-015 → AG-035",
+   "ancienne_duree_h": 17.0,
+   "nouveau": "AG-026 → AG-025 → AG-008 → AG-001 → AG-035",
+   "nouvelle_duree_h": 18.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-026",
+   "destination": "AG-036",
+   "colis": 1,
+   "ancien": "AG-026 → AG-025 → AG-008 → AG-015 → AG-035 → AG-036",
+   "ancienne_duree_h": 18.5,
+   "nouveau": "AG-026 → AG-025 → AG-008 → AG-001 → AG-035 → AG-036",
+   "nouvelle_duree_h": 19.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-026",
+   "destination": "AG-037",
+   "colis": 1,
+   "ancien": "AG-026 → AG-025 → AG-008 → AG-015 → AG-035 → AG-037",
+   "ancienne_duree_h": 19.0,
+   "nouveau": "AG-026 → AG-025 → AG-008 → AG-001 → AG-035 → AG-037",
+   "nouvelle_duree_h": 20.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-026",
+   "destination": "AG-038",
+   "colis": 1,
+   "ancien": "AG-026 → AG-025 → AG-008 → AG-015 → AG-035 → AG-038",
+   "ancienne_duree_h": 18.0,
+   "nouveau": "AG-026 → AG-025 → AG-008 → AG-001 → AG-035 → AG-038",
+   "nouvelle_duree_h": 19.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-026",
+   "destination": "AG-040",
+   "colis": 1,
+   "ancien": "AG-026 → AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-040",
+   "ancienne_duree_h": 23.5,
+   "nouveau": "AG-026 → AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-040",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-026",
+   "destination": "AG-041",
+   "colis": 1,
+   "ancien": "AG-026 → AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-041",
+   "ancienne_duree_h": 24.0,
+   "nouveau": "AG-026 → AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-041",
+   "nouvelle_duree_h": 25.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-026",
+   "destination": "AG-043",
+   "colis": 1,
+   "ancien": "AG-026 → AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-043",
+   "ancienne_duree_h": 23.5,
+   "nouveau": "AG-026 → AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-043",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-026",
+   "destination": "AG-044",
+   "colis": 1,
+   "ancien": "AG-026 → AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044",
+   "ancienne_duree_h": 25.5,
+   "nouveau": "AG-026 → AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044",
+   "nouvelle_duree_h": 26.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-026",
+   "destination": "AG-045",
+   "colis": 1,
+   "ancien": "AG-026 → AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-045",
+   "ancienne_duree_h": 27.0,
+   "nouveau": "AG-026 → AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-045",
+   "nouvelle_duree_h": 28.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-027",
+   "destination": "AG-035",
+   "colis": 1,
+   "ancien": "AG-027 → AG-025 → AG-008 → AG-015 → AG-035",
+   "ancienne_duree_h": 17.5,
+   "nouveau": "AG-027 → AG-025 → AG-008 → AG-001 → AG-035",
+   "nouvelle_duree_h": 18.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-027",
+   "destination": "AG-036",
+   "colis": 1,
+   "ancien": "AG-027 → AG-025 → AG-008 → AG-015 → AG-035 → AG-036",
+   "ancienne_duree_h": 19.0,
+   "nouveau": "AG-027 → AG-025 → AG-008 → AG-001 → AG-035 → AG-036",
+   "nouvelle_duree_h": 20.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-027",
+   "destination": "AG-037",
+   "colis": 1,
+   "ancien": "AG-027 → AG-025 → AG-008 → AG-015 → AG-035 → AG-037",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-027 → AG-025 → AG-008 → AG-001 → AG-035 → AG-037",
+   "nouvelle_duree_h": 20.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-027",
+   "destination": "AG-040",
+   "colis": 1,
+   "ancien": "AG-027 → AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-040",
+   "ancienne_duree_h": 24.0,
+   "nouveau": "AG-027 → AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-040",
+   "nouvelle_duree_h": 25.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-027",
+   "destination": "AG-042",
+   "colis": 1,
+   "ancien": "AG-027 → AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-042",
+   "ancienne_duree_h": 23.5,
+   "nouveau": "AG-027 → AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-042",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-027",
+   "destination": "AG-043",
+   "colis": 1,
+   "ancien": "AG-027 → AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-043",
+   "ancienne_duree_h": 24.0,
+   "nouveau": "AG-027 → AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-043",
+   "nouvelle_duree_h": 25.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-027",
+   "destination": "AG-044",
+   "colis": 1,
+   "ancien": "AG-027 → AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044",
+   "ancienne_duree_h": 26.0,
+   "nouveau": "AG-027 → AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044",
+   "nouvelle_duree_h": 27.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-027",
+   "destination": "AG-045",
+   "colis": 1,
+   "ancien": "AG-027 → AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-045",
+   "ancienne_duree_h": 27.5,
+   "nouveau": "AG-027 → AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-045",
+   "nouvelle_duree_h": 28.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-027",
+   "destination": "AG-046",
+   "colis": 1,
+   "ancien": "AG-027 → AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-046",
+   "ancienne_duree_h": 28.0,
+   "nouveau": "AG-027 → AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-046",
+   "nouvelle_duree_h": 29.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-027",
+   "destination": "AG-047",
+   "colis": 1,
+   "ancien": "AG-027 → AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-047",
+   "ancienne_duree_h": 27.0,
+   "nouveau": "AG-027 → AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-047",
+   "nouvelle_duree_h": 28.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-027",
+   "destination": "AG-048",
+   "colis": 1,
+   "ancien": "AG-027 → AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-048",
+   "ancienne_duree_h": 27.5,
+   "nouveau": "AG-027 → AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-048",
+   "nouvelle_duree_h": 28.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-028",
+   "destination": "AG-035",
+   "colis": 1,
+   "ancien": "AG-028 → AG-025 → AG-008 → AG-015 → AG-035",
+   "ancienne_duree_h": 16.5,
+   "nouveau": "AG-028 → AG-025 → AG-008 → AG-001 → AG-035",
+   "nouvelle_duree_h": 17.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-028",
+   "destination": "AG-039",
+   "colis": 1,
+   "ancien": "AG-028 → AG-025 → AG-008 → AG-015 → AG-035 → AG-039",
+   "ancienne_duree_h": 21.5,
+   "nouveau": "AG-028 → AG-025 → AG-008 → AG-001 → AG-035 → AG-039",
+   "nouvelle_duree_h": 22.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-028",
+   "destination": "AG-045",
+   "colis": 1,
+   "ancien": "AG-028 → AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-045",
+   "ancienne_duree_h": 26.5,
+   "nouveau": "AG-028 → AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-045",
+   "nouvelle_duree_h": 27.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-028",
+   "destination": "AG-046",
+   "colis": 1,
+   "ancien": "AG-028 → AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-046",
+   "ancienne_duree_h": 27.0,
+   "nouveau": "AG-028 → AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-046",
+   "nouvelle_duree_h": 28.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-028",
+   "destination": "AG-049",
+   "colis": 1,
+   "ancien": "AG-028 → AG-025 → AG-008 → AG-015 → AG-035 → AG-039 → AG-044 → AG-049",
+   "ancienne_duree_h": 27.0,
+   "nouveau": "AG-028 → AG-025 → AG-008 → AG-001 → AG-035 → AG-039 → AG-044 → AG-049",
+   "nouvelle_duree_h": 28.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-036",
+   "destination": "AG-010",
+   "colis": 1,
+   "ancien": "AG-036 → AG-035 → AG-015 → AG-008 → AG-010",
+   "ancienne_duree_h": 16.5,
+   "nouveau": "AG-036 → AG-035 → AG-001 → AG-008 → AG-010",
+   "nouvelle_duree_h": 17.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-036",
+   "destination": "AG-012",
+   "colis": 1,
+   "ancien": "AG-036 → AG-035 → AG-015 → AG-008 → AG-012",
+   "ancienne_duree_h": 16.0,
+   "nouveau": "AG-036 → AG-035 → AG-001 → AG-008 → AG-012",
+   "nouvelle_duree_h": 17.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-036",
+   "destination": "AG-014",
+   "colis": 1,
+   "ancien": "AG-036 → AG-035 → AG-015 → AG-008 → AG-014",
+   "ancienne_duree_h": 15.5,
+   "nouveau": "AG-036 → AG-035 → AG-001 → AG-008 → AG-014",
+   "nouvelle_duree_h": 16.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-036",
+   "destination": "AG-015",
+   "colis": 1,
+   "ancien": "AG-036 → AG-035 → AG-015",
+   "ancienne_duree_h": 10.5,
+   "nouveau": "AG-036 → AG-035 → AG-001 → AG-015",
+   "nouvelle_duree_h": 16.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-036",
+   "destination": "AG-016",
+   "colis": 1,
+   "ancien": "AG-036 → AG-035 → AG-015 → AG-016",
+   "ancienne_duree_h": 12.0,
+   "nouveau": "AG-036 → AG-035 → AG-001 → AG-015 → AG-016",
+   "nouvelle_duree_h": 18.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-036",
+   "destination": "AG-018",
+   "colis": 1,
+   "ancien": "AG-036 → AG-035 → AG-015 → AG-018",
+   "ancienne_duree_h": 11.5,
+   "nouveau": "AG-036 → AG-035 → AG-001 → AG-015 → AG-018",
+   "nouvelle_duree_h": 17.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-036",
+   "destination": "AG-022",
+   "colis": 1,
+   "ancien": "AG-036 → AG-035 → AG-015 → AG-020 → AG-022",
+   "ancienne_duree_h": 15.0,
+   "nouveau": "AG-036 → AG-035 → AG-001 → AG-015 → AG-020 → AG-022",
+   "nouvelle_duree_h": 21.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-036",
+   "destination": "AG-027",
+   "colis": 1,
+   "ancien": "AG-036 → AG-035 → AG-015 → AG-008 → AG-025 → AG-027",
+   "ancienne_duree_h": 19.0,
+   "nouveau": "AG-036 → AG-035 → AG-001 → AG-008 → AG-025 → AG-027",
+   "nouvelle_duree_h": 20.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-037",
+   "destination": "AG-008",
+   "colis": 1,
+   "ancien": "AG-037 → AG-035 → AG-015 → AG-008",
+   "ancienne_duree_h": 15.0,
+   "nouveau": "AG-037 → AG-035 → AG-001 → AG-008",
+   "nouvelle_duree_h": 16.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-037",
+   "destination": "AG-012",
+   "colis": 1,
+   "ancien": "AG-037 → AG-035 → AG-015 → AG-008 → AG-012",
+   "ancienne_duree_h": 16.5,
+   "nouveau": "AG-037 → AG-035 → AG-001 → AG-008 → AG-012",
+   "nouvelle_duree_h": 17.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-037",
+   "destination": "AG-013",
+   "colis": 1,
+   "ancien": "AG-037 → AG-035 → AG-015 → AG-008 → AG-013",
+   "ancienne_duree_h": 17.0,
+   "nouveau": "AG-037 → AG-035 → AG-001 → AG-008 → AG-013",
+   "nouvelle_duree_h": 18.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-037",
+   "destination": "AG-014",
+   "colis": 1,
+   "ancien": "AG-037 → AG-035 → AG-015 → AG-008 → AG-014",
+   "ancienne_duree_h": 16.0,
+   "nouveau": "AG-037 → AG-035 → AG-001 → AG-008 → AG-014",
+   "nouvelle_duree_h": 17.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-037",
+   "destination": "AG-015",
+   "colis": 1,
+   "ancien": "AG-037 → AG-035 → AG-015",
+   "ancienne_duree_h": 11.0,
+   "nouveau": "AG-037 → AG-035 → AG-001 → AG-015",
+   "nouvelle_duree_h": 17.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-037",
+   "destination": "AG-020",
+   "colis": 1,
+   "ancien": "AG-037 → AG-035 → AG-015 → AG-020",
+   "ancienne_duree_h": 13.5,
+   "nouveau": "AG-037 → AG-035 → AG-001 → AG-015 → AG-020",
+   "nouvelle_duree_h": 19.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-037",
+   "destination": "AG-023",
+   "colis": 1,
+   "ancien": "AG-037 → AG-035 → AG-015 → AG-020 → AG-023",
+   "ancienne_duree_h": 14.5,
+   "nouveau": "AG-037 → AG-035 → AG-001 → AG-015 → AG-020 → AG-023",
+   "nouvelle_duree_h": 20.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-037",
+   "destination": "AG-024",
+   "colis": 1,
+   "ancien": "AG-037 → AG-035 → AG-015 → AG-020 → AG-024",
+   "ancienne_duree_h": 15.0,
+   "nouveau": "AG-037 → AG-035 → AG-001 → AG-015 → AG-020 → AG-024",
+   "nouvelle_duree_h": 21.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-037",
+   "destination": "AG-025",
+   "colis": 1,
+   "ancien": "AG-037 → AG-035 → AG-015 → AG-008 → AG-025",
+   "ancienne_duree_h": 17.5,
+   "nouveau": "AG-037 → AG-035 → AG-001 → AG-008 → AG-025",
+   "nouvelle_duree_h": 18.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-037",
+   "destination": "AG-026",
+   "colis": 1,
+   "ancien": "AG-037 → AG-035 → AG-015 → AG-008 → AG-025 → AG-026",
+   "ancienne_duree_h": 19.0,
+   "nouveau": "AG-037 → AG-035 → AG-001 → AG-008 → AG-025 → AG-026",
+   "nouvelle_duree_h": 20.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-037",
+   "destination": "AG-027",
+   "colis": 1,
+   "ancien": "AG-037 → AG-035 → AG-015 → AG-008 → AG-025 → AG-027",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-037 → AG-035 → AG-001 → AG-008 → AG-025 → AG-027",
+   "nouvelle_duree_h": 20.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-038",
+   "destination": "AG-009",
+   "colis": 1,
+   "ancien": "AG-038 → AG-035 → AG-015 → AG-008 → AG-009",
+   "ancienne_duree_h": 15.5,
+   "nouveau": "AG-038 → AG-035 → AG-001 → AG-008 → AG-009",
+   "nouvelle_duree_h": 16.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-038",
+   "destination": "AG-011",
+   "colis": 1,
+   "ancien": "AG-038 → AG-035 → AG-015 → AG-008 → AG-011",
+   "ancienne_duree_h": 15.0,
+   "nouveau": "AG-038 → AG-035 → AG-001 → AG-008 → AG-011",
+   "nouvelle_duree_h": 16.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-038",
+   "destination": "AG-012",
+   "colis": 1,
+   "ancien": "AG-038 → AG-035 → AG-015 → AG-008 → AG-012",
+   "ancienne_duree_h": 15.5,
+   "nouveau": "AG-038 → AG-035 → AG-001 → AG-008 → AG-012",
+   "nouvelle_duree_h": 16.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-038",
+   "destination": "AG-013",
+   "colis": 1,
+   "ancien": "AG-038 → AG-035 → AG-015 → AG-008 → AG-013",
+   "ancienne_duree_h": 16.0,
+   "nouveau": "AG-038 → AG-035 → AG-001 → AG-008 → AG-013",
+   "nouvelle_duree_h": 17.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-038",
+   "destination": "AG-018",
+   "colis": 1,
+   "ancien": "AG-038 → AG-035 → AG-015 → AG-018",
+   "ancienne_duree_h": 11.0,
+   "nouveau": "AG-038 → AG-035 → AG-001 → AG-015 → AG-018",
+   "nouvelle_duree_h": 17.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-038",
+   "destination": "AG-021",
+   "colis": 1,
+   "ancien": "AG-038 → AG-035 → AG-015 → AG-020 → AG-021",
+   "ancienne_duree_h": 14.0,
+   "nouveau": "AG-038 → AG-035 → AG-001 → AG-015 → AG-020 → AG-021",
+   "nouvelle_duree_h": 20.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-038",
+   "destination": "AG-024",
+   "colis": 1,
+   "ancien": "AG-038 → AG-035 → AG-015 → AG-020 → AG-024",
+   "ancienne_duree_h": 14.0,
+   "nouveau": "AG-038 → AG-035 → AG-001 → AG-015 → AG-020 → AG-024",
+   "nouvelle_duree_h": 20.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-038",
+   "destination": "AG-025",
+   "colis": 1,
+   "ancien": "AG-038 → AG-035 → AG-015 → AG-008 → AG-025",
+   "ancienne_duree_h": 16.5,
+   "nouveau": "AG-038 → AG-035 → AG-001 → AG-008 → AG-025",
+   "nouvelle_duree_h": 17.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-040",
+   "destination": "AG-013",
+   "colis": 1,
+   "ancien": "AG-040 → AG-039 → AG-035 → AG-015 → AG-008 → AG-013",
+   "ancienne_duree_h": 21.5,
+   "nouveau": "AG-040 → AG-039 → AG-035 → AG-001 → AG-008 → AG-013",
+   "nouvelle_duree_h": 22.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-040",
+   "destination": "AG-021",
+   "colis": 1,
+   "ancien": "AG-040 → AG-039 → AG-035 → AG-015 → AG-020 → AG-021",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-040 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-021",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-040",
+   "destination": "AG-024",
+   "colis": 1,
+   "ancien": "AG-040 → AG-039 → AG-035 → AG-015 → AG-020 → AG-024",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-040 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-024",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-040",
+   "destination": "AG-025",
+   "colis": 1,
+   "ancien": "AG-040 → AG-039 → AG-035 → AG-015 → AG-008 → AG-025",
+   "ancienne_duree_h": 22.0,
+   "nouveau": "AG-040 → AG-039 → AG-035 → AG-001 → AG-008 → AG-025",
+   "nouvelle_duree_h": 23.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-040",
+   "destination": "AG-026",
+   "colis": 1,
+   "ancien": "AG-040 → AG-039 → AG-035 → AG-015 → AG-008 → AG-025 → AG-026",
+   "ancienne_duree_h": 23.5,
+   "nouveau": "AG-040 → AG-039 → AG-035 → AG-001 → AG-008 → AG-025 → AG-026",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-040",
+   "destination": "AG-027",
+   "colis": 1,
+   "ancien": "AG-040 → AG-039 → AG-035 → AG-015 → AG-008 → AG-025 → AG-027",
+   "ancienne_duree_h": 24.0,
+   "nouveau": "AG-040 → AG-039 → AG-035 → AG-001 → AG-008 → AG-025 → AG-027",
+   "nouvelle_duree_h": 25.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-040",
+   "destination": "AG-028",
+   "colis": 1,
+   "ancien": "AG-040 → AG-039 → AG-035 → AG-015 → AG-008 → AG-025 → AG-028",
+   "ancienne_duree_h": 23.0,
+   "nouveau": "AG-040 → AG-039 → AG-035 → AG-001 → AG-008 → AG-025 → AG-028",
+   "nouvelle_duree_h": 24.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-041",
+   "destination": "AG-008",
+   "colis": 1,
+   "ancien": "AG-041 → AG-039 → AG-035 → AG-015 → AG-008",
+   "ancienne_duree_h": 20.0,
+   "nouveau": "AG-041 → AG-039 → AG-035 → AG-001 → AG-008",
+   "nouvelle_duree_h": 21.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-041",
+   "destination": "AG-009",
+   "colis": 1,
+   "ancien": "AG-041 → AG-039 → AG-035 → AG-015 → AG-008 → AG-009",
+   "ancienne_duree_h": 21.5,
+   "nouveau": "AG-041 → AG-039 → AG-035 → AG-001 → AG-008 → AG-009",
+   "nouvelle_duree_h": 22.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-041",
+   "destination": "AG-010",
+   "colis": 1,
+   "ancien": "AG-041 → AG-039 → AG-035 → AG-015 → AG-008 → AG-010",
+   "ancienne_duree_h": 22.0,
+   "nouveau": "AG-041 → AG-039 → AG-035 → AG-001 → AG-008 → AG-010",
+   "nouvelle_duree_h": 23.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-041",
+   "destination": "AG-011",
+   "colis": 1,
+   "ancien": "AG-041 → AG-039 → AG-035 → AG-015 → AG-008 → AG-011",
+   "ancienne_duree_h": 21.0,
+   "nouveau": "AG-041 → AG-039 → AG-035 → AG-001 → AG-008 → AG-011",
+   "nouvelle_duree_h": 22.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-041",
+   "destination": "AG-013",
+   "colis": 1,
+   "ancien": "AG-041 → AG-039 → AG-035 → AG-015 → AG-008 → AG-013",
+   "ancienne_duree_h": 22.0,
+   "nouveau": "AG-041 → AG-039 → AG-035 → AG-001 → AG-008 → AG-013",
+   "nouvelle_duree_h": 23.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-041",
+   "destination": "AG-015",
+   "colis": 1,
+   "ancien": "AG-041 → AG-039 → AG-035 → AG-015",
+   "ancienne_duree_h": 16.0,
+   "nouveau": "AG-041 → AG-039 → AG-035 → AG-001 → AG-015",
+   "nouvelle_duree_h": 22.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-041",
+   "destination": "AG-020",
+   "colis": 1,
+   "ancien": "AG-041 → AG-039 → AG-035 → AG-015 → AG-020",
+   "ancienne_duree_h": 18.5,
+   "nouveau": "AG-041 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-041",
+   "destination": "AG-021",
+   "colis": 1,
+   "ancien": "AG-041 → AG-039 → AG-035 → AG-015 → AG-020 → AG-021",
+   "ancienne_duree_h": 20.0,
+   "nouveau": "AG-041 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-021",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-041",
+   "destination": "AG-022",
+   "colis": 1,
+   "ancien": "AG-041 → AG-039 → AG-035 → AG-015 → AG-020 → AG-022",
+   "ancienne_duree_h": 20.5,
+   "nouveau": "AG-041 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-022",
+   "nouvelle_duree_h": 26.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-041",
+   "destination": "AG-023",
+   "colis": 1,
+   "ancien": "AG-041 → AG-039 → AG-035 → AG-015 → AG-020 → AG-023",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-041 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-023",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-041",
+   "destination": "AG-026",
+   "colis": 1,
+   "ancien": "AG-041 → AG-039 → AG-035 → AG-015 → AG-008 → AG-025 → AG-026",
+   "ancienne_duree_h": 24.0,
+   "nouveau": "AG-041 → AG-039 → AG-035 → AG-001 → AG-008 → AG-025 → AG-026",
+   "nouvelle_duree_h": 25.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-042",
+   "destination": "AG-008",
+   "colis": 1,
+   "ancien": "AG-042 → AG-039 → AG-035 → AG-015 → AG-008",
+   "ancienne_duree_h": 19.0,
+   "nouveau": "AG-042 → AG-039 → AG-035 → AG-001 → AG-008",
+   "nouvelle_duree_h": 20.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-042",
+   "destination": "AG-009",
+   "colis": 1,
+   "ancien": "AG-042 → AG-039 → AG-035 → AG-015 → AG-008 → AG-009",
+   "ancienne_duree_h": 20.5,
+   "nouveau": "AG-042 → AG-039 → AG-035 → AG-001 → AG-008 → AG-009",
+   "nouvelle_duree_h": 21.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-042",
+   "destination": "AG-015",
+   "colis": 1,
+   "ancien": "AG-042 → AG-039 → AG-035 → AG-015",
+   "ancienne_duree_h": 15.0,
+   "nouveau": "AG-042 → AG-039 → AG-035 → AG-001 → AG-015",
+   "nouvelle_duree_h": 21.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-042",
+   "destination": "AG-016",
+   "colis": 1,
+   "ancien": "AG-042 → AG-039 → AG-035 → AG-015 → AG-016",
+   "ancienne_duree_h": 16.5,
+   "nouveau": "AG-042 → AG-039 → AG-035 → AG-001 → AG-015 → AG-016",
+   "nouvelle_duree_h": 22.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-042",
+   "destination": "AG-019",
+   "colis": 1,
+   "ancien": "AG-042 → AG-039 → AG-035 → AG-015 → AG-019",
+   "ancienne_duree_h": 16.5,
+   "nouveau": "AG-042 → AG-039 → AG-035 → AG-001 → AG-015 → AG-019",
+   "nouvelle_duree_h": 22.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-042",
+   "destination": "AG-020",
+   "colis": 1,
+   "ancien": "AG-042 → AG-039 → AG-035 → AG-015 → AG-020",
+   "ancienne_duree_h": 17.5,
+   "nouveau": "AG-042 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020",
+   "nouvelle_duree_h": 23.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-043",
+   "destination": "AG-008",
+   "colis": 1,
+   "ancien": "AG-043 → AG-039 → AG-035 → AG-015 → AG-008",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-043 → AG-039 → AG-035 → AG-001 → AG-008",
+   "nouvelle_duree_h": 20.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-043",
+   "destination": "AG-013",
+   "colis": 1,
+   "ancien": "AG-043 → AG-039 → AG-035 → AG-015 → AG-008 → AG-013",
+   "ancienne_duree_h": 21.5,
+   "nouveau": "AG-043 → AG-039 → AG-035 → AG-001 → AG-008 → AG-013",
+   "nouvelle_duree_h": 22.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-043",
+   "destination": "AG-014",
+   "colis": 1,
+   "ancien": "AG-043 → AG-039 → AG-035 → AG-015 → AG-008 → AG-014",
+   "ancienne_duree_h": 20.5,
+   "nouveau": "AG-043 → AG-039 → AG-035 → AG-001 → AG-008 → AG-014",
+   "nouvelle_duree_h": 21.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-043",
+   "destination": "AG-015",
+   "colis": 1,
+   "ancien": "AG-043 → AG-039 → AG-035 → AG-015",
+   "ancienne_duree_h": 15.5,
+   "nouveau": "AG-043 → AG-039 → AG-035 → AG-001 → AG-015",
+   "nouvelle_duree_h": 21.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-043",
+   "destination": "AG-016",
+   "colis": 1,
+   "ancien": "AG-043 → AG-039 → AG-035 → AG-015 → AG-016",
+   "ancienne_duree_h": 17.0,
+   "nouveau": "AG-043 → AG-039 → AG-035 → AG-001 → AG-015 → AG-016",
+   "nouvelle_duree_h": 23.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-043",
+   "destination": "AG-017",
+   "colis": 1,
+   "ancien": "AG-043 → AG-039 → AG-035 → AG-015 → AG-017",
+   "ancienne_duree_h": 17.5,
+   "nouveau": "AG-043 → AG-039 → AG-035 → AG-001 → AG-015 → AG-017",
+   "nouvelle_duree_h": 23.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-043",
+   "destination": "AG-020",
+   "colis": 1,
+   "ancien": "AG-043 → AG-039 → AG-035 → AG-015 → AG-020",
+   "ancienne_duree_h": 18.0,
+   "nouveau": "AG-043 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020",
+   "nouvelle_duree_h": 24.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-043",
+   "destination": "AG-021",
+   "colis": 1,
+   "ancien": "AG-043 → AG-039 → AG-035 → AG-015 → AG-020 → AG-021",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-043 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-021",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-043",
+   "destination": "AG-027",
+   "colis": 1,
+   "ancien": "AG-043 → AG-039 → AG-035 → AG-015 → AG-008 → AG-025 → AG-027",
+   "ancienne_duree_h": 24.0,
+   "nouveau": "AG-043 → AG-039 → AG-035 → AG-001 → AG-008 → AG-025 → AG-027",
+   "nouvelle_duree_h": 25.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-045",
+   "destination": "AG-010",
+   "colis": 1,
+   "ancien": "AG-045 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-010",
+   "ancienne_duree_h": 25.0,
+   "nouveau": "AG-045 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-010",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-045",
+   "destination": "AG-011",
+   "colis": 1,
+   "ancien": "AG-045 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-011",
+   "ancienne_duree_h": 24.0,
+   "nouveau": "AG-045 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-011",
+   "nouvelle_duree_h": 25.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-045",
+   "destination": "AG-013",
+   "colis": 1,
+   "ancien": "AG-045 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-013",
+   "ancienne_duree_h": 25.0,
+   "nouveau": "AG-045 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-013",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-045",
+   "destination": "AG-015",
+   "colis": 1,
+   "ancien": "AG-045 → AG-044 → AG-039 → AG-035 → AG-015",
+   "ancienne_duree_h": 19.0,
+   "nouveau": "AG-045 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015",
+   "nouvelle_duree_h": 25.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-045",
+   "destination": "AG-021",
+   "colis": 1,
+   "ancien": "AG-045 → AG-044 → AG-039 → AG-035 → AG-015 → AG-020 → AG-021",
+   "ancienne_duree_h": 23.0,
+   "nouveau": "AG-045 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-021",
+   "nouvelle_duree_h": 29.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-045",
+   "destination": "AG-022",
+   "colis": 1,
+   "ancien": "AG-045 → AG-044 → AG-039 → AG-035 → AG-015 → AG-020 → AG-022",
+   "ancienne_duree_h": 23.5,
+   "nouveau": "AG-045 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-022",
+   "nouvelle_duree_h": 29.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-045",
+   "destination": "AG-025",
+   "colis": 1,
+   "ancien": "AG-045 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-025",
+   "ancienne_duree_h": 25.5,
+   "nouveau": "AG-045 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-025",
+   "nouvelle_duree_h": 26.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-045",
+   "destination": "AG-027",
+   "colis": 1,
+   "ancien": "AG-045 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-025 → AG-027",
+   "ancienne_duree_h": 27.5,
+   "nouveau": "AG-045 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-025 → AG-027",
+   "nouvelle_duree_h": 28.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-046",
+   "destination": "AG-011",
+   "colis": 1,
+   "ancien": "AG-046 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-011",
+   "ancienne_duree_h": 24.5,
+   "nouveau": "AG-046 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-011",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-046",
+   "destination": "AG-015",
+   "colis": 1,
+   "ancien": "AG-046 → AG-044 → AG-039 → AG-035 → AG-015",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-046 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-046",
+   "destination": "AG-018",
+   "colis": 1,
+   "ancien": "AG-046 → AG-044 → AG-039 → AG-035 → AG-015 → AG-018",
+   "ancienne_duree_h": 20.5,
+   "nouveau": "AG-046 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-018",
+   "nouvelle_duree_h": 26.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-046",
+   "destination": "AG-021",
+   "colis": 1,
+   "ancien": "AG-046 → AG-044 → AG-039 → AG-035 → AG-015 → AG-020 → AG-021",
+   "ancienne_duree_h": 23.5,
+   "nouveau": "AG-046 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-021",
+   "nouvelle_duree_h": 29.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-046",
+   "destination": "AG-022",
+   "colis": 1,
+   "ancien": "AG-046 → AG-044 → AG-039 → AG-035 → AG-015 → AG-020 → AG-022",
+   "ancienne_duree_h": 24.0,
+   "nouveau": "AG-046 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-022",
+   "nouvelle_duree_h": 30.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-046",
+   "destination": "AG-023",
+   "colis": 1,
+   "ancien": "AG-046 → AG-044 → AG-039 → AG-035 → AG-015 → AG-020 → AG-023",
+   "ancienne_duree_h": 23.0,
+   "nouveau": "AG-046 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-023",
+   "nouvelle_duree_h": 29.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-046",
+   "destination": "AG-026",
+   "colis": 1,
+   "ancien": "AG-046 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-025 → AG-026",
+   "ancienne_duree_h": 27.5,
+   "nouveau": "AG-046 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-025 → AG-026",
+   "nouvelle_duree_h": 28.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-046",
+   "destination": "AG-027",
+   "colis": 1,
+   "ancien": "AG-046 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-025 → AG-027",
+   "ancienne_duree_h": 28.0,
+   "nouveau": "AG-046 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-025 → AG-027",
+   "nouvelle_duree_h": 29.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-047",
+   "destination": "AG-011",
+   "colis": 1,
+   "ancien": "AG-047 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-011",
+   "ancienne_duree_h": 23.5,
+   "nouveau": "AG-047 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-011",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-047",
+   "destination": "AG-014",
+   "colis": 1,
+   "ancien": "AG-047 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-014",
+   "ancienne_duree_h": 23.5,
+   "nouveau": "AG-047 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-014",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-047",
+   "destination": "AG-016",
+   "colis": 1,
+   "ancien": "AG-047 → AG-044 → AG-039 → AG-035 → AG-015 → AG-016",
+   "ancienne_duree_h": 20.0,
+   "nouveau": "AG-047 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-016",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-047",
+   "destination": "AG-026",
+   "colis": 1,
+   "ancien": "AG-047 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-025 → AG-026",
+   "ancienne_duree_h": 26.5,
+   "nouveau": "AG-047 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-025 → AG-026",
+   "nouvelle_duree_h": 27.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-048",
+   "destination": "AG-008",
+   "colis": 1,
+   "ancien": "AG-048 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008",
+   "ancienne_duree_h": 23.0,
+   "nouveau": "AG-048 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008",
+   "nouvelle_duree_h": 24.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-048",
+   "destination": "AG-010",
+   "colis": 1,
+   "ancien": "AG-048 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-010",
+   "ancienne_duree_h": 25.0,
+   "nouveau": "AG-048 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-010",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-048",
+   "destination": "AG-011",
+   "colis": 1,
+   "ancien": "AG-048 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-011",
+   "ancienne_duree_h": 24.0,
+   "nouveau": "AG-048 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-011",
+   "nouvelle_duree_h": 25.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-048",
+   "destination": "AG-012",
+   "colis": 1,
+   "ancien": "AG-048 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-012",
+   "ancienne_duree_h": 24.5,
+   "nouveau": "AG-048 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-012",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-048",
+   "destination": "AG-013",
+   "colis": 1,
+   "ancien": "AG-048 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-013",
+   "ancienne_duree_h": 25.0,
+   "nouveau": "AG-048 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-013",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-048",
+   "destination": "AG-016",
+   "colis": 1,
+   "ancien": "AG-048 → AG-044 → AG-039 → AG-035 → AG-015 → AG-016",
+   "ancienne_duree_h": 20.5,
+   "nouveau": "AG-048 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-016",
+   "nouvelle_duree_h": 26.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-048",
+   "destination": "AG-028",
+   "colis": 1,
+   "ancien": "AG-048 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-025 → AG-028",
+   "ancienne_duree_h": 26.5,
+   "nouveau": "AG-048 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-025 → AG-028",
+   "nouvelle_duree_h": 27.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-049",
+   "destination": "AG-008",
+   "colis": 1,
+   "ancien": "AG-049 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008",
+   "ancienne_duree_h": 23.5,
+   "nouveau": "AG-049 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008",
+   "nouvelle_duree_h": 24.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-049",
+   "destination": "AG-009",
+   "colis": 1,
+   "ancien": "AG-049 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-009",
+   "ancienne_duree_h": 25.0,
+   "nouveau": "AG-049 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-009",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-049",
+   "destination": "AG-011",
+   "colis": 1,
+   "ancien": "AG-049 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-011",
+   "ancienne_duree_h": 24.5,
+   "nouveau": "AG-049 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-011",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-049",
+   "destination": "AG-013",
+   "colis": 1,
+   "ancien": "AG-049 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-013",
+   "ancienne_duree_h": 25.5,
+   "nouveau": "AG-049 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-013",
+   "nouvelle_duree_h": 26.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-049",
+   "destination": "AG-014",
+   "colis": 1,
+   "ancien": "AG-049 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-014",
+   "ancienne_duree_h": 24.5,
+   "nouveau": "AG-049 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-014",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-049",
+   "destination": "AG-015",
+   "colis": 1,
+   "ancien": "AG-049 → AG-044 → AG-039 → AG-035 → AG-015",
+   "ancienne_duree_h": 19.5,
+   "nouveau": "AG-049 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015",
+   "nouvelle_duree_h": 25.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-049",
+   "destination": "AG-017",
+   "colis": 1,
+   "ancien": "AG-049 → AG-044 → AG-039 → AG-035 → AG-015 → AG-017",
+   "ancienne_duree_h": 21.5,
+   "nouveau": "AG-049 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-017",
+   "nouvelle_duree_h": 27.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-049",
+   "destination": "AG-019",
+   "colis": 1,
+   "ancien": "AG-049 → AG-044 → AG-039 → AG-035 → AG-015 → AG-019",
+   "ancienne_duree_h": 21.0,
+   "nouveau": "AG-049 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-019",
+   "nouvelle_duree_h": 27.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-049",
+   "destination": "AG-021",
+   "colis": 1,
+   "ancien": "AG-049 → AG-044 → AG-039 → AG-035 → AG-015 → AG-020 → AG-021",
+   "ancienne_duree_h": 23.5,
+   "nouveau": "AG-049 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-021",
+   "nouvelle_duree_h": 29.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-049",
+   "destination": "AG-024",
+   "colis": 1,
+   "ancien": "AG-049 → AG-044 → AG-039 → AG-035 → AG-015 → AG-020 → AG-024",
+   "ancienne_duree_h": 23.5,
+   "nouveau": "AG-049 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-024",
+   "nouvelle_duree_h": 29.5,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-049",
+   "destination": "AG-026",
+   "colis": 1,
+   "ancien": "AG-049 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-025 → AG-026",
+   "ancienne_duree_h": 27.5,
+   "nouveau": "AG-049 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-025 → AG-026",
+   "nouvelle_duree_h": 28.5,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-050",
+   "destination": "AG-016",
+   "colis": 1,
+   "ancien": "AG-050 → AG-044 → AG-039 → AG-035 → AG-015 → AG-016",
+   "ancienne_duree_h": 20.0,
+   "nouveau": "AG-050 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-016",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-050",
+   "destination": "AG-019",
+   "colis": 1,
+   "ancien": "AG-050 → AG-044 → AG-039 → AG-035 → AG-015 → AG-019",
+   "ancienne_duree_h": 20.0,
+   "nouveau": "AG-050 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-019",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-050",
+   "destination": "AG-022",
+   "colis": 1,
+   "ancien": "AG-050 → AG-044 → AG-039 → AG-035 → AG-015 → AG-020 → AG-022",
+   "ancienne_duree_h": 23.0,
+   "nouveau": "AG-050 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-022",
+   "nouvelle_duree_h": 29.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-050",
+   "destination": "AG-023",
+   "colis": 1,
+   "ancien": "AG-050 → AG-044 → AG-039 → AG-035 → AG-015 → AG-020 → AG-023",
+   "ancienne_duree_h": 22.0,
+   "nouveau": "AG-050 → AG-044 → AG-039 → AG-035 → AG-001 → AG-015 → AG-020 → AG-023",
+   "nouvelle_duree_h": 28.0,
+   "surcout_h": 6.0
+  },
+  {
+   "courante": "AG-050",
+   "destination": "AG-025",
+   "colis": 1,
+   "ancien": "AG-050 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-025",
+   "ancienne_duree_h": 25.0,
+   "nouveau": "AG-050 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-025",
+   "nouvelle_duree_h": 26.0,
+   "surcout_h": 1.0
+  },
+  {
+   "courante": "AG-050",
+   "destination": "AG-026",
+   "colis": 1,
+   "ancien": "AG-050 → AG-044 → AG-039 → AG-035 → AG-015 → AG-008 → AG-025 → AG-026",
+   "ancienne_duree_h": 26.5,
+   "nouveau": "AG-050 → AG-044 → AG-039 → AG-035 → AG-001 → AG-008 → AG-025 → AG-026",
+   "nouvelle_duree_h": 27.5,
+   "surcout_h": 1.0
+  }
+ ],
+ "liaison_maintenue_coupee": false
+}

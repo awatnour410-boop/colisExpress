@@ -1,0 +1,99 @@
+<h1 id="p9">8. Traitements analytiques et performances (E6, E8)</h1>
+<h2>8.1 Quatre traitements analytiques</h2>
+<h3>A1 — Délai par liaison (map-reduce)</h3>
+<p><i>Map</i> : pour chaque colis, les événements sont triés par horloge de Lamport ; chaque paire de scans consécutifs dans deux
+agences différentes donne un tronçon A → B et sa durée, calculée entre les heures de réception au serveur. <i>Reduce</i> :
+les durées sont regroupées par liaison (moyenne et médiane). Mesuré sur {{a1_colis}} colis en {{a1_duree}} s. Les dix liaisons
+les plus empruntées :</p>
+{{TABLE_A1}}
+<p>La médiane vaut la durée simulée de la liaison plus environ une heure, l'attente moyenne simulée avant le départ
+(0 à 2 h) : le traitement retrouve bien le paramètre du réseau. Moyenne et médiane sont presque égales. Un scan transmis en
+retard décale à la fois la fin d'un tronçon et le début du suivant, et ces écarts se compensent sur les milliers de passages ;
+la médiane reste toutefois l'indicateur le plus sûr.</p>
+<h3>A2 — Taux de livraison en moins de 48 heures</h3>
+<p>Parcours complet de <code>colis_statut</code> ({{a2_colis}} colis, {{a2_duree}} s) :
+<b>{{a2_taux_livres}} %</b> des {{a2_livres}} colis livrés l'ont été en moins de 48 h après leur dépôt. Rapporté aux
+{{a2_eligibles}} colis déposés au moins 48 h avant la date de référence, qui ont tous eu le temps d'arriver, le taux est de
+<b>{{a2_taux_global}} %</b>. La différence vient des colis bloqués et des trajets les plus longs.</p>
+{{TABLE_STATUTS}}
+<h3>A3 — Agences les plus centrales (Cypher + APOC)</h3>
+<p>Sans GDS, nous calculons en Cypher une <b>intermédiarité pondérée</b> : pour chacune des 1 225 paires d'agences,
+<code>apoc.algo.dijkstra</code> donne le plus court chemin en durée ; on compte combien de chemins traversent chaque agence
+(extrémités exclues). La <b>proximité</b> est la durée moyenne pour joindre toutes les autres agences. Le calcul prend
+{{a3_duree}} s.</p>
+{{TABLE_A3}}
+{{FIG_A3}}
+<p>Les hubs des régions de jonction concentrent les plus courts chemins : ce sont eux qu'il faut surveiller pour la saturation
+(Q5, A4) et ceux dont la coupure aurait le plus d'effet sur les itinéraires (réacheminement, §8.4).</p>
+<h3>A4 et Q5 — Saturation des hubs</h3>
+<p>Q5 pour le {{q5_jour}} : moyenne de {{q5_moyenne}} scans de transit par hub. Un hub est saturé au-delà de 1,5 fois cette moyenne.</p>
+{{TABLE_Q5}}
+<p>A4 applique la même règle à chacun des {{a4_jours}} jours de la période :</p>
+{{TABLE_A4}}
+<p>Les hubs qui dépassent souvent le seuil sont ceux que A3 classe comme les plus centraux : la saturation vient de la
+position dans le réseau, pas du hasard de la simulation.</p>
+<h3>Q4 — Colis en souffrance</h3>
+<p>{{q4_total}} colis n'ont pas été scannés depuis plus de 72 h à la date de référence (lecture de 50 partitions en
+{{q4_duree}} s). Ce sont les colis bloqués de la simulation ({{gen_bloques}} colis, soit 1,5 %), sauf ceux qui se sont
+arrêtés dans les trois derniers jours : ils ne sont pas encore « en souffrance ».</p>
+
+<h2>8.2 Temps de réponse des requêtes</h2>
+<p>Mesurés par <code>scripts/collecter_resultats.py</code> sur le jeu complet, sans cache applicatif :</p>
+{{TABLE_TEMPS}}
+
+<h2>8.3 Mesures avant et après index (E8)</h2>
+<h3>Cassandra (TRACING)</h3>
+<p>Question : « quels colis non livrés ont eu leur dernier scan à l'agence {{index_agence}} ? ». Sans table dédiée ni index, la seule
+façon de répondre est <code>ALLOW FILTERING</code> sur <code>colis_statut</code> : chaque nœud parcourt toutes ses partitions. Nous la
+comparons à la même requête avec deux index SAI (<i>Storage-Attached Index</i>, Cassandra 5) sur <code>livre</code> et
+<code>dernier_agence</code>, puis à notre table <code>colis_non_livres</code>, qui ne lit qu'une partition. Traces complètes :
+<code>docs/rapport/resultats/index_traces_*.txt</code>. La mesure de référence est la durée côté coordinateur, relevée par
+TRACING. La durée vue par le client inclut le rapatriement des traces, très nombreuses avec l'index.</p>
+<p>Premier constat : avec des pages de 5 000 lignes, la version sans index et la version SAI échouent toutes deux
+(<code>ReadFailure</code> après 5 s). Pour remplir une page, chaque réplica doit parcourir ses 500 000 lignes et dépasse son
+délai de lecture. Il a fallu descendre à des pages de 100 lignes (19 pages) pour obtenir une réponse. Cette fragilité est
+précisément ce que la modélisation guidée par les requêtes évite.</p>
+{{TABLE_INDEX_C}}
+<h3>Neo4j (PROFILE)</h3>
+<p>Requête : <code>MATCH (a:Agence {code: 'AG-039'})-[:LIAISON]-(b) RETURN b.code</code>. Sans la contrainte d'unicité, Neo4j
+parcourt toutes les agences (<code>NodeByLabelScan</code> puis filtre) ; avec elle, il utilise l'index
+(<code>NodeUniqueIndexSeek</code>).</p>
+{{TABLE_INDEX_N}}
+{{FIG_INDEX}}
+<p>Dans Cassandra, l'index secondaire évite le parcours de toutes les lignes. Il reste toutefois interrogé sur chaque nœud,
+car ses entrées sont rangées avec les partitions qu'elles indexent (Hassana Daouda, 2026b, §4.3.10). La table dédiée, conçue
+pour la requête, ne lit qu'une partition : c'est la démarche guidée par les requêtes du chapitre 3. Les index SAI ont été
+supprimés après la mesure, car le modèle n'en a pas besoin. Dans Neo4j, avec seulement 50 agences, l'écart en temps est faible,
+mais le nombre d'accès (<i>db hits</i>) montre le changement de plan.</p>
+
+<h2>8.4 Pour aller plus loin (trinôme) : réacheminement automatique</h2>
+<p>La fiche demande, pour un trinôme, de réacheminer automatiquement les colis quand une liaison est coupée. Notre
+solution (<code>src/reacheminement.py</code>) tient en trois étapes.</p>
+<ol>
+<li><b>Couper la liaison dans le graphe.</b> La relation change de type : <code>LIAISON</code> devient
+<code>LIAISON_COUPEE</code> (<code>apoc.refactor.setType</code>, qui conserve la durée et la distance). Comme
+<code>apoc.algo.dijkstra</code> ne suit que le type <code>LIAISON</code>, tous les calculs d'itinéraire (Q3, A3, interface web)
+évitent la liaison sans aucune autre modification. Le rétablissement fait l'opération inverse.</li>
+<li><b>Trouver les colis concernés.</b> On lit les 50 partitions de <code>colis_non_livres</code> (agence du dernier scan),
+puis la destination de chaque colis dans <code>colis_statut</code>. Les itinéraires restants sont calculés une fois par couple
+(agence courante, destination) et non une fois par colis ; un colis est concerné si son itinéraire passe par la liaison,
+dans un sens ou dans l'autre.</li>
+<li><b>Recalculer et journaliser.</b> Pour chaque couple touché, Dijkstra est relancé sans la liaison. Chaque décision est
+écrite dans la table <code>reacheminements</code>, partitionnée par coupure (liaison et instant) : une partition bornée par
+événement, lisible d'un seul accès.</li>
+</ol>
+<p>Mesure sur le volume complet : coupure de la liaison AG-035–AG-015, qui se trouve sur l'itinéraire Q3 AG-039 → AG-008.</p>
+<table>
+<tr><th>Indicateur</th><th>Valeur mesurée</th></tr>
+<tr><td>Colis en route examinés</td><td>13 856</td></tr>
+<tr><td>Couples (agence courante, destination) examinés / touchés</td><td>1 746 / 445</td></tr>
+<tr><td>Colis réacheminés</td><td>3 464</td></tr>
+<tr><td>Colis sans autre chemin</td><td>0</td></tr>
+<tr><td>Surcoût moyen par colis réacheminé (durées simulées)</td><td>3,91 h</td></tr>
+<tr><td>Durée du traitement complet</td><td>41 s</td></tr>
+</table>
+<p>Exemple : un colis à AG-015 destiné à AG-036 passait par AG-015 → AG-035 → AG-036. Il passe désormais par
+AG-015 → AG-001 → AG-035 → AG-036, soit 6 h de plus. Aucun colis ne reste bloqué, car le réseau maillé offre toujours un
+détour. Le test d'intégration <code>test_reacheminement_quand_une_liaison_est_coupee</code> vérifie que le nouvel itinéraire
+évite la liaison, n'est jamais plus court que l'ancien, et que le chemin d'origine revient après le rétablissement.
+Sorties brutes : <code>docs/rapport/resultats/reacheminement_AG-035_AG-015.json</code>.</p>

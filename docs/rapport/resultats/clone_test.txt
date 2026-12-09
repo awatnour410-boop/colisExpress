@@ -1,0 +1,194 @@
+== 10:24:59 cp .env.example .env
+== 10:24:59 docker compose up -d
+UP_EXIT=0 UP_DUREE=567
+app Up 4 seconds
+cassandra1 Up 9 minutes (healthy)
+cassandra2 Up 7 minutes (healthy)
+cassandra3 Up 5 minutes (healthy)
+neo4j Up 9 minutes (healthy)
+== 10:34:28 ./scripts/demo.sh
+
+==== Attente de l'application (initialisation : rôles, schéma, réseau, données)
+SERVICE      STATUS
+app          Up 28 seconds
+cassandra1   Up 9 minutes (healthy)
+cassandra2   Up 7 minutes (healthy)
+cassandra3   Up 6 minutes (healthy)
+neo4j        Up 9 minutes (healthy)
+
+==== Cluster Cassandra : 3 nœuds, keyspace en RF = 3
+--  Address     Load       Tokens  Owns (effective)  Host ID                               Rack 
+UN  172.18.0.4  97.53 KiB  16      100.0%            f639bbb3-2737-40ac-8f72-a8532a63c8a0  rack1
+UN  172.18.0.2  1.56 MiB   16      100.0%            86fa0bf8-de44-462e-8202-44867f37c576  rack1
+UN  172.18.0.5  1.54 MiB   16      100.0%            72fa38ef-1ffa-4a57-af9d-7eb2c0683a35  rack1
+
+==== Q6 — suivi public d'un colis (F3)
+Q6 — suivi public de CX-0000001
+  numero_suivi  agence_depot  agence_destination  depose_le            dernier_agence  dernier_event_at     lamport  livre  statut   
+  ------------  ------------  ------------------  -------------------  --------------  -------------------  -------  -----  ---------
+  CX-0000001    AG-024        AG-013              2026-10-01 00:13:53  AG-013          2026-10-02 09:19:07  8        True   LIVRAISON
+[q6 exécutée en 3.690 s]
+
+==== Q1 — historique : ordre de réception (timeuuid) puis ordre de Lamport
+Q1 — historique de CX-0000001 : 6 événement(s)
+Ordre de RÉCEPTION (regroupement de la table, timeuuid) :
+  recu                 type       agence  terminal  heure_terminal       lamport
+  -------------------  ---------  ------  --------  -------------------  -------
+  2026-10-01 00:13:53  DEPOT      AG-024  T-024-02  2026-10-01 00:10:20  1      
+  2026-10-01 02:19:18  TRANSIT    AG-020  T-020-03  2026-10-01 02:21:33  2      
+  2026-10-01 05:57:12  TRANSIT    AG-015  T-015-01  2026-10-01 05:48:40  3      
+  2026-10-01 11:22:12  TRANSIT    AG-008  T-008-02  2026-10-01 12:47:29  6      
+  2026-10-01 14:01:20  ARRIVEE    AG-013  T-013-01  2026-10-01 13:57:00  7      
+  2026-10-02 09:19:07  LIVRAISON  AG-013  T-013-02  2026-10-02 09:16:09  8      
+Ordre de LAMPORT (ordre causal reconstitué) :
+  lamport  type       agence  terminal  heure_terminal       recu               
+  -------  ---------  ------  --------  -------------------  -------------------
+  1        DEPOT      AG-024  T-024-02  2026-10-01 00:10:20  2026-10-01 00:13:53
+  2        TRANSIT    AG-020  T-020-03  2026-10-01 02:21:33  2026-10-01 02:19:18
+  3        TRANSIT    AG-015  T-015-01  2026-10-01 05:48:40  2026-10-01 05:57:12
+  6        TRANSIT    AG-008  T-008-02  2026-10-01 12:47:29  2026-10-01 11:22:12
+  7        ARRIVEE    AG-013  T-013-01  2026-10-01 13:57:00  2026-10-01 14:01:20
+  8        LIVRAISON  AG-013  T-013-02  2026-10-02 09:16:09  2026-10-02 09:19:07
+[q1 exécutée en 0.149 s]
+
+==== Q2 — colis arrivés à l'agence AG-013 le 01/10/2026
+Q2 — colis arrivés à AG-013 le 2026-10-01 : 3
+  numero      recu               
+  ----------  -------------------
+  CX-0000015  2026-10-01 07:11:32
+  CX-0000001  2026-10-01 14:01:20
+  CX-0000011  2026-10-01 17:11:21
+[q2 exécutée en 0.147 s]
+
+==== Q7 — colis déposés à l'agence AG-024 le 01/10/2026
+Q7 — colis déposés à AG-024 le 2026-10-01 : 3
+  numero      recu               
+  ----------  -------------------
+  CX-0000001  2026-10-01 00:13:53
+  CX-0000103  2026-10-01 19:37:11
+  CX-0000123  2026-10-01 23:32:04
+[q7 exécutée en 0.047 s]
+
+==== Q3 — itinéraire le plus court pondéré (Dijkstra dans Neo4j, APOC)
+Q3 — AG-039 → AG-008 : AG-039 → AG-035 → AG-015 → AG-008
+  durée 18 h, 1080 km, 3 liaison(s) (durées SIMULÉES)
+[q3 exécutée en 4.284 s]
+
+==== Q8 — agences voisines de AG-001
+Q8 — voisines de AG-001 : 11
+  code    nom                region    type      duree_h  distance_km
+  ------  -----------------  --------  --------  -------  -----------
+  AG-004  Agence Centre 4    Centre    region    1        60         
+  AG-007  Agence Centre 7    Centre    region    1        60         
+  AG-002  Agence Centre 2    Centre    region    1.5      90         
+  AG-005  Agence Centre 5    Centre    region    1.5      90         
+  AG-003  Agence Centre 3    Centre    region    2        120        
+  AG-006  Agence Centre 6    Centre    region    2        120        
+  AG-029  Agence Sud 1       Sud       corridor  3        180        
+  AG-008  Agence Littoral 1  Littoral  corridor  4        240        
+  AG-015  Agence Ouest 1     Ouest     corridor  5        300        
+  AG-032  Agence Est 1       Est       corridor  7        420        
+  AG-035  Agence Adamaoua 1  Adamaoua  corridor  10       600        
+[q8 exécutée en 2.273 s]
+
+==== Q9 — activité de l'agence AG-001 sur 5 jours
+Q9 — activité de AG-001 sur 5 jour(s) jusqu'au 2026-10-20
+  jour        DEPOT  TRANSIT  TRI  ARRIVEE  LIVRAISON
+  ----------  -----  -------  ---  -------  ---------
+  2026-10-16  3      46       6    4        3        
+  2026-10-17  5      38       6    2        3        
+  2026-10-18  1      46       5    1        1        
+  2026-10-19  2      47       8    2        2        
+  2026-10-20  3      37       3    2        2        
+[q9 exécutée en 0.366 s]
+
+==== Q4 — colis en souffrance (aucun scan depuis plus de 72 h, F4)
+Q4 — colis sans scan depuis plus de 72 h à la date de référence 2026-11-10 00:00:00 : 68
+  numero      statut   agence  dernier_scan         heures_sans_scan
+  ----------  -------  ------  -------------------  ----------------
+  CX-0000019  TRANSIT  AG-039  2026-10-01 07:27:05  952.5           
+  CX-0000161  DEPOT    AG-017  2026-10-02 06:51:53  929.1           
+  CX-0000124  ARRIVEE  AG-049  2026-10-02 10:09:17  925.8           
+  CX-0000145  TRANSIT  AG-015  2026-10-03 04:14:02  907.8           
+  CX-0000269  TRANSIT  AG-001  2026-10-03 09:58:51  902             
+  CX-0000253  TRANSIT  AG-015  2026-10-03 12:04:50  899.9           
+  CX-0000476  TRANSIT  AG-035  2026-10-05 03:46:41  860.2           
+  CX-0000525  TRANSIT  AG-039  2026-10-05 11:14:33  852.8           
+  … 60 ligne(s) de plus
+[q4 exécutée en 2.190 s]
+
+==== Q5 — agences de transit saturées le 20/10/2026
+Q5 — hubs le 2026-10-20 : moyenne 34.8 scans de transit, saturé si > 1.5 × la moyenne
+  code    region        transit  ratio  stock_non_livres  saturee
+  ------  ------------  -------  -----  ----------------  -------
+  AG-035  Adamaoua      61       1.75   33                True   
+  AG-039  Nord          57       1.64   13                True   
+  AG-015  Ouest         56       1.61   20                True   
+  AG-008  Littoral      43       1.24   14                False  
+  AG-001  Centre        40       1.15   16                False  
+  AG-044  Extreme-Nord  34       0.98   6                 False  
+  AG-020  Nord-Ouest    20       0.57   10                False  
+  AG-032  Est           14       0.4    4                 False  
+  AG-025  Sud-Ouest     12       0.34   7                 False  
+  AG-029  Sud           11       0.32   5                 False  
+[q5 exécutée en 2.638 s]
+
+==== A3 — agences les plus centrales (Cypher + APOC)
+A3 — agences les plus centrales (intermédiarité pondérée, degré, proximité)
+  code    region        hub   intermediarite  degre  proximite_h
+  ------  ------------  ----  --------------  -----  -----------
+  AG-035  Adamaoua      True  546             7      10.9       
+  AG-015  Ouest         True  536             8      9.2        
+  AG-039  Nord          True  446             6      13.55      
+  AG-008  Littoral      True  426             10     9.98       
+  AG-001  Centre        True  380             11     9.22       
+  AG-044  Extreme-Nord  True  260             7      16.12      
+  AG-020  Nord-Ouest    True  180             6      10.92      
+  AG-025  Sud-Ouest     True  138             5      11.71      
+  … 42 ligne(s) de plus
+[a3 exécutée en 24.116 s]
+
+==== A1 — délai par liaison (map-reduce sur 5 000 colis)
+A1 — délai par liaison sur 5000 colis (heures ; réseau = durée SIMULÉE)
+  liaison          passages  moyenne_h  mediane_h  duree_reseau_h
+  ---------------  --------  ---------  ---------  --------------
+  AG-035 – AG-039  1857      6.01       5.99       5             
+  AG-015 – AG-035  1304      9.95       9.95       9             
+  AG-039 – AG-044  1235      4.53       4.55       3.5           
+  AG-008 – AG-015  1117      5.04       5.02       4             
+  AG-015 – AG-020  794       3.65       3.61       2.5           
+  AG-008 – AG-025  650       3.46       3.52       2.5           
+  AG-001 – AG-035  650       10.94      10.92      10            
+  AG-001 – AG-015  468       5.96       5.99       5             
+  … 84 ligne(s) de plus
+[a1 exécutée en 17.484 s]
+
+==== Événements hors ordre : terminal, timeuuid, Lamport (5 000 colis)
+Ordres comparés sur 5000 colis, 29666 événements
+  methode   colis_mal_ordonnes  taux_colis_pct  paires_inversees  taux_paires_pct
+  --------  ------------------  --------------  ----------------  ---------------
+  terminal  745                 14.9            775               3.142          
+  timeuuid  333                 6.66            340               1.378          
+  lamport   0                   0               0                 0              
+  ex. CX-0001619 : réel [1, 2, 3, 4, 5, 6, 7, 8] | terminal [1, 2, 3, 4, 5, 6, 7, 8] | timeuuid [1, 2, 3, 4, 5, 7, 6, 8] | Lamport [1, 2, 3, 4, 5, 6, 7, 8]
+  ex. CX-0004213 : réel [1, 2, 3, 4, 5, 6, 7, 8, 9] | terminal [2, 1, 3, 4, 5, 6, 7, 8, 9] | timeuuid [1, 2, 3, 4, 5, 6, 7, 8, 9] | Lamport [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  ex. CX-0002643 : réel [1, 2, 3, 4, 5] | terminal [1, 2, 4, 3, 5] | timeuuid [1, 2, 3, 4, 5] | Lamport [1, 2, 3, 4, 5]
+[ordre exécutée en 10.249 s]
+
+==== A2 — taux de livraison en moins de 48 h (tous les colis)
+A2 — livraison en moins de 48 h
+  reference            colis  livres  taux_livres_en_moins_de_48h  colis_deposes_avant_reference_moins_48h  taux_global_moins_de_48h
+  -------------------  -----  ------  ---------------------------  ---------------------------------------  ------------------------
+  2026-11-10 00:00:00  5000   4773    95.75                        4755                                     94.24                   
+Répartition par statut :
+  LIVRAISON  ARRIVEE  TRANSIT  DEPOT  TRI
+  ---------  -------  -------  -----  ---
+  4773       99       84       28     16 
+[a2 exécutée en 2.340 s]
+
+[démonstration des requêtes : 71 s]
+
+==== Interface web : http://localhost:8000 (suivi public sans connexion ; espace siège : compte « Colis Express »)
+DEMO_EXIT=0 DEMO_DUREE=135
+WEB_HTTP=000
+== 10:36:44 fin

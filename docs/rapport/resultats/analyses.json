@@ -1,0 +1,2231 @@
+{
+ "calcule_le": "2026-12-01T08:29:00",
+ "date_reference": "2026-11-10T00:00:00",
+ "q1": {
+  "duree_s": 0.04,
+  "resultat": {
+   "reception": [
+    {
+     "type": "DEPOT",
+     "agence": "AG-024",
+     "terminal": "T-024-02",
+     "heure_terminal": "2026-09-30 23:59:47.397000",
+     "recu": "2026-10-01 00:03:20.397736",
+     "lamport": 1
+    },
+    {
+     "type": "TRANSIT",
+     "agence": "AG-020",
+     "terminal": "T-020-03",
+     "heure_terminal": "2026-10-01 02:11:00.481000",
+     "recu": "2026-10-01 02:08:45.481613",
+     "lamport": 11
+    },
+    {
+     "type": "TRANSIT",
+     "agence": "AG-015",
+     "terminal": "T-015-01",
+     "heure_terminal": "2026-10-01 05:38:06.849000",
+     "recu": "2026-10-01 05:46:38.849955",
+     "lamport": 87
+    },
+    {
+     "type": "TRANSIT",
+     "agence": "AG-008",
+     "terminal": "T-008-02",
+     "heure_terminal": "2026-10-01 12:36:56.484000",
+     "recu": "2026-10-01 11:11:39.484202",
+     "lamport": 399
+    },
+    {
+     "type": "ARRIVEE",
+     "agence": "AG-013",
+     "terminal": "T-013-01",
+     "heure_terminal": "2026-10-01 13:46:26.629000",
+     "recu": "2026-10-01 13:50:46.629095",
+     "lamport": 400
+    },
+    {
+     "type": "LIVRAISON",
+     "agence": "AG-013",
+     "terminal": "T-013-02",
+     "heure_terminal": "2026-10-02 09:05:35.919000",
+     "recu": "2026-10-02 09:08:33.919951",
+     "lamport": 1443
+    }
+   ],
+   "lamport": [
+    {
+     "type": "DEPOT",
+     "agence": "AG-024",
+     "terminal": "T-024-02",
+     "heure_terminal": "2026-09-30 23:59:47.397000",
+     "recu": "2026-10-01 00:03:20.397736",
+     "lamport": 1
+    },
+    {
+     "type": "TRANSIT",
+     "agence": "AG-020",
+     "terminal": "T-020-03",
+     "heure_terminal": "2026-10-01 02:11:00.481000",
+     "recu": "2026-10-01 02:08:45.481613",
+     "lamport": 11
+    },
+    {
+     "type": "TRANSIT",
+     "agence": "AG-015",
+     "terminal": "T-015-01",
+     "heure_terminal": "2026-10-01 05:38:06.849000",
+     "recu": "2026-10-01 05:46:38.849955",
+     "lamport": 87
+    },
+    {
+     "type": "TRANSIT",
+     "agence": "AG-008",
+     "terminal": "T-008-02",
+     "heure_terminal": "2026-10-01 12:36:56.484000",
+     "recu": "2026-10-01 11:11:39.484202",
+     "lamport": 399
+    },
+    {
+     "type": "ARRIVEE",
+     "agence": "AG-013",
+     "terminal": "T-013-01",
+     "heure_terminal": "2026-10-01 13:46:26.629000",
+     "recu": "2026-10-01 13:50:46.629095",
+     "lamport": 400
+    },
+    {
+     "type": "LIVRAISON",
+     "agence": "AG-013",
+     "terminal": "T-013-02",
+     "heure_terminal": "2026-10-02 09:05:35.919000",
+     "recu": "2026-10-02 09:08:33.919951",
+     "lamport": 1443
+    }
+   ]
+  }
+ },
+ "q2": {
+  "duree_s": 0.05,
+  "resultat": [
+   {
+    "numero": "CX-0000015",
+    "recu": "2026-10-01 04:24:53.291711"
+   },
+   {
+    "numero": "CX-0002398",
+    "recu": "2026-10-01 06:45:11.286980"
+   },
+   {
+    "numero": "CX-0000568",
+    "recu": "2026-10-01 07:48:54.528237"
+   },
+   {
+    "numero": "CX-0000539",
+    "recu": "2026-10-01 07:53:30.721212"
+   },
+   {
+    "numero": "CX-0002023",
+    "recu": "2026-10-01 08:37:25.167514"
+   },
+   {
+    "numero": "CX-0000352",
+    "recu": "2026-10-01 09:36:47.040303"
+   },
+   {
+    "numero": "CX-0003433",
+    "recu": "2026-10-01 10:00:02.021955"
+   },
+   {
+    "numero": "CX-0002960",
+    "recu": "2026-10-01 10:04:45.376186"
+   },
+   {
+    "numero": "CX-0000758",
+    "recu": "2026-10-01 10:12:47.579358"
+   },
+   {
+    "numero": "CX-0001210",
+    "recu": "2026-10-01 10:24:13.098513"
+   },
+   {
+    "numero": "CX-0001358",
+    "recu": "2026-10-01 11:05:30.138350"
+   },
+   {
+    "numero": "CX-0003548",
+    "recu": "2026-10-01 11:41:02.188677"
+   },
+   {
+    "numero": "CX-0001481",
+    "recu": "2026-10-01 11:51:52.380784"
+   },
+   {
+    "numero": "CX-0002288",
+    "recu": "2026-10-01 12:20:48.835924"
+   },
+   {
+    "numero": "CX-0005809",
+    "recu": "2026-10-01 12:52:11.103642"
+   },
+   {
+    "numero": "CX-0003146",
+    "recu": "2026-10-01 13:11:20.089037"
+   },
+   {
+    "numero": "CX-0001751",
+    "recu": "2026-10-01 13:25:35.946016"
+   },
+   {
+    "numero": "CX-0003045",
+    "recu": "2026-10-01 13:42:15.271078"
+   },
+   {
+    "numero": "CX-0000763",
+    "recu": "2026-10-01 13:44:38.270691"
+   },
+   {
+    "numero": "CX-0000636",
+    "recu": "2026-10-01 13:50:18.333829"
+   },
+   {
+    "numero": "CX-0000001",
+    "recu": "2026-10-01 13:50:46.629095"
+   },
+   {
+    "numero": "CX-0004292",
+    "recu": "2026-10-01 13:52:17.754229"
+   },
+   {
+    "numero": "CX-0002681",
+    "recu": "2026-10-01 13:53:25.845555"
+   },
+   {
+    "numero": "CX-0001006",
+    "recu": "2026-10-01 13:55:58.280161"
+   },
+   {
+    "numero": "CX-0001158",
+    "recu": "2026-10-01 14:03:50.555068"
+   },
+   {
+    "numero": "CX-0001743",
+    "recu": "2026-10-01 14:14:48.974722"
+   },
+   {
+    "numero": "CX-0002714",
+    "recu": "2026-10-01 14:22:08.604694"
+   },
+   {
+    "numero": "CX-0005138",
+    "recu": "2026-10-01 14:30:27.288290"
+   },
+   {
+    "numero": "CX-0002659",
+    "recu": "2026-10-01 14:31:02.713448"
+   },
+   {
+    "numero": "CX-0001901",
+    "recu": "2026-10-01 14:44:57.813473"
+   },
+   {
+    "numero": "CX-0000669",
+    "recu": "2026-10-01 14:45:22.470752"
+   },
+   {
+    "numero": "CX-0005258",
+    "recu": "2026-10-01 14:55:16.717650"
+   },
+   {
+    "numero": "CX-0000011",
+    "recu": "2026-10-01 15:07:34.085143"
+   },
+   {
+    "numero": "CX-0005052",
+    "recu": "2026-10-01 15:23:38.800837"
+   },
+   {
+    "numero": "CX-0002848",
+    "recu": "2026-10-01 15:36:38.629138"
+   },
+   {
+    "numero": "CX-0002415",
+    "recu": "2026-10-01 15:44:48.026644"
+   },
+   {
+    "numero": "CX-0006598",
+    "recu": "2026-10-01 15:49:48.113077"
+   },
+   {
+    "numero": "CX-0007231",
+    "recu": "2026-10-01 15:59:51.179761"
+   },
+   {
+    "numero": "CX-0001391",
+    "recu": "2026-10-01 16:08:53.305836"
+   },
+   {
+    "numero": "CX-0002718",
+    "recu": "2026-10-01 16:10:30.297523"
+   },
+   {
+    "numero": "CX-0002431",
+    "recu": "2026-10-01 16:24:11.159061"
+   },
+   {
+    "numero": "CX-0004029",
+    "recu": "2026-10-01 16:24:27.862538"
+   },
+   {
+    "numero": "CX-0002043",
+    "recu": "2026-10-01 16:35:46.179670"
+   },
+   {
+    "numero": "CX-0002601",
+    "recu": "2026-10-01 16:37:17.191488"
+   },
+   {
+    "numero": "CX-0006787",
+    "recu": "2026-10-01 16:40:47.512270"
+   },
+   {
+    "numero": "CX-0002779",
+    "recu": "2026-10-01 17:07:18.535600"
+   },
+   {
+    "numero": "CX-0004078",
+    "recu": "2026-10-01 17:29:52.744027"
+   },
+   {
+    "numero": "CX-0005578",
+    "recu": "2026-10-01 17:36:30.508307"
+   },
+   {
+    "numero": "CX-0003598",
+    "recu": "2026-10-01 17:48:51.287644"
+   },
+   {
+    "numero": "CX-0001824",
+    "recu": "2026-10-01 17:51:04.119410"
+   },
+   {
+    "numero": "CX-0005445",
+    "recu": "2026-10-01 17:53:12.258303"
+   },
+   {
+    "numero": "CX-0007510",
+    "recu": "2026-10-01 18:05:24.809333"
+   },
+   {
+    "numero": "CX-0004450",
+    "recu": "2026-10-01 18:13:52.286461"
+   },
+   {
+    "numero": "CX-0004722",
+    "recu": "2026-10-01 18:28:24.980423"
+   },
+   {
+    "numero": "CX-0002504",
+    "recu": "2026-10-01 18:44:32.079530"
+   },
+   {
+    "numero": "CX-0002511",
+    "recu": "2026-10-01 19:00:00.171442"
+   },
+   {
+    "numero": "CX-0005356",
+    "recu": "2026-10-01 19:01:26.134947"
+   },
+   {
+    "numero": "CX-0003159",
+    "recu": "2026-10-01 19:06:17.630042"
+   },
+   {
+    "numero": "CX-0006246",
+    "recu": "2026-10-01 19:22:20.016391"
+   },
+   {
+    "numero": "CX-0006285",
+    "recu": "2026-10-01 19:30:01.307371"
+   },
+   {
+    "numero": "CX-0002911",
+    "recu": "2026-10-01 19:51:03.516280"
+   },
+   {
+    "numero": "CX-0005348",
+    "recu": "2026-10-01 20:02:48.176401"
+   },
+   {
+    "numero": "CX-0002096",
+    "recu": "2026-10-01 20:05:00.569484"
+   },
+   {
+    "numero": "CX-0005660",
+    "recu": "2026-10-01 20:07:07.251988"
+   },
+   {
+    "numero": "CX-0004796",
+    "recu": "2026-10-01 20:11:27.586246"
+   },
+   {
+    "numero": "CX-0008567",
+    "recu": "2026-10-01 20:21:24.729824"
+   },
+   {
+    "numero": "CX-0005798",
+    "recu": "2026-10-01 20:24:20.541321"
+   },
+   {
+    "numero": "CX-0001491",
+    "recu": "2026-10-01 20:31:56.458707"
+   },
+   {
+    "numero": "CX-0005380",
+    "recu": "2026-10-01 20:34:31.221961"
+   },
+   {
+    "numero": "CX-0001114",
+    "recu": "2026-10-01 20:35:45.220003"
+   },
+   {
+    "numero": "CX-0005095",
+    "recu": "2026-10-01 20:39:47.565301"
+   },
+   {
+    "numero": "CX-0009655",
+    "recu": "2026-10-01 20:58:02.344972"
+   },
+   {
+    "numero": "CX-0005207",
+    "recu": "2026-10-01 21:19:03.836573"
+   },
+   {
+    "numero": "CX-0000364",
+    "recu": "2026-10-01 21:38:21.097334"
+   },
+   {
+    "numero": "CX-0005731",
+    "recu": "2026-10-01 21:38:58.197523"
+   },
+   {
+    "numero": "CX-0005238",
+    "recu": "2026-10-01 21:40:04.985177"
+   },
+   {
+    "numero": "CX-0006367",
+    "recu": "2026-10-01 21:47:01.099655"
+   },
+   {
+    "numero": "CX-0006576",
+    "recu": "2026-10-01 22:17:38.873882"
+   },
+   {
+    "numero": "CX-0004345",
+    "recu": "2026-10-01 22:18:21.191425"
+   },
+   {
+    "numero": "CX-0005951",
+    "recu": "2026-10-01 22:27:53.322621"
+   },
+   {
+    "numero": "CX-0002375",
+    "recu": "2026-10-01 22:29:00.117707"
+   },
+   {
+    "numero": "CX-0001933",
+    "recu": "2026-10-01 22:36:47.811233"
+   },
+   {
+    "numero": "CX-0004153",
+    "recu": "2026-10-01 23:00:03.464651"
+   },
+   {
+    "numero": "CX-0008213",
+    "recu": "2026-10-01 23:04:00.068401"
+   },
+   {
+    "numero": "CX-0001573",
+    "recu": "2026-10-01 23:06:00.881668"
+   },
+   {
+    "numero": "CX-0007167",
+    "recu": "2026-10-01 23:38:28.129046"
+   },
+   {
+    "numero": "CX-0004804",
+    "recu": "2026-10-01 23:43:34.676913"
+   },
+   {
+    "numero": "CX-0011012",
+    "recu": "2026-10-01 23:48:45.289309"
+   },
+   {
+    "numero": "CX-0007314",
+    "recu": "2026-10-01 23:58:33.433083"
+   }
+  ]
+ },
+ "q3": {
+  "duree_s": 0.11,
+  "resultat": {
+   "chemin": [
+    "AG-039",
+    "AG-035",
+    "AG-015",
+    "AG-008"
+   ],
+   "duree": 18.0,
+   "km": 1080.0
+  }
+ },
+ "q4": {
+  "duree_s": 1.41,
+  "resultat": {
+   "reference": "2026-11-10 00:00:00",
+   "seuil_heures": 72,
+   "total": 6835,
+   "colis": [
+    {
+     "numero": "CX-0000161",
+     "agence": "AG-017",
+     "statut": "DEPOT",
+     "dernier_scan": "2026-10-01 00:20:03.206000",
+     "heures_sans_scan": 959.7
+    },
+    {
+     "numero": "CX-0000719",
+     "agence": "AG-041",
+     "statut": "DEPOT",
+     "dernier_scan": "2026-10-01 01:23:32.113000",
+     "heures_sans_scan": 958.6
+    },
+    {
+     "numero": "CX-0000792",
+     "agence": "AG-010",
+     "statut": "DEPOT",
+     "dernier_scan": "2026-10-01 01:33:35.703000",
+     "heures_sans_scan": 958.4
+    },
+    {
+     "numero": "CX-0000878",
+     "agence": "AG-008",
+     "statut": "DEPOT",
+     "dernier_scan": "2026-10-01 01:42:16.092000",
+     "heures_sans_scan": 958.3
+    },
+    {
+     "numero": "CX-0001674",
+     "agence": "AG-032",
+     "statut": "DEPOT",
+     "dernier_scan": "2026-10-01 03:15:04.978000",
+     "heures_sans_scan": 956.7
+    },
+    {
+     "numero": "CX-0001698",
+     "agence": "AG-049",
+     "statut": "DEPOT",
+     "dernier_scan": "2026-10-01 03:15:36.867000",
+     "heures_sans_scan": 956.7
+    },
+    {
+     "numero": "CX-0001728",
+     "agence": "AG-043",
+     "statut": "DEPOT",
+     "dernier_scan": "2026-10-01 03:23:21.700000",
+     "heures_sans_scan": 956.6
+    },
+    {
+     "numero": "CX-0000816",
+     "agence": "AG-039",
+     "statut": "ARRIVEE",
+     "dernier_scan": "2026-10-01 03:29:34.897000",
+     "heures_sans_scan": 956.5
+    },
+    {
+     "numero": "CX-0001817",
+     "agence": "AG-013",
+     "statut": "DEPOT",
+     "dernier_scan": "2026-10-01 03:31:20.893000",
+     "heures_sans_scan": 956.5
+    },
+    {
+     "numero": "CX-0000019",
+     "agence": "AG-039",
+     "statut": "TRANSIT",
+     "dernier_scan": "2026-10-01 04:01:36.659000",
+     "heures_sans_scan": 956.0
+    },
+    {
+     "numero": "CX-0002298",
+     "agence": "AG-027",
+     "statut": "DEPOT",
+     "dernier_scan": "2026-10-01 04:27:43.525000",
+     "heures_sans_scan": 955.5
+    },
+    {
+     "numero": "CX-0002729",
+     "agence": "AG-001",
+     "statut": "DEPOT",
+     "dernier_scan": "2026-10-01 05:14:59.272000",
+     "heures_sans_scan": 954.8
+    },
+    {
+     "numero": "CX-0003153",
+     "agence": "AG-043",
+     "statut": "DEPOT",
+     "dernier_scan": "2026-10-01 06:05:38.810000",
+     "heures_sans_scan": 953.9
+    },
+    {
+     "numero": "CX-0002467",
+     "agence": "AG-001",
+     "statut": "TRANSIT",
+     "dernier_scan": "2026-10-01 06:09:35.825000",
+     "heures_sans_scan": 953.8
+    },
+    {
+     "numero": "CX-0001490",
+     "agence": "AG-044",
+     "statut": "TRANSIT",
+     "dernier_scan": "2026-10-01 06:14:03.197000",
+     "heures_sans_scan": 953.8
+    },
+    {
+     "numero": "CX-0003294",
+     "agence": "AG-050",
+     "statut": "DEPOT",
+     "dernier_scan": "2026-10-01 06:23:45.516000",
+     "heures_sans_scan": 953.6
+    },
+    {
+     "numero": "CX-0000269",
+     "agence": "AG-001",
+     "statut": "TRANSIT",
+     "dernier_scan": "2026-10-01 06:56:24.219000",
+     "heures_sans_scan": 953.1
+    },
+    {
+     "numero": "CX-0002730",
+     "agence": "AG-008",
+     "statut": "TRANSIT",
+     "dernier_scan": "2026-10-01 06:57:00.966000",
+     "heures_sans_scan": 953.0
+    },
+    {
+     "numero": "CX-0003602",
+     "agence": "AG-006",
+     "statut": "DEPOT",
+     "dernier_scan": "2026-10-01 06:57:51.646000",
+     "heures_sans_scan": 953.0
+    },
+    {
+     "numero": "CX-0003688",
+     "agence": "AG-008",
+     "statut": "DEPOT",
+     "dernier_scan": "2026-10-01 07:06:02.650000",
+     "heures_sans_scan": 952.9
+    }
+   ]
+  }
+ },
+ "q5": {
+  "duree_s": 1.35,
+  "resultat": {
+   "jour": "2026-10-21",
+   "moyenne": 3765.0,
+   "facteur": 1.5,
+   "hubs": [
+    {
+     "code": "AG-035",
+     "region": "Adamaoua",
+     "transit": 6592,
+     "ratio": 1.75,
+     "stock_non_livres": 2753,
+     "saturee": true
+    },
+    {
+     "code": "AG-015",
+     "region": "Ouest",
+     "transit": 6583,
+     "ratio": 1.75,
+     "stock_non_livres": 2317,
+     "saturee": true
+    },
+    {
+     "code": "AG-039",
+     "region": "Nord",
+     "transit": 5353,
+     "ratio": 1.42,
+     "stock_non_livres": 1661,
+     "saturee": false
+    },
+    {
+     "code": "AG-008",
+     "region": "Littoral",
+     "transit": 5074,
+     "ratio": 1.35,
+     "stock_non_livres": 1492,
+     "saturee": false
+    },
+    {
+     "code": "AG-001",
+     "region": "Centre",
+     "transit": 4718,
+     "ratio": 1.25,
+     "stock_non_livres": 1867,
+     "saturee": false
+    },
+    {
+     "code": "AG-044",
+     "region": "Extreme-Nord",
+     "transit": 3166,
+     "ratio": 0.84,
+     "stock_non_livres": 881,
+     "saturee": false
+    },
+    {
+     "code": "AG-020",
+     "region": "Nord-Ouest",
+     "transit": 2252,
+     "ratio": 0.6,
+     "stock_non_livres": 697,
+     "saturee": false
+    },
+    {
+     "code": "AG-025",
+     "region": "Sud-Ouest",
+     "transit": 1751,
+     "ratio": 0.47,
+     "stock_non_livres": 606,
+     "saturee": false
+    },
+    {
+     "code": "AG-032",
+     "region": "Est",
+     "transit": 1091,
+     "ratio": 0.29,
+     "stock_non_livres": 625,
+     "saturee": false
+    },
+    {
+     "code": "AG-029",
+     "region": "Sud",
+     "transit": 1070,
+     "ratio": 0.28,
+     "stock_non_livres": 513,
+     "saturee": false
+    }
+   ]
+  }
+ },
+ "q6": {
+  "duree_s": 0.07,
+  "resultat": {
+   "numero_suivi": "CX-0000001",
+   "agence_depot": "AG-024",
+   "agence_destination": "AG-013",
+   "depose_le": "2026-10-01 00:03:20.397000",
+   "dernier_agence": "AG-013",
+   "dernier_event_at": "2026-10-02 09:08:33.919000",
+   "lamport": 1443,
+   "livre": true,
+   "statut": "LIVRAISON"
+  }
+ },
+ "q8": {
+  "duree_s": 0.11,
+  "resultat": [
+   {
+    "code": "AG-004",
+    "nom": "Agence Centre 4",
+    "region": "Centre",
+    "type": "region",
+    "duree_h": 1.0,
+    "distance_km": 60.0
+   },
+   {
+    "code": "AG-007",
+    "nom": "Agence Centre 7",
+    "region": "Centre",
+    "type": "region",
+    "duree_h": 1.0,
+    "distance_km": 60.0
+   },
+   {
+    "code": "AG-002",
+    "nom": "Agence Centre 2",
+    "region": "Centre",
+    "type": "region",
+    "duree_h": 1.5,
+    "distance_km": 90.0
+   },
+   {
+    "code": "AG-005",
+    "nom": "Agence Centre 5",
+    "region": "Centre",
+    "type": "region",
+    "duree_h": 1.5,
+    "distance_km": 90.0
+   },
+   {
+    "code": "AG-003",
+    "nom": "Agence Centre 3",
+    "region": "Centre",
+    "type": "region",
+    "duree_h": 2.0,
+    "distance_km": 120.0
+   },
+   {
+    "code": "AG-006",
+    "nom": "Agence Centre 6",
+    "region": "Centre",
+    "type": "region",
+    "duree_h": 2.0,
+    "distance_km": 120.0
+   },
+   {
+    "code": "AG-029",
+    "nom": "Agence Sud 1",
+    "region": "Sud",
+    "type": "corridor",
+    "duree_h": 3.0,
+    "distance_km": 180.0
+   },
+   {
+    "code": "AG-008",
+    "nom": "Agence Littoral 1",
+    "region": "Littoral",
+    "type": "corridor",
+    "duree_h": 4.0,
+    "distance_km": 240.0
+   },
+   {
+    "code": "AG-015",
+    "nom": "Agence Ouest 1",
+    "region": "Ouest",
+    "type": "corridor",
+    "duree_h": 5.0,
+    "distance_km": 300.0
+   },
+   {
+    "code": "AG-032",
+    "nom": "Agence Est 1",
+    "region": "Est",
+    "type": "corridor",
+    "duree_h": 7.0,
+    "distance_km": 420.0
+   },
+   {
+    "code": "AG-035",
+    "nom": "Agence Adamaoua 1",
+    "region": "Adamaoua",
+    "type": "corridor",
+    "duree_h": 10.0,
+    "distance_km": 600.0
+   }
+  ]
+ },
+ "q9": {
+  "duree_s": 1.81,
+  "resultat": [
+   {
+    "jour": "2026-10-15",
+    "DEPOT": 264,
+    "TRANSIT": 3999,
+    "TRI": 803,
+    "ARRIVEE": 267,
+    "LIVRAISON": 235
+   },
+   {
+    "jour": "2026-10-16",
+    "DEPOT": 239,
+    "TRANSIT": 4080,
+    "TRI": 840,
+    "ARRIVEE": 249,
+    "LIVRAISON": 275
+   },
+   {
+    "jour": "2026-10-17",
+    "DEPOT": 273,
+    "TRANSIT": 3995,
+    "TRI": 789,
+    "ARRIVEE": 265,
+    "LIVRAISON": 258
+   },
+   {
+    "jour": "2026-10-18",
+    "DEPOT": 278,
+    "TRANSIT": 4025,
+    "TRI": 784,
+    "ARRIVEE": 246,
+    "LIVRAISON": 259
+   },
+   {
+    "jour": "2026-10-19",
+    "DEPOT": 222,
+    "TRANSIT": 4096,
+    "TRI": 827,
+    "ARRIVEE": 267,
+    "LIVRAISON": 252
+   },
+   {
+    "jour": "2026-10-20",
+    "DEPOT": 259,
+    "TRANSIT": 4062,
+    "TRI": 836,
+    "ARRIVEE": 245,
+    "LIVRAISON": 253
+   },
+   {
+    "jour": "2026-10-21",
+    "DEPOT": 259,
+    "TRANSIT": 3947,
+    "TRI": 771,
+    "ARRIVEE": 262,
+    "LIVRAISON": 247
+   }
+  ]
+ },
+ "a3": {
+  "duree_s": 7.69,
+  "resultat": [
+   {
+    "code": "AG-035",
+    "region": "Adamaoua",
+    "hub": true,
+    "degre": 7,
+    "intermediarite": 546,
+    "proximite_h": 10.9
+   },
+   {
+    "code": "AG-015",
+    "region": "Ouest",
+    "hub": true,
+    "degre": 8,
+    "intermediarite": 536,
+    "proximite_h": 9.2
+   },
+   {
+    "code": "AG-039",
+    "region": "Nord",
+    "hub": true,
+    "degre": 6,
+    "intermediarite": 446,
+    "proximite_h": 13.55
+   },
+   {
+    "code": "AG-008",
+    "region": "Littoral",
+    "hub": true,
+    "degre": 10,
+    "intermediarite": 426,
+    "proximite_h": 9.98
+   },
+   {
+    "code": "AG-001",
+    "region": "Centre",
+    "hub": true,
+    "degre": 11,
+    "intermediarite": 380,
+    "proximite_h": 9.22
+   },
+   {
+    "code": "AG-044",
+    "region": "Extreme-Nord",
+    "hub": true,
+    "degre": 7,
+    "intermediarite": 260,
+    "proximite_h": 16.12
+   },
+   {
+    "code": "AG-020",
+    "region": "Nord-Ouest",
+    "hub": true,
+    "degre": 6,
+    "intermediarite": 180,
+    "proximite_h": 10.92
+   },
+   {
+    "code": "AG-025",
+    "region": "Sud-Ouest",
+    "hub": true,
+    "degre": 5,
+    "intermediarite": 138,
+    "proximite_h": 11.71
+   },
+   {
+    "code": "AG-029",
+    "region": "Sud",
+    "hub": true,
+    "degre": 4,
+    "intermediarite": 94,
+    "proximite_h": 11.24
+   },
+   {
+    "code": "AG-032",
+    "region": "Est",
+    "hub": true,
+    "degre": 4,
+    "intermediarite": 94,
+    "proximite_h": 12.57
+   },
+   {
+    "code": "AG-004",
+    "region": "Centre",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 2,
+    "proximite_h": 10.1
+   },
+   {
+    "code": "AG-005",
+    "region": "Centre",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 2,
+    "proximite_h": 10.57
+   },
+   {
+    "code": "AG-014",
+    "region": "Littoral",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 2,
+    "proximite_h": 10.86
+   },
+   {
+    "code": "AG-009",
+    "region": "Littoral",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 2,
+    "proximite_h": 11.33
+   },
+   {
+    "code": "AG-050",
+    "region": "Extreme-Nord",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 2,
+    "proximite_h": 17.0
+   },
+   {
+    "code": "AG-045",
+    "region": "Extreme-Nord",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 2,
+    "proximite_h": 17.47
+   },
+   {
+    "code": "AG-007",
+    "region": "Centre",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 1,
+    "proximite_h": 10.1
+   },
+   {
+    "code": "AG-002",
+    "region": "Centre",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 1,
+    "proximite_h": 10.57
+   },
+   {
+    "code": "AG-016",
+    "region": "Ouest",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 1,
+    "proximite_h": 10.57
+   },
+   {
+    "code": "AG-019",
+    "region": "Ouest",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 1,
+    "proximite_h": 10.57
+   },
+   {
+    "code": "AG-011",
+    "region": "Littoral",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 1,
+    "proximite_h": 10.86
+   },
+   {
+    "code": "AG-003",
+    "region": "Centre",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 1,
+    "proximite_h": 11.02
+   },
+   {
+    "code": "AG-006",
+    "region": "Centre",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 1,
+    "proximite_h": 11.02
+   },
+   {
+    "code": "AG-012",
+    "region": "Littoral",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 1,
+    "proximite_h": 11.33
+   },
+   {
+    "code": "AG-010",
+    "region": "Littoral",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 1,
+    "proximite_h": 11.78
+   },
+   {
+    "code": "AG-013",
+    "region": "Littoral",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 1,
+    "proximite_h": 11.78
+   },
+   {
+    "code": "AG-023",
+    "region": "Nord-Ouest",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 1,
+    "proximite_h": 11.82
+   },
+   {
+    "code": "AG-024",
+    "region": "Nord-Ouest",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 1,
+    "proximite_h": 12.29
+   },
+   {
+    "code": "AG-042",
+    "region": "Nord",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 1,
+    "proximite_h": 14.45
+   },
+   {
+    "code": "AG-043",
+    "region": "Nord",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 1,
+    "proximite_h": 14.92
+   },
+   {
+    "code": "AG-047",
+    "region": "Extreme-Nord",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 1,
+    "proximite_h": 17.0
+   },
+   {
+    "code": "AG-048",
+    "region": "Extreme-Nord",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 1,
+    "proximite_h": 17.47
+   },
+   {
+    "code": "AG-046",
+    "region": "Extreme-Nord",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 1,
+    "proximite_h": 17.92
+   },
+   {
+    "code": "AG-049",
+    "region": "Extreme-Nord",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 1,
+    "proximite_h": 17.92
+   },
+   {
+    "code": "AG-018",
+    "region": "Ouest",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 0,
+    "proximite_h": 10.1
+   },
+   {
+    "code": "AG-017",
+    "region": "Ouest",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 0,
+    "proximite_h": 11.04
+   },
+   {
+    "code": "AG-038",
+    "region": "Adamaoua",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 0,
+    "proximite_h": 11.81
+   },
+   {
+    "code": "AG-021",
+    "region": "Nord-Ouest",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 0,
+    "proximite_h": 12.29
+   },
+   {
+    "code": "AG-036",
+    "region": "Adamaoua",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 0,
+    "proximite_h": 12.29
+   },
+   {
+    "code": "AG-028",
+    "region": "Sud-Ouest",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 0,
+    "proximite_h": 12.62
+   },
+   {
+    "code": "AG-030",
+    "region": "Sud",
+    "hub": false,
+    "degre": 2,
+    "intermediarite": 0,
+    "proximite_h": 12.66
+   },
+   {
+    "code": "AG-022",
+    "region": "Nord-Ouest",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 0,
+    "proximite_h": 12.76
+   },
+   {
+    "code": "AG-037",
+    "region": "Adamaoua",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 0,
+    "proximite_h": 12.77
+   },
+   {
+    "code": "AG-026",
+    "region": "Sud-Ouest",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 0,
+    "proximite_h": 13.1
+   },
+   {
+    "code": "AG-031",
+    "region": "Sud",
+    "hub": false,
+    "degre": 2,
+    "intermediarite": 0,
+    "proximite_h": 13.15
+   },
+   {
+    "code": "AG-027",
+    "region": "Sud-Ouest",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 0,
+    "proximite_h": 13.58
+   },
+   {
+    "code": "AG-033",
+    "region": "Est",
+    "hub": false,
+    "degre": 2,
+    "intermediarite": 0,
+    "proximite_h": 13.99
+   },
+   {
+    "code": "AG-034",
+    "region": "Est",
+    "hub": false,
+    "degre": 2,
+    "intermediarite": 0,
+    "proximite_h": 14.48
+   },
+   {
+    "code": "AG-040",
+    "region": "Nord",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 0,
+    "proximite_h": 14.92
+   },
+   {
+    "code": "AG-041",
+    "region": "Nord",
+    "hub": false,
+    "degre": 3,
+    "intermediarite": 0,
+    "proximite_h": 15.39
+   }
+  ]
+ },
+ "a4": {
+  "duree_s": 21.56,
+  "resultat": {
+   "debut": "2026-10-01",
+   "fin": "2026-11-09",
+   "jours": 40,
+   "hubs": [
+    {
+     "code": "AG-035",
+     "region": "Adamaoua",
+     "jours_satures": 40,
+     "transit_total": 262363,
+     "transit_moyen_par_jour": 6559.1
+    },
+    {
+     "code": "AG-015",
+     "region": "Ouest",
+     "jours_satures": 40,
+     "transit_total": 258711,
+     "transit_moyen_par_jour": 6467.8
+    },
+    {
+     "code": "AG-039",
+     "region": "Nord",
+     "jours_satures": 0,
+     "transit_total": 214331,
+     "transit_moyen_par_jour": 5358.3
+    },
+    {
+     "code": "AG-008",
+     "region": "Littoral",
+     "jours_satures": 0,
+     "transit_total": 198222,
+     "transit_moyen_par_jour": 4955.6
+    },
+    {
+     "code": "AG-001",
+     "region": "Centre",
+     "jours_satures": 0,
+     "transit_total": 190776,
+     "transit_moyen_par_jour": 4769.4
+    },
+    {
+     "code": "AG-044",
+     "region": "Extreme-Nord",
+     "jours_satures": 0,
+     "transit_total": 125139,
+     "transit_moyen_par_jour": 3128.5
+    },
+    {
+     "code": "AG-020",
+     "region": "Nord-Ouest",
+     "jours_satures": 0,
+     "transit_total": 87218,
+     "transit_moyen_par_jour": 2180.4
+    },
+    {
+     "code": "AG-025",
+     "region": "Sud-Ouest",
+     "jours_satures": 0,
+     "transit_total": 66918,
+     "transit_moyen_par_jour": 1673.0
+    },
+    {
+     "code": "AG-029",
+     "region": "Sud",
+     "jours_satures": 0,
+     "transit_total": 45209,
+     "transit_moyen_par_jour": 1130.2
+    },
+    {
+     "code": "AG-032",
+     "region": "Est",
+     "jours_satures": 0,
+     "transit_total": 44977,
+     "transit_moyen_par_jour": 1124.4
+    }
+   ]
+  }
+ },
+ "a2": {
+  "duree_s": 98.84,
+  "resultat": {
+   "reference": "2026-11-10 00:00:00",
+   "colis": 500000,
+   "livres": 478102,
+   "taux_livres_en_moins_de_48h": 95.37,
+   "colis_deposes_avant_reference_moins_48h": 475475,
+   "taux_global_moins_de_48h": 93.84,
+   "par_statut": {
+    "LIVRAISON": 478102,
+    "TRANSIT": 9049,
+    "ARRIVEE": 8042,
+    "DEPOT": 2849,
+    "TRI": 1958
+   }
+  }
+ },
+ "ordre": {
+  "duree_s": 118.79,
+  "resultat": {
+   "calcule_le": "2026-12-01T08:33:12",
+   "colis": 100000,
+   "evenements": 594632,
+   "colis_mal_ordonnes": {
+    "terminal": 15353,
+    "timeuuid": 6517,
+    "lamport": 0
+   },
+   "taux_colis_mal_ordonnes_pct": {
+    "terminal": 15.35,
+    "timeuuid": 6.52,
+    "lamport": 0.0
+   },
+   "paires_inversees": {
+    "terminal": 15952,
+    "timeuuid": 6658,
+    "lamport": 0
+   },
+   "taux_paires_inversees_pct": {
+    "terminal": 3.225,
+    "timeuuid": 1.346,
+    "lamport": 0.0
+   },
+   "exemples": [
+    {
+     "numero": "CX-0362008",
+     "reel": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "terminal": [
+      2,
+      1,
+      3,
+      4,
+      5,
+      6
+     ],
+     "timeuuid": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "lamport": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "numero": "CX-0048032",
+     "reel": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "terminal": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "timeuuid": [
+      1,
+      3,
+      2,
+      4,
+      5,
+      6,
+      7,
+      9,
+      8
+     ],
+     "lamport": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "numero": "CX-0145580",
+     "reel": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "terminal": [
+      1,
+      4,
+      2,
+      3,
+      5
+     ],
+     "timeuuid": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "lamport": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  }
+ },
+ "a1": {
+  "duree_s": 62.8,
+  "resultat": {
+   "colis_examines": 50000,
+   "liaisons": [
+    {
+     "liaison": "AG-035 – AG-039",
+     "passages": 18177,
+     "moyenne_h": 6.01,
+     "mediane_h": 6.01,
+     "duree_reseau_h": 5.0
+    },
+    {
+     "liaison": "AG-015 – AG-035",
+     "passages": 13304,
+     "moyenne_h": 10.0,
+     "mediane_h": 9.99,
+     "duree_reseau_h": 9.0
+    },
+    {
+     "liaison": "AG-039 – AG-044",
+     "passages": 12176,
+     "moyenne_h": 4.5,
+     "mediane_h": 4.5,
+     "duree_reseau_h": 3.5
+    },
+    {
+     "liaison": "AG-008 – AG-015",
+     "passages": 11227,
+     "moyenne_h": 5.01,
+     "mediane_h": 5.0,
+     "duree_reseau_h": 4.0
+    },
+    {
+     "liaison": "AG-015 – AG-020",
+     "passages": 8216,
+     "moyenne_h": 3.51,
+     "mediane_h": 3.49,
+     "duree_reseau_h": 2.5
+    },
+    {
+     "liaison": "AG-008 – AG-025",
+     "passages": 6607,
+     "moyenne_h": 3.52,
+     "mediane_h": 3.5,
+     "duree_reseau_h": 2.5
+    },
+    {
+     "liaison": "AG-001 – AG-035",
+     "passages": 6365,
+     "moyenne_h": 11.01,
+     "mediane_h": 11.02,
+     "duree_reseau_h": 10.0
+    },
+    {
+     "liaison": "AG-001 – AG-015",
+     "passages": 4708,
+     "moyenne_h": 6.0,
+     "mediane_h": 6.03,
+     "duree_reseau_h": 5.0
+    },
+    {
+     "liaison": "AG-001 – AG-008",
+     "passages": 4393,
+     "moyenne_h": 5.0,
+     "mediane_h": 5.01,
+     "duree_reseau_h": 4.0
+    },
+    {
+     "liaison": "AG-001 – AG-032",
+     "passages": 3683,
+     "moyenne_h": 8.05,
+     "mediane_h": 7.99,
+     "duree_reseau_h": 7.0
+    },
+    {
+     "liaison": "AG-001 – AG-029",
+     "passages": 3655,
+     "moyenne_h": 4.03,
+     "mediane_h": 4.01,
+     "duree_reseau_h": 3.0
+    },
+    {
+     "liaison": "AG-025 – AG-026",
+     "passages": 2013,
+     "moyenne_h": 2.62,
+     "mediane_h": 2.51,
+     "duree_reseau_h": 1.5
+    },
+    {
+     "liaison": "AG-035 – AG-038",
+     "passages": 1950,
+     "moyenne_h": 2.07,
+     "mediane_h": 2.02,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-032 – AG-034",
+     "passages": 1919,
+     "moyenne_h": 3.07,
+     "mediane_h": 3.02,
+     "duree_reseau_h": 2.0
+    },
+    {
+     "liaison": "AG-015 – AG-016",
+     "passages": 1917,
+     "moyenne_h": 2.59,
+     "mediane_h": 2.51,
+     "duree_reseau_h": 1.5
+    },
+    {
+     "liaison": "AG-032 – AG-035",
+     "passages": 1912,
+     "moyenne_h": 9.01,
+     "mediane_h": 8.98,
+     "duree_reseau_h": 8.0
+    },
+    {
+     "liaison": "AG-008 – AG-029",
+     "passages": 1908,
+     "moyenne_h": 5.05,
+     "mediane_h": 5.05,
+     "duree_reseau_h": 4.0
+    },
+    {
+     "liaison": "AG-001 – AG-002",
+     "passages": 1908,
+     "moyenne_h": 2.59,
+     "mediane_h": 2.53,
+     "duree_reseau_h": 1.5
+    },
+    {
+     "liaison": "AG-032 – AG-033",
+     "passages": 1902,
+     "moyenne_h": 2.63,
+     "mediane_h": 2.54,
+     "duree_reseau_h": 1.5
+    },
+    {
+     "liaison": "AG-015 – AG-018",
+     "passages": 1900,
+     "moyenne_h": 2.08,
+     "mediane_h": 2.05,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-025 – AG-028",
+     "passages": 1893,
+     "moyenne_h": 2.12,
+     "mediane_h": 2.04,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-025 – AG-027",
+     "passages": 1891,
+     "moyenne_h": 3.02,
+     "mediane_h": 2.97,
+     "duree_reseau_h": 2.0
+    },
+    {
+     "liaison": "AG-039 – AG-040",
+     "passages": 1890,
+     "moyenne_h": 2.59,
+     "mediane_h": 2.52,
+     "duree_reseau_h": 1.5
+    },
+    {
+     "liaison": "AG-029 – AG-030",
+     "passages": 1880,
+     "moyenne_h": 2.6,
+     "mediane_h": 2.55,
+     "duree_reseau_h": 1.5
+    },
+    {
+     "liaison": "AG-029 – AG-031",
+     "passages": 1880,
+     "moyenne_h": 3.06,
+     "mediane_h": 3.01,
+     "duree_reseau_h": 2.0
+    },
+    {
+     "liaison": "AG-020 – AG-022",
+     "passages": 1871,
+     "moyenne_h": 3.09,
+     "mediane_h": 3.05,
+     "duree_reseau_h": 2.0
+    },
+    {
+     "liaison": "AG-020 – AG-023",
+     "passages": 1871,
+     "moyenne_h": 2.08,
+     "mediane_h": 2.01,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-001 – AG-007",
+     "passages": 1870,
+     "moyenne_h": 2.06,
+     "mediane_h": 2.0,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-020 – AG-021",
+     "passages": 1869,
+     "moyenne_h": 2.59,
+     "mediane_h": 2.52,
+     "duree_reseau_h": 1.5
+    },
+    {
+     "liaison": "AG-044 – AG-048",
+     "passages": 1869,
+     "moyenne_h": 2.62,
+     "mediane_h": 2.57,
+     "duree_reseau_h": 1.5
+    },
+    {
+     "liaison": "AG-035 – AG-037",
+     "passages": 1858,
+     "moyenne_h": 3.06,
+     "mediane_h": 2.97,
+     "duree_reseau_h": 2.0
+    },
+    {
+     "liaison": "AG-039 – AG-041",
+     "passages": 1849,
+     "moyenne_h": 3.06,
+     "mediane_h": 3.02,
+     "duree_reseau_h": 2.0
+    },
+    {
+     "liaison": "AG-015 – AG-017",
+     "passages": 1847,
+     "moyenne_h": 3.11,
+     "mediane_h": 3.02,
+     "duree_reseau_h": 2.0
+    },
+    {
+     "liaison": "AG-044 – AG-049",
+     "passages": 1841,
+     "moyenne_h": 3.07,
+     "mediane_h": 2.98,
+     "duree_reseau_h": 2.0
+    },
+    {
+     "liaison": "AG-039 – AG-042",
+     "passages": 1829,
+     "moyenne_h": 2.12,
+     "mediane_h": 2.04,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-015 – AG-019",
+     "passages": 1827,
+     "moyenne_h": 2.6,
+     "mediane_h": 2.54,
+     "duree_reseau_h": 1.5
+    },
+    {
+     "liaison": "AG-044 – AG-050",
+     "passages": 1823,
+     "moyenne_h": 2.08,
+     "mediane_h": 2.03,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-008 – AG-009",
+     "passages": 1821,
+     "moyenne_h": 2.61,
+     "mediane_h": 2.55,
+     "duree_reseau_h": 1.5
+    },
+    {
+     "liaison": "AG-008 – AG-012",
+     "passages": 1814,
+     "moyenne_h": 2.56,
+     "mediane_h": 2.48,
+     "duree_reseau_h": 1.5
+    },
+    {
+     "liaison": "AG-001 – AG-006",
+     "passages": 1813,
+     "moyenne_h": 3.06,
+     "mediane_h": 3.02,
+     "duree_reseau_h": 2.0
+    },
+    {
+     "liaison": "AG-035 – AG-036",
+     "passages": 1812,
+     "moyenne_h": 2.62,
+     "mediane_h": 2.56,
+     "duree_reseau_h": 1.5
+    },
+    {
+     "liaison": "AG-001 – AG-003",
+     "passages": 1811,
+     "moyenne_h": 3.07,
+     "mediane_h": 3.04,
+     "duree_reseau_h": 2.0
+    },
+    {
+     "liaison": "AG-039 – AG-043",
+     "passages": 1809,
+     "moyenne_h": 2.58,
+     "mediane_h": 2.53,
+     "duree_reseau_h": 1.5
+    },
+    {
+     "liaison": "AG-008 – AG-013",
+     "passages": 1797,
+     "moyenne_h": 3.08,
+     "mediane_h": 3.01,
+     "duree_reseau_h": 2.0
+    },
+    {
+     "liaison": "AG-008 – AG-014",
+     "passages": 1797,
+     "moyenne_h": 2.11,
+     "mediane_h": 2.02,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-001 – AG-004",
+     "passages": 1793,
+     "moyenne_h": 2.1,
+     "mediane_h": 2.06,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-044 – AG-046",
+     "passages": 1783,
+     "moyenne_h": 3.09,
+     "mediane_h": 3.03,
+     "duree_reseau_h": 2.0
+    },
+    {
+     "liaison": "AG-020 – AG-024",
+     "passages": 1777,
+     "moyenne_h": 2.57,
+     "mediane_h": 2.52,
+     "duree_reseau_h": 1.5
+    },
+    {
+     "liaison": "AG-044 – AG-045",
+     "passages": 1768,
+     "moyenne_h": 2.61,
+     "mediane_h": 2.46,
+     "duree_reseau_h": 1.5
+    },
+    {
+     "liaison": "AG-008 – AG-011",
+     "passages": 1765,
+     "moyenne_h": 2.08,
+     "mediane_h": 2.04,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-001 – AG-005",
+     "passages": 1763,
+     "moyenne_h": 2.58,
+     "mediane_h": 2.53,
+     "duree_reseau_h": 1.5
+    },
+    {
+     "liaison": "AG-008 – AG-010",
+     "passages": 1759,
+     "moyenne_h": 3.09,
+     "mediane_h": 3.07,
+     "duree_reseau_h": 2.0
+    },
+    {
+     "liaison": "AG-044 – AG-047",
+     "passages": 1743,
+     "moyenne_h": 2.08,
+     "mediane_h": 2.03,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-020 – AG-025",
+     "passages": 810,
+     "moyenne_h": 6.04,
+     "mediane_h": 6.03,
+     "duree_reseau_h": 5.0
+    },
+    {
+     "liaison": "AG-009 – AG-014",
+     "passages": 152,
+     "moyenne_h": 1.99,
+     "mediane_h": 2.04,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-004 – AG-005",
+     "passages": 149,
+     "moyenne_h": 2.05,
+     "mediane_h": 2.02,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-005 – AG-006",
+     "passages": 148,
+     "moyenne_h": 2.2,
+     "mediane_h": 2.12,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-009 – AG-010",
+     "passages": 146,
+     "moyenne_h": 2.18,
+     "mediane_h": 2.06,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-002 – AG-003",
+     "passages": 143,
+     "moyenne_h": 2.08,
+     "mediane_h": 2.05,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-048 – AG-049",
+     "passages": 140,
+     "moyenne_h": 2.16,
+     "mediane_h": 1.94,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-046 – AG-047",
+     "passages": 138,
+     "moyenne_h": 2.11,
+     "mediane_h": 1.89,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-013 – AG-014",
+     "passages": 138,
+     "moyenne_h": 2.19,
+     "mediane_h": 2.16,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-010 – AG-011",
+     "passages": 137,
+     "moyenne_h": 2.22,
+     "mediane_h": 1.94,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-047 – AG-048",
+     "passages": 135,
+     "moyenne_h": 2.04,
+     "mediane_h": 2.05,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-002 – AG-007",
+     "passages": 133,
+     "moyenne_h": 2.12,
+     "mediane_h": 1.99,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-045 – AG-050",
+     "passages": 132,
+     "moyenne_h": 2.09,
+     "mediane_h": 1.96,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-040 – AG-041",
+     "passages": 132,
+     "moyenne_h": 2.17,
+     "mediane_h": 2.08,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-003 – AG-004",
+     "passages": 129,
+     "moyenne_h": 2.16,
+     "mediane_h": 2.01,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-011 – AG-012",
+     "passages": 129,
+     "moyenne_h": 1.99,
+     "mediane_h": 1.91,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-006 – AG-007",
+     "passages": 127,
+     "moyenne_h": 2.0,
+     "mediane_h": 1.93,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-049 – AG-050",
+     "passages": 126,
+     "moyenne_h": 2.01,
+     "mediane_h": 2.01,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-045 – AG-046",
+     "passages": 126,
+     "moyenne_h": 2.02,
+     "mediane_h": 2.01,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-012 – AG-013",
+     "passages": 121,
+     "moyenne_h": 2.0,
+     "mediane_h": 1.88,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-016 – AG-017",
+     "passages": 112,
+     "moyenne_h": 2.12,
+     "mediane_h": 2.02,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-021 – AG-022",
+     "passages": 106,
+     "moyenne_h": 2.21,
+     "mediane_h": 2.08,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-016 – AG-019",
+     "passages": 96,
+     "moyenne_h": 2.08,
+     "mediane_h": 2.05,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-041 – AG-042",
+     "passages": 92,
+     "moyenne_h": 1.95,
+     "mediane_h": 1.82,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-040 – AG-043",
+     "passages": 80,
+     "moyenne_h": 2.23,
+     "mediane_h": 2.09,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-022 – AG-023",
+     "passages": 79,
+     "moyenne_h": 2.15,
+     "mediane_h": 2.0,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-017 – AG-018",
+     "passages": 78,
+     "moyenne_h": 2.15,
+     "mediane_h": 2.11,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-021 – AG-024",
+     "passages": 74,
+     "moyenne_h": 2.08,
+     "mediane_h": 2.04,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-036 – AG-038",
+     "passages": 51,
+     "moyenne_h": 2.11,
+     "mediane_h": 1.87,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-026 – AG-028",
+     "passages": 51,
+     "moyenne_h": 2.34,
+     "mediane_h": 2.2,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-027 – AG-028",
+     "passages": 46,
+     "moyenne_h": 2.31,
+     "mediane_h": 2.33,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-042 – AG-043",
+     "passages": 45,
+     "moyenne_h": 2.41,
+     "mediane_h": 2.51,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-026 – AG-027",
+     "passages": 44,
+     "moyenne_h": 2.33,
+     "mediane_h": 2.32,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-030 – AG-031",
+     "passages": 39,
+     "moyenne_h": 2.28,
+     "mediane_h": 2.17,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-033 – AG-034",
+     "passages": 35,
+     "moyenne_h": 1.95,
+     "mediane_h": 2.07,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-036 – AG-037",
+     "passages": 33,
+     "moyenne_h": 1.86,
+     "mediane_h": 1.86,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-023 – AG-024",
+     "passages": 32,
+     "moyenne_h": 1.99,
+     "mediane_h": 1.76,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-037 – AG-038",
+     "passages": 30,
+     "moyenne_h": 2.0,
+     "mediane_h": 2.04,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-018 – AG-019",
+     "passages": 27,
+     "moyenne_h": 1.81,
+     "mediane_h": 1.7,
+     "duree_reseau_h": 1.0
+    },
+    {
+     "liaison": "AG-015 – AG-022",
+     "passages": 1,
+     "moyenne_h": 5.38,
+     "mediane_h": 5.38,
+     "duree_reseau_h": null
+    },
+    {
+     "liaison": "AG-034 – AG-035",
+     "passages": 1,
+     "moyenne_h": 12.36,
+     "mediane_h": 12.36,
+     "duree_reseau_h": null
+    },
+    {
+     "liaison": "AG-016 – AG-035",
+     "passages": 1,
+     "moyenne_h": 12.67,
+     "mediane_h": 12.67,
+     "duree_reseau_h": null
+    },
+    {
+     "liaison": "AG-008 – AG-026",
+     "passages": 1,
+     "moyenne_h": 5.09,
+     "mediane_h": 5.09,
+     "duree_reseau_h": null
+    },
+    {
+     "liaison": "AG-005 – AG-008",
+     "passages": 1,
+     "moyenne_h": 6.16,
+     "mediane_h": 6.16,
+     "duree_reseau_h": null
+    },
+    {
+     "liaison": "AG-008 – AG-020",
+     "passages": 1,
+     "moyenne_h": 8.79,
+     "mediane_h": 8.79,
+     "duree_reseau_h": null
+    }
+   ]
+  }
+ }
+}

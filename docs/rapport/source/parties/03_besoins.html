@@ -1,0 +1,57 @@
+<h1 id="p3">2. Analyse des besoins</h1>
+<h2>2.1 Acteurs</h2>
+<table>
+<tr><th>Acteur</th><th>Besoin principal</th><th>Accès dans l'application</th></tr>
+<tr><td>Client (expéditeur ou destinataire)</td><td>Suivre son colis avec son numéro</td><td>Page publique, sans connexion (F3)</td></tr>
+<tr><td>Agent d'agence</td><td>Déposer, scanner et retrouver les colis de son agence</td><td>Compte d'agence : tableau de bord de son agence</td></tr>
+<tr><td>Siège de ColisExpress</td><td>Vue globale, réseau, itinéraires, statistiques, colis en souffrance</td><td>Compte du siège : toutes les pages</td></tr>
+<tr><td>Terminal de scan</td><td>Envoyer chaque scan, même après une coupure réseau</td><td>Événements écrits dans Cassandra</td></tr>
+</table>
+<h2>2.2 Fonctionnalités de la fiche</h2>
+<table>
+<tr><th>Code</th><th>Fonctionnalité</th><th>Réalisation</th></tr>
+<tr><td>F1</td><td>Événements de suivi dans Cassandra : une table par colis, une table par agence et par jour</td><td><code>evenements_par_colis</code>, <code>evenements_par_agence_jour</code></td></tr>
+<tr><td>F2</td><td>Réseau des agences dans Neo4j ; itinéraire le plus court pondéré (Dijkstra)</td><td><code>apoc.algo.dijkstra</code> exécuté dans Neo4j</td></tr>
+<tr><td>F3</td><td>Suivi public d'un colis par son numéro</td><td>Page d'accueil web et requête Q6</td></tr>
+<tr><td>F4</td><td>Détection des colis en souffrance (plus de 72 h sans scan)</td><td>Table <code>colis_non_livres</code>, requête Q4</td></tr>
+</table>
+<h2>2.3 Requêtes numérotées</h2>
+<p>La fiche impose Q1 à Q5. Nous l'avons complétée jusqu'à neuf requêtes (E2) et quatre traitements analytiques.
+Les numéros sont les mêmes dans le README, la CLI (<code>python -m src.cli q1 …</code>) et ce rapport.</p>
+<table>
+<tr><th>N°</th><th>Requête</th><th>Paramètres</th><th>Fréquence estimée</th></tr>
+<tr><td>Q1</td><td>Historique d'un colis</td><td>numéro</td><td>très fréquente (clients)</td></tr>
+<tr><td>Q2</td><td>Colis arrivés dans une agence un jour donné</td><td>agence, jour</td><td>fréquente (agences)</td></tr>
+<tr><td>Q3</td><td>Itinéraire le plus court pondéré entre deux agences</td><td>départ, arrivée</td><td>à chaque dépôt</td></tr>
+<tr><td>Q4</td><td>Colis en souffrance (aucun scan depuis plus de 72 h)</td><td>seuil (72 h)</td><td>quotidienne (siège)</td></tr>
+<tr><td>Q5</td><td>Agences de transit saturées un jour donné</td><td>jour, facteur (1,5)</td><td>quotidienne (siège)</td></tr>
+<tr><td>Q6</td><td>Suivi public : état courant d'un colis</td><td>numéro</td><td>très fréquente</td></tr>
+<tr><td>Q7</td><td>Colis déposés dans une agence un jour donné</td><td>agence, jour</td><td>fréquente</td></tr>
+<tr><td>Q8</td><td>Agences voisines d'une agence</td><td>agence</td><td>occasionnelle</td></tr>
+<tr><td>Q9</td><td>Activité d'une agence jour par jour</td><td>agence, jour, nombre de jours</td><td>quotidienne</td></tr>
+<tr><td>A1</td><td>Délai moyen et médian par liaison</td><td>(tous les colis ou un échantillon)</td><td>analyse</td></tr>
+<tr><td>A2</td><td>Taux de livraison en moins de 48 h</td><td>—</td><td>analyse</td></tr>
+<tr><td>A3</td><td>Agences les plus centrales du réseau</td><td>—</td><td>analyse</td></tr>
+<tr><td>A4</td><td>Jours de saturation des hubs sur une période</td><td>début, fin</td><td>analyse</td></tr>
+</table>
+<p>Deux définitions ont dû être précisées, car la fiche ne les fixe pas :</p>
+<ul>
+  <li><b>« Colis en souffrance »</b> (Q4) : colis non livré dont le dernier scan date de plus de 72 heures <i>à la date de
+  référence</i> des données. Les données simulées s'arrêtent le 10/11/2026 à 00:00. Compter par rapport à l'heure du jour
+  classerait tous les colis non livrés « en souffrance ».</li>
+  <li><b>« Agence de transit saturée »</b> (Q5) : un hub dont le flux de transit du jour (scans TRANSIT et TRI) dépasse 1,5 fois
+  la moyenne des hubs ce jour-là. Le flux d'un hub dépend de sa place dans le réseau ; un hub qui absorbe 1,5 fois le flux
+  moyen devient le goulot d'étranglement des trajets qui le traversent. Le stock de colis non livrés du hub est affiché en
+  complément.</li>
+</ul>
+<h2>2.4 Volumes</h2>
+<table>
+<tr><th>Élément</th><th>Fiche P11</th><th>Obtenu (mesuré)</th></tr>
+<tr><td>Agences</td><td class="n">50</td><td class="n">50 (10 hubs, 92 liaisons)</td></tr>
+<tr><td>Colis</td><td class="n">500 000</td><td class="n">{{gen_colis}}</td></tr>
+<tr><td>Événements</td><td class="n">3 000 000</td><td class="n">{{gen_evenements}} ({{gen_evt_par_colis}} par colis)</td></tr>
+<tr><td>Terminaux</td><td class="n">—</td><td class="n">150 (3 par agence), dont {{gen_term_def}} à l'horloge défaillante</td></tr>
+<tr><td>Scans transmis en retard</td><td class="n">—</td><td class="n">{{gen_retards}} ({{gen_retards_pct}} %)</td></tr>
+</table>
+<p class="simule">Les durées de trajet, les distances, les dérives d'horloge, les retards de transmission et les colis
+bloqués (1,5 %) sont simulés par le générateur ; ils ne décrivent aucun transporteur réel.</p>
